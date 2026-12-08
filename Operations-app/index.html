@@ -79,7 +79,7 @@ h3{font-size:13px;text-transform:none;color:var(--muted);margin:18px 0 8px;font-
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
 .kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;box-shadow:var(--shadow)}
 .kpi .k{font-size:13px;color:var(--muted);font-weight:500}
-.kpi .v{font-size:clamp(19px,2.1vw,24px);font-weight:700;letter-spacing:-.01em;margin-top:4px;overflow-wrap:anywhere;line-height:1.25}
+.kpi{container-type:inline-size}.kpi .v{font-size:clamp(16px,11cqi,24px);font-weight:700;letter-spacing:-.01em;margin-top:4px;white-space:nowrap;line-height:1.25}.kpi.multi .v{white-space:normal}
 .kpis{grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr))}
 @media (max-width:600px){.kpis{grid-template-columns:1fr 1fr}}
 .kpi .v.small{font-size:15px}
@@ -131,7 +131,7 @@ h3{font-size:13px;text-transform:none;color:var(--muted);margin:18px 0 8px;font-
 .num{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:end}
 .chip{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;white-space:nowrap;background:var(--soft);color:var(--muted)}
 .chip.ok{background:var(--brand-soft);color:var(--brand)}
-.chip.low{background:var(--amber-soft);color:var(--amber)}
+.chip.low{background:var(--red-soft);color:var(--red)}.chip.warn{background:var(--amber-soft);color:var(--amber)}
 .chip.out{background:var(--red-soft);color:var(--red)}
 .chip.planned{background:var(--blue-soft);color:var(--blue)}
 .chip.prog{background:var(--amber-soft);color:var(--amber)}
@@ -214,6 +214,27 @@ input.big{font-size:28px;font-weight:700;min-height:64px}
 .pinpad .okk{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
 .dots span.opt{opacity:.35}
 .center{text-align:center}
+button.kpi{all:unset;box-sizing:border-box;cursor:pointer;background:var(--panel);border-radius:var(--r);padding:14px 16px;box-shadow:var(--shadow);display:block;container-type:inline-size}
+.kpi.profit{border-top:3px solid var(--brand)}.kpi.profit.neg .v{color:var(--red)}
+.scrollx{overflow-x:auto}table.pl{width:100%;border-collapse:collapse;font-size:14px}table.pl th,table.pl td{padding:10px 12px;white-space:nowrap;text-align:start}table.pl .num{text-align:end}table.pl td:first-child{white-space:normal;min-width:120px}table.pl th{color:var(--muted);font-weight:600;font-size:12.5px}@media (max-width:600px){table.pl{font-size:13px}table.pl th,table.pl td{padding:9px 8px}}table.pl tr.sub td{border-top:1px solid var(--line);color:var(--ink)}table.pl tr.total td{border-top:2px solid var(--ink);font-size:16px}
+.plus{color:var(--brand)}.minus{color:var(--red)}
+ul.explain{margin:6px 0 0;padding-inline-start:18px;color:var(--muted);font-size:14px}ul.explain li{margin:4px 0}
+.daystrip{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;margin-bottom:8px;scrollbar-width:thin}
+.dcell{flex:none;width:86px;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:3px;cursor:pointer;text-align:start;color:var(--ink)}
+.dcell small{color:var(--muted);font-size:11.5px}.dcell b{font-size:13.5px}.dcell.on{border-color:var(--compost);box-shadow:0 0 0 2px var(--compost-soft)}
+.dcell.closed{opacity:.55}.dcell.full .lbar i{background:var(--red)}
+.lbar{display:block;height:6px;border-radius:3px;background:var(--soft);overflow:hidden}.lbar i{display:block;height:100%;background:var(--compost);border-radius:3px}
+.row.static{cursor:default}.row-end.two-btn{display:flex;gap:6px}.row-end.two-btn .btn{min-height:36px;padding:6px 12px}
+details.more{margin-top:14px;border-top:1px dashed var(--line);padding-top:8px}details.more summary{cursor:pointer;font-weight:600;color:var(--muted);padding:6px 0}
+.btn.danger{color:var(--red);border-color:var(--red-soft)}
+.wdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.wdays label{margin:0;text-align:center}.wdays input{text-align:center;padding:8px 0;min-width:0;font-size:15px;-moz-appearance:textfield}.wdays input::-webkit-inner-spin-button,.wdays input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.cal-head,.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.cal-head small{text-align:center;color:var(--muted);font-weight:600;padding:4px 0}
+.cday{border:1px solid var(--line);background:var(--panel);border-radius:10px;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px;color:var(--ink);font:inherit}
+.cday b{font-size:15px}.cday small{font-size:11px;color:var(--muted)}.cday.pad{border:0;background:none}
+.cday.free{cursor:pointer;background:var(--brand-soft);border-color:transparent}.cday.free small{color:var(--brand);font-weight:700}
+.cday.no{opacity:.45}.cday.on{outline:2px solid var(--brand)}
+.cdot.ok{background:var(--brand)}.cdot.lim{background:var(--amber);margin-inline-start:10px}.cday.free.lim{background:var(--amber-soft)}.cday.free.lim small{color:var(--amber)}p.big{font-size:24px;font-weight:700;margin:4px 0 8px}
+
 .top-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:1 1 auto}
 .bell{position:relative;border:0;background:transparent;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;cursor:pointer;color:var(--ink)}
 .bell:hover{background:var(--soft)}.bell .ic{width:22px;height:22px}
@@ -285,6 +306,9 @@ a.btn{text-decoration:none}
 <script>
 const L = {
 en: {
+  maxQtyErr: 'More than one booking can take; please split it or call us', fullDay: 'Full', avail: 'available', fewLeft: 'few left', upTo: 'You can book up to {n} t on this day', maxPerOrder: 'Maximum per booking (t)', maxPerOrderHint: 'Customers never see your real daily capacity. They see ✓ (available), "≤ N t" when little is left, or Full.', threeMonths: '3 months', oneMonth: '1 month', daysW: 'days', bookRule4: 'Up to {max} t per booking',
+  noCapacity: 'Not enough free tonnes that day', badDate: 'This date can\'t be booked', minQtyErr: 'Below the minimum quantity', badStatus: 'This booking can\'t be changed any more', kpiProfit: 'Profit', mainSheet: 'Main sheet (users)', customerAccount: 'Customer account name', customerAccountHint: 'Exactly as written on sales and bookings. The customer sees only this account.', needPartner: 'Write the customer or supplier name', category: 'Category', catHint: 'Customer and supplier payments settle their accounts. Wages, energy, rent and other costs count as expenses in profit.', cogs: 'Cost of goods sold', grossProfit: 'Gross profit', totalExpenses: 'Total expenses', netProfit: 'Net profit', howProfit: 'How profit is calculated', howProfit1: 'Sales = everything delivered and invoiced in the period, paid or not.', howProfit2: 'Cost of goods sold = the real material cost of the batches that were sold.', howProfit3: 'Expenses = payments marked as wages, energy, rent, transport, maintenance, tax or other.', howProfit4: 'Advance payments and unpaid invoices don\'t change profit; they show in Accounts. Amounts are without VAT, as entered.', custOwe: 'Customers owe you', custAdvance: 'Customer advances', weOwe: 'You owe suppliers', customers: 'Customers', suppliers: 'Suppliers', billed: 'Invoiced', paidL: 'Paid', balance: 'Balance', deposit: 'Deposit', dailyCap: 'Daily capacity', seeSettings: 'set in Settings', closeDay: 'Close or limit a day', newBooking: 'New booking', closed: 'Closed', waitingApproval: 'Waiting for approval', reject: 'Reject', approve: 'Approve', upcoming: 'Upcoming', history: 'History', payNotices: 'Payment notices from customers', recordPayment: 'Record a payment', deliver: 'Delivery', markDelivered: 'Mark as delivered (creates the sale)', editBooking: 'Change or cancel', pricePerT: 'Price per tonne (₺)', cancelBooking: 'Cancel booking', tapAgain: 'Tap again to confirm', freeOn: '{t} t free that day', closeDayHint: 'Set 0 to close the day (holiday, maintenance), or a smaller number to limit it.', capacityT: 'Capacity (t)', holidayEg: 'e.g. Holiday', bookingSettings: 'Compost booking', bookingSettingsHint: 'What customers can book in their app: product, price, minimum, deposit and how many tonnes each weekday.', depositPct: 'Deposit (%)', minQty: 'Minimum order (t)', leadDays: 'Book at least … days ahead', horizonDays: 'Customers see', bookRule1: 'Minimum {min} t · book at least {lead} day(s) ahead', bookRule2: 'After approval, please pay a {pct}% deposit to confirm.', bookRule3: 'To change or cancel a booking, please call us.', pickDay: 'Choose a day', freeLegend: 'tonnes free', bookFor: 'Booking for {date}', reqNoteEg: 'e.g. truck plate, pickup time', sendRequest: 'Send request', reqHint: 'We will confirm your request and send you a notification.', iPaid: 'I made a payment', iPaidHint: 'Tell us what you paid. We confirm it when it reaches our account.', forOrder: 'For booking', payNoteEg: 'e.g. EFT reference', noOrdersYet: 'No bookings yet', callToChange: 'To change or cancel, please call us.', bs_requested: 'Waiting', bs_approved: 'Confirmed', bs_delivered: 'Delivered', bs_rejected: 'Not possible', bs_cancelled: 'Cancelled', accountant: 'Accountant (view only)', roleHint_accountant: 'Sees sales, purchases, cash, accounts, profit and exports. Can\'t change anything or open the sheets.', roleHint_customer: 'Only the compost booking screen: free days, own bookings and own account.', ev_stockWarn: 'Stock at 70% (order soon)', ev_bookingNew: 'New compost booking request', ev_payNotice: 'Customer says they paid', accounts: 'Accounts', profit: 'Profit', bookings: 'Bookings', book: 'Book', myorders: 'My orders', cat_customer: 'Customer payment', cat_supplier: 'Supplier payment', cat_other_in: 'Other income', cat_wages: 'Wages', cat_energy: 'Electricity & fuel', cat_rent: 'Rent', cat_transport: 'Transport', cat_maintenance: 'Repairs & maintenance', cat_tax: 'Taxes & fees', cat_refund: 'Refund to customer', cat_other_out: 'Other expense', owesUs: 'owes you', weOweThem: 'you owe', advance: 'paid in advance', prepaid: 'you prepaid', settled: 'settled', recordReceived: 'Record money received', recordPaid: 'Record payment made', youOwe: 'You owe', yourCredit: 'Your credit',
+  warn: 'Order soon', alertWarn: '{item}: {qty} left ({pct}% of {rp}), order soon', soldQty: 'Quantity sold', entries: 'Entries', net: 'Net',
   notifs: 'Notifications', noNotifs: 'No notifications yet', pushTitle: 'Notifications on this phone', pushOn: 'Turn on notifications', pushOnHint: 'Get alerts on this phone even when the app is closed: low stock, reports, comments and more.', pushBanner: 'Get alerts on this phone', pushEnabled: 'Notifications are on for this phone', pushTest: 'Send a test', pushOff: 'Turn off', pushOffDone: 'Notifications turned off for this phone', pushBlocked: 'Notifications are blocked. Open the phone settings → Apps → this app (or the browser) → Notifications, and allow them.', pushDismissed: 'You did not allow notifications. Tap the button again and choose Allow.', pushIos: 'On iPhone: first add the app to the Home Screen (Share → Add to Home Screen), then open it from the icon and turn notifications on here.', pushUnsupported: 'This browser cannot show notifications. Use Chrome or Samsung Internet on Android, or the installed app on iPhone.', pushWeb: 'Phone notifications work in the installed app (the Vercel link). Here you still see them in the 🔔 bell.', pushFailed: 'Could not turn on notifications. Check the internet and try again.', pushNoKey: 'The Firebase key is missing in Apps Script (Script Properties → FCM_KEY).', pushNoDevice: 'This phone is not registered yet. Turn notifications off and on again.', testSent: 'Test sent. It arrives within a few seconds.', notifyRules: 'Who gets which notification', notifyRulesHint: 'Tick the roles that get each notification. People only get news about their own company. The person who made the change is never notified.', ev_lowStock: 'Low stock', ev_report: 'Daily report with problems', ev_comment: 'New comment', ev_bigSale: 'Big sale', ev_production: 'Production finished', ev_expiring: 'Batches expiring soon', ev_feedback: 'Problem reported in the app', ev_reportReminder: 'Daily report reminder', ev_reportMissing: 'Daily report missing', ev_summary: 'Evening summary', reminderHour: 'Report reminder at', escalateHour: 'Missing report alert at', summaryHour: 'Evening summary at', bigSaleL: 'Big sale from (₺)',
   range_today: 'Today', range_yesterday: 'Yesterday', range_d7: '7 days', range_d30: '30 days', range_month: 'This month', range_ytd: 'Year to date', range_m12: '12 months', range_custom: 'Custom', from: 'From', to: 'To', vsPrev: 'vs previous period', kpiSales: 'Sales', kpiNet: 'Cash in − out', kpiProd: 'Production', kpiPurch: 'Purchases', kpiYieldShort: 'Chips yield', avgPrice: 'Average price per bag', salesPerDay: 'Sales per day', salesPerMonth: 'Sales per month', invoiceNo: 'Invoice no.', noteL: 'Note', comments: 'Comments', addComment: 'Write a comment…', sendComment: 'Send', reportProblem: 'Report a problem', reportProblemHint: 'Describe what happened and on which screen. The admin will see it.', problemSent: 'Thanks, sent to the admin', exportTitle: 'Accountant export', exportHint: 'Creates one Excel file for the chosen month: sales, purchases and cash. Send it to your accountant.', exportBtn: 'Create Excel file', exportReady: 'Ready: download the Excel file', monthL: 'Month', versionL: 'App version', recentReports: 'Recent reports',
   updating: 'Updating…',
@@ -316,10 +340,10 @@ en: {
   co_ALL: 'All companies', co_COMPOST: 'Compost', co_CHIPS: 'Mushroom chips',
   kpiSales7: 'Sales · 7 days', kpiCash: 'Cash in − out · 7 days', kpiOutput: 'Production · 7 days', kpiYield: 'Chips yield', kpiCostBag: 'Cost per bag',
   alerts: 'Needs attention', noAlerts: 'Nothing needs attention right now',
-  alertLow: '{item}: {qty} left, reorder at {rp}', alertExp: 'Batch {lot} of {item} expires in {d} days', alertReport: '{co}: today’s report not sent',
+  alertLow: '{item}: {qty} left ({pct}% of {rp}), order now', alertExp: 'Batch {lot} of {item} expires in {d} days', alertReport: '{co}: today’s report not sent',
   salesTrend: 'Sales, last 14 days', openOrders: 'Open production orders', seeAll: 'See all',
   search: 'Search…', all: 'All', raw: 'Raw materials', packaging: 'Packaging', product: 'Products',
-  inStock: 'In stock', low: 'Low', out: 'Out of stock', onHand: 'On hand', reorderAt: 'Reorder at', avgCost: 'Average cost', value: 'Stock value',
+  inStock: 'In stock', low: 'Order now', out: 'Out of stock', onHand: 'On hand', reorderAt: 'Full stock level (100%)', avgCost: 'Average cost', value: 'Stock value',
   batches: 'Batches', lot: 'Batch', expires: 'Expires', source: 'Source', receive: 'Receive goods', movements: 'Recent movements',
   planned: 'Planned', inProgress: 'In progress', done: 'Done', newOrder: 'New production order', recipe: 'Recipe', quantity: 'Quantity',
   materials: 'Materials needed', needed: 'Needed', available: 'Available', short: 'Short by {n}', enough: 'Enough stock for this order',
@@ -339,6 +363,9 @@ en: {
   unit_kg: 'kg', unit_t: 't', unit_pcs: 'pcs', unit_l: 'l'
 },
 tr: {
+  maxQtyErr: 'Tek rezervasyon için fazla; lütfen bölün veya bizi arayın', fullDay: 'Dolu', avail: 'müsait', fewLeft: 'az kaldı', upTo: 'Bu gün en fazla {n} ton rezerve edebilirsiniz', maxPerOrder: 'Rezervasyon başına en fazla (ton)', maxPerOrderHint: 'Müşteriler gerçek günlük kapasitenizi görmez: ✓ (müsait), az kaldıysa "≤ N ton" veya Dolu görür.', threeMonths: '3 ay', oneMonth: '1 ay', daysW: 'gün', bookRule4: 'Rezervasyon başına en fazla {max} ton',
+  noCapacity: 'O gün yeterli boş kapasite yok', badDate: 'Bu tarih için rezervasyon yapılamaz', minQtyErr: 'Minimum miktarın altında', badStatus: 'Bu rezervasyon artık değiştirilemez', kpiProfit: 'Kâr', mainSheet: 'Ana tablo (kullanıcılar)', customerAccount: 'Müşteri hesap adı', customerAccountHint: 'Satış ve rezervasyonlarda yazıldığı gibi. Müşteri yalnızca bu hesabı görür.', needPartner: 'Müşteri veya tedarikçi adını yazın', category: 'Kategori', catHint: 'Müşteri ve tedarikçi ödemeleri cari hesabı kapatır. Maaş, enerji, kira ve diğer giderler kârdan düşülür.', cogs: 'Satılan malın maliyeti', grossProfit: 'Brüt kâr', totalExpenses: 'Toplam giderler', netProfit: 'Net kâr', howProfit: 'Kâr nasıl hesaplanır', howProfit1: 'Satış = dönemde teslim edilip faturalanan her şey (ödensin ya da ödenmesin).', howProfit2: 'Satılan malın maliyeti = satılan partilerin gerçek malzeme maliyeti.', howProfit3: 'Giderler = maaş, enerji, kira, nakliye, bakım, vergi veya diğer olarak işaretlenen ödemeler.', howProfit4: 'Avanslar ve ödenmemiş faturalar kârı değiştirmez; Cari hesaplarda görünür. Tutarlar girildiği gibi KDV hariçtir.', custOwe: 'Müşteri alacakları', custAdvance: 'Müşteri avansları', weOwe: 'Tedarikçi borçları', customers: 'Müşteriler', suppliers: 'Tedarikçiler', billed: 'Faturalanan', paidL: 'Ödenen', balance: 'Bakiye', deposit: 'Kapora', dailyCap: 'Günlük kapasite', seeSettings: 'Ayarlar\'dan belirlenir', closeDay: 'Günü kapat / sınırla', newBooking: 'Yeni rezervasyon', closed: 'Kapalı', waitingApproval: 'Onay bekliyor', reject: 'Reddet', approve: 'Onayla', upcoming: 'Yaklaşan', history: 'Geçmiş', payNotices: 'Müşteri ödeme bildirimleri', recordPayment: 'Ödeme kaydet', deliver: 'Teslimat', markDelivered: 'Teslim edildi (satışı oluşturur)', editBooking: 'Değiştir veya iptal et', pricePerT: 'Ton fiyatı (₺)', cancelBooking: 'Rezervasyonu iptal et', tapAgain: 'Onaylamak için tekrar dokunun', freeOn: 'O gün {t} ton boş', closeDayHint: 'Günü kapatmak için 0 (tatil, bakım), sınırlamak için daha küçük bir sayı girin.', capacityT: 'Kapasite (ton)', holidayEg: 'örn. Bayram', bookingSettings: 'Kompost rezervasyonu', bookingSettingsHint: 'Müşterilerin uygulamada rezerve edebileceği: ürün, fiyat, minimum, kapora ve her gün kaç ton.', depositPct: 'Kapora (%)', minQty: 'Minimum sipariş (ton)', leadDays: 'En az … gün önceden', horizonDays: 'Müşterilerin göreceği süre', bookRule1: 'Minimum {min} ton · en az {lead} gün önceden', bookRule2: 'Onaydan sonra lütfen %{pct} kapora ödeyin.', bookRule3: 'Değişiklik veya iptal için lütfen bizi arayın.', pickDay: 'Bir gün seçin', freeLegend: 'boş ton', bookFor: '{date} için rezervasyon', reqNoteEg: 'örn. araç plakası, alım saati', sendRequest: 'Talep gönder', reqHint: 'Talebinizi onaylayıp size bildirim göndereceğiz.', iPaid: 'Ödeme yaptım', iPaidHint: 'Ne kadar ödediğinizi yazın. Hesabımıza geçince onaylarız.', forOrder: 'Rezervasyon', payNoteEg: 'örn. EFT açıklaması', noOrdersYet: 'Henüz rezervasyon yok', callToChange: 'Değişiklik veya iptal için lütfen bizi arayın.', bs_requested: 'Bekliyor', bs_approved: 'Onaylandı', bs_delivered: 'Teslim edildi', bs_rejected: 'Uygun değil', bs_cancelled: 'İptal', accountant: 'Muhasebeci (sadece görüntüleme)', roleHint_accountant: 'Satış, alış, kasa, cari hesap, kâr ve dışa aktarmayı görür. Hiçbir şeyi değiştiremez, tablolara giremez.', roleHint_customer: 'Yalnızca kompost rezervasyon ekranı: boş günler, kendi rezervasyonları ve kendi hesabı.', ev_stockWarn: 'Stok %70 (yakında sipariş)', ev_bookingNew: 'Yeni kompost rezervasyon talebi', ev_payNotice: 'Müşteri ödeme bildirdi', accounts: 'Cari hesaplar', profit: 'Kâr', bookings: 'Rezervasyonlar', book: 'Rezervasyon yap', myorders: 'Siparişlerim', cat_customer: 'Müşteri tahsilatı', cat_supplier: 'Tedarikçi ödemesi', cat_other_in: 'Diğer gelir', cat_wages: 'Maaşlar', cat_energy: 'Elektrik ve yakıt', cat_rent: 'Kira', cat_transport: 'Nakliye', cat_maintenance: 'Tamir ve bakım', cat_tax: 'Vergi ve harçlar', cat_refund: 'Müşteriye iade', cat_other_out: 'Diğer gider', owesUs: 'borçlu', weOweThem: 'borcunuz', advance: 'avans', prepaid: 'avans verdiniz', settled: 'kapandı', recordReceived: 'Tahsilat kaydet', recordPaid: 'Ödeme kaydet', youOwe: 'Borcunuz', yourCredit: 'Alacağınız',
+  warn: 'Yakında sipariş', alertWarn: '{item}: {qty} kaldı ({rp} seviyesinin %{pct}), yakında sipariş verin', soldQty: 'Satılan miktar', entries: 'Kayıt sayısı', net: 'Net',
   notifs: 'Bildirimler', noNotifs: 'Henüz bildirim yok', pushTitle: 'Bu telefonda bildirimler', pushOn: 'Bildirimleri aç', pushOnHint: 'Uygulama kapalıyken bile bu telefona uyarı gelsin: düşük stok, raporlar, yorumlar ve daha fazlası.', pushBanner: 'Uyarılar bu telefona gelsin', pushEnabled: 'Bu telefonda bildirimler açık', pushTest: 'Test gönder', pushOff: 'Kapat', pushOffDone: 'Bu telefonda bildirimler kapatıldı', pushBlocked: 'Bildirimler engellenmiş. Telefon ayarları → Uygulamalar → bu uygulama (veya tarayıcı) → Bildirimler bölümünden izin verin.', pushDismissed: 'Bildirimlere izin vermediniz. Butona tekrar dokunup İzin ver\'i seçin.', pushIos: 'iPhone\'da: önce uygulamayı Ana Ekrana ekleyin (Paylaş → Ana Ekrana Ekle), sonra simgeden açıp bildirimleri buradan açın.', pushUnsupported: 'Bu tarayıcı bildirim gösteremiyor. Android\'de Chrome veya Samsung Internet, iPhone\'da yüklü uygulamayı kullanın.', pushWeb: 'Telefon bildirimleri yüklü uygulamada (Vercel bağlantısı) çalışır. Burada bildirimleri 🔔 zil simgesinde görürsünüz.', pushFailed: 'Bildirimler açılamadı. İnterneti kontrol edip tekrar deneyin.', pushNoKey: 'Apps Script\'te Firebase anahtarı eksik (Komut dosyası özellikleri → FCM_KEY).', pushNoDevice: 'Bu telefon henüz kayıtlı değil. Bildirimleri kapatıp tekrar açın.', testSent: 'Test gönderildi. Birkaç saniye içinde gelir.', notifyRules: 'Kim hangi bildirimi alır', notifyRulesHint: 'Her bildirimi alacak rolleri işaretleyin. Herkes yalnızca kendi şirketiyle ilgili bildirim alır. Değişikliği yapan kişiye bildirim gitmez.', ev_lowStock: 'Düşük stok', ev_report: 'Sorun içeren günlük rapor', ev_comment: 'Yeni yorum', ev_bigSale: 'Büyük satış', ev_production: 'Üretim tamamlandı', ev_expiring: 'Son kullanma tarihi yaklaşan partiler', ev_feedback: 'Uygulamada bildirilen sorun', ev_reportReminder: 'Günlük rapor hatırlatması', ev_reportMissing: 'Günlük rapor gönderilmedi', ev_summary: 'Akşam özeti', reminderHour: 'Rapor hatırlatma saati', escalateHour: 'Eksik rapor uyarı saati', summaryHour: 'Akşam özeti saati', bigSaleL: 'Büyük satış alt sınırı (₺)',
   range_today: 'Bugün', range_yesterday: 'Dün', range_d7: '7 gün', range_d30: '30 gün', range_month: 'Bu ay', range_ytd: 'Yılbaşından beri', range_m12: '12 ay', range_custom: 'Özel', from: 'Başlangıç', to: 'Bitiş', vsPrev: 'önceki döneme göre', kpiSales: 'Satış', kpiNet: 'Giren − çıkan para', kpiProd: 'Üretim', kpiPurch: 'Alımlar', kpiYieldShort: 'Cips verimi', avgPrice: 'Ortalama paket fiyatı', salesPerDay: 'Günlük satış', salesPerMonth: 'Aylık satış', invoiceNo: 'Fatura no.', noteL: 'Not', comments: 'Yorumlar', addComment: 'Yorum yazın…', sendComment: 'Gönder', reportProblem: 'Sorun bildir', reportProblemHint: 'Ne olduğunu ve hangi ekranda olduğunu yazın. Yönetici görecek.', problemSent: 'Teşekkürler, yöneticiye gönderildi', exportTitle: 'Muhasebeci için dışa aktarma', exportHint: 'Seçilen ay için tek bir Excel dosyası oluşturur: satışlar, alışlar ve kasa. Muhasebecinize gönderin.', exportBtn: 'Excel dosyası oluştur', exportReady: 'Hazır: Excel dosyasını indirin', monthL: 'Ay', versionL: 'Uygulama sürümü', recentReports: 'Son raporlar',
   updating: 'Güncelleniyor…',
@@ -370,10 +397,10 @@ tr: {
   co_ALL: 'Tüm şirketler', co_COMPOST: 'Kompost', co_CHIPS: 'Mantar cipsi',
   kpiSales7: 'Satış · 7 gün', kpiCash: 'Giren − çıkan para · 7 gün', kpiOutput: 'Üretim · 7 gün', kpiYield: 'Cips verimi', kpiCostBag: 'Paket başı maliyet',
   alerts: 'İlgilenilmesi gerekenler', noAlerts: 'Şu an bekleyen bir sorun yok',
-  alertLow: '{item}: {qty} kaldı, sipariş seviyesi {rp}', alertExp: '{item}, {lot} partisi: son kullanma tarihine {d} gün kaldı', alertReport: '{co}: bugünkü rapor gönderilmedi',
+  alertLow: '{item}: {qty} kaldı ({rp} seviyesinin %{pct}), hemen sipariş verin', alertExp: '{item}, {lot} partisi: son kullanma tarihine {d} gün kaldı', alertReport: '{co}: bugünkü rapor gönderilmedi',
   salesTrend: 'Satışlar, son 14 gün', openOrders: 'Açık üretim emirleri', seeAll: 'Tümünü gör',
   search: 'Ara…', all: 'Tümü', raw: 'Hammaddeler', packaging: 'Ambalaj', product: 'Ürünler',
-  inStock: 'Stokta', low: 'Az kaldı', out: 'Tükendi', onHand: 'Eldeki miktar', reorderAt: 'Sipariş seviyesi', avgCost: 'Ortalama maliyet', value: 'Stok değeri',
+  inStock: 'Stokta', low: 'Hemen sipariş', out: 'Tükendi', onHand: 'Eldeki miktar', reorderAt: 'Tam stok seviyesi (%100)', avgCost: 'Ortalama maliyet', value: 'Stok değeri',
   batches: 'Partiler', lot: 'Parti', expires: 'Son kullanma', source: 'Kaynak', receive: 'Mal kabul', movements: 'Son hareketler',
   planned: 'Planlandı', inProgress: 'Üretimde', done: 'Tamamlandı', newOrder: 'Yeni üretim emri', recipe: 'Reçete', quantity: 'Miktar',
   materials: 'Gereken malzemeler', needed: 'Gereken', available: 'Mevcut', short: '{n} eksik', enough: 'Bu emir için stok yeterli',
@@ -393,6 +420,9 @@ tr: {
   unit_kg: 'kg', unit_t: 'ton', unit_pcs: 'adet', unit_l: 'lt'
 },
 ar: {
+  maxQtyErr: 'أكثر مما يسمح به حجز واحد؛ يرجى تقسيمه أو الاتصال بنا', fullDay: 'ممتلئ', avail: 'متاح', fewLeft: 'كمية محدودة', upTo: 'يمكنك حجز حتى {n} طن في هذا اليوم', maxPerOrder: 'الحد الأقصى لكل حجز (طن)', maxPerOrderHint: 'لا يرى العملاء طاقتك اليومية الحقيقية، بل ✓ (متاح) أو "≤ N طن" عند قرب النفاد أو ممتلئ.', threeMonths: '3 أشهر', oneMonth: 'شهر واحد', daysW: 'يومًا', bookRule4: 'حتى {max} طن لكل حجز',
+  noCapacity: 'لا توجد كمية متاحة كافية في ذلك اليوم', badDate: 'لا يمكن الحجز في هذا التاريخ', minQtyErr: 'أقل من الحد الأدنى للكمية', badStatus: 'لم يعد بالإمكان تعديل هذا الحجز', kpiProfit: 'الربح', mainSheet: 'الجدول الرئيسي (المستخدمون)', customerAccount: 'اسم حساب العميل', customerAccountHint: 'كما يُكتب في المبيعات والحجوزات. لا يرى العميل إلا هذا الحساب.', needPartner: 'اكتب اسم العميل أو المورد', category: 'الفئة', catHint: 'مدفوعات العملاء والموردين تسوّي حساباتهم. الرواتب والطاقة والإيجار وغيرها تُحسب مصاريف في الربح.', cogs: 'تكلفة البضاعة المباعة', grossProfit: 'إجمالي الربح', totalExpenses: 'إجمالي المصاريف', netProfit: 'صافي الربح', howProfit: 'كيف يُحسب الربح', howProfit1: 'المبيعات = كل ما سُلّم وفُوتر في الفترة، سواء دُفع أم لا.', howProfit2: 'تكلفة البضاعة = التكلفة الفعلية لمواد الدفعات المباعة.', howProfit3: 'المصاريف = المدفوعات المصنّفة رواتب أو طاقة أو إيجار أو نقل أو صيانة أو ضرائب أو أخرى.', howProfit4: 'الدفعات المقدمة والفواتير غير المدفوعة لا تغيّر الربح، وتظهر في الحسابات. المبالغ دون ضريبة القيمة المضافة كما أُدخلت.', custOwe: 'مستحقات على العملاء', custAdvance: 'دفعات مقدمة من العملاء', weOwe: 'مستحقات للموردين', customers: 'العملاء', suppliers: 'الموردون', billed: 'المفوتر', paidL: 'المدفوع', balance: 'الرصيد', deposit: 'العربون', dailyCap: 'الطاقة اليومية', seeSettings: 'تُضبط من الإعدادات', closeDay: 'إغلاق يوم أو تقييده', newBooking: 'حجز جديد', closed: 'مغلق', waitingApproval: 'بانتظار الموافقة', reject: 'رفض', approve: 'موافقة', upcoming: 'القادمة', history: 'السجل', payNotices: 'إشعارات الدفع من العملاء', recordPayment: 'تسجيل دفعة', deliver: 'التسليم', markDelivered: 'تم التسليم (ينشئ عملية البيع)', editBooking: 'تعديل أو إلغاء', pricePerT: 'السعر للطن (₺)', cancelBooking: 'إلغاء الحجز', tapAgain: 'اضغط مرة أخرى للتأكيد', freeOn: '{t} طن متاحة في ذلك اليوم', closeDayHint: 'ضع 0 لإغلاق اليوم (عطلة، صيانة) أو رقمًا أصغر لتقييده.', capacityT: 'الطاقة (طن)', holidayEg: 'مثال: عطلة', bookingSettings: 'حجز الكومبوست', bookingSettingsHint: 'ما يمكن للعملاء حجزه: المنتج والسعر والحد الأدنى والعربون وكم طنًا لكل يوم.', depositPct: 'العربون (%)', minQty: 'أقل طلب (طن)', leadDays: 'الحجز قبل … أيام على الأقل', horizonDays: 'المدة التي يراها العملاء', bookRule1: 'الحد الأدنى {min} طن · الحجز قبل {lead} يوم على الأقل', bookRule2: 'بعد الموافقة يرجى دفع عربون {pct}% للتأكيد.', bookRule3: 'لتعديل الحجز أو إلغائه يرجى الاتصال بنا.', pickDay: 'اختر يومًا', freeLegend: 'طن متاح', bookFor: 'حجز ليوم {date}', reqNoteEg: 'مثال: رقم الشاحنة، وقت الاستلام', sendRequest: 'إرسال الطلب', reqHint: 'سنؤكد طلبك ونرسل لك إشعارًا.', iPaid: 'قمت بالدفع', iPaidHint: 'أخبرنا بما دفعت. نؤكده عند وصوله إلى حسابنا.', forOrder: 'للحجز', payNoteEg: 'مثال: مرجع التحويل', noOrdersYet: 'لا توجد حجوزات بعد', callToChange: 'للتعديل أو الإلغاء يرجى الاتصال بنا.', bs_requested: 'قيد الانتظار', bs_approved: 'مؤكد', bs_delivered: 'تم التسليم', bs_rejected: 'غير ممكن', bs_cancelled: 'ملغى', accountant: 'محاسب (عرض فقط)', roleHint_accountant: 'يرى المبيعات والمشتريات والصندوق والحسابات والربح والتصدير. لا يغيّر شيئًا ولا يفتح الجداول.', roleHint_customer: 'شاشة حجز الكومبوست فقط: الأيام المتاحة وحجوزاته وحسابه.', ev_stockWarn: 'المخزون 70% (اطلب قريبًا)', ev_bookingNew: 'طلب حجز كومبوست جديد', ev_payNotice: 'العميل يفيد بالدفع', accounts: 'الحسابات', profit: 'الربح', bookings: 'الحجوزات', book: 'احجز', myorders: 'طلباتي', cat_customer: 'دفعة من عميل', cat_supplier: 'دفعة لمورد', cat_other_in: 'دخل آخر', cat_wages: 'الرواتب', cat_energy: 'الكهرباء والوقود', cat_rent: 'الإيجار', cat_transport: 'النقل', cat_maintenance: 'الإصلاح والصيانة', cat_tax: 'الضرائب والرسوم', cat_refund: 'استرداد لعميل', cat_other_out: 'مصروف آخر', owesUs: 'مدين لك', weOweThem: 'عليك له', advance: 'دفعة مقدمة', prepaid: 'دفعت مقدمًا', settled: 'مسوّى', recordReceived: 'تسجيل مبلغ مستلم', recordPaid: 'تسجيل دفعة', youOwe: 'المستحق عليك', yourCredit: 'رصيدك الدائن',
+  warn: 'اطلب قريبًا', alertWarn: '{item}: المتبقي {qty} ({pct}% من {rp})، اطلب قريبًا', soldQty: 'الكمية المباعة', entries: 'عدد القيود', net: 'الصافي',
   notifs: 'الإشعارات', noNotifs: 'لا توجد إشعارات بعد', pushTitle: 'الإشعارات على هذا الهاتف', pushOn: 'تفعيل الإشعارات', pushOnHint: 'تصلك التنبيهات على هذا الهاتف حتى والتطبيق مغلق: المخزون المنخفض والتقارير والتعليقات وغيرها.', pushBanner: 'استقبل التنبيهات على هذا الهاتف', pushEnabled: 'الإشعارات مفعّلة على هذا الهاتف', pushTest: 'إرسال تجربة', pushOff: 'إيقاف', pushOffDone: 'تم إيقاف الإشعارات على هذا الهاتف', pushBlocked: 'الإشعارات محظورة. افتح إعدادات الهاتف ← التطبيقات ← هذا التطبيق (أو المتصفح) ← الإشعارات، واسمح بها.', pushDismissed: 'لم تسمح بالإشعارات. اضغط الزر مرة أخرى واختر «السماح».', pushIos: 'على الآيفون: أضف التطبيق أولًا إلى الشاشة الرئيسية (مشاركة ← إضافة إلى الشاشة الرئيسية)، ثم افتحه من الأيقونة وفعّل الإشعارات من هنا.', pushUnsupported: 'هذا المتصفح لا يعرض الإشعارات. استخدم Chrome أو Samsung Internet على أندرويد، أو التطبيق المثبّت على الآيفون.', pushWeb: 'إشعارات الهاتف تعمل في التطبيق المثبّت (رابط Vercel). هنا تظهر الإشعارات في الجرس 🔔.', pushFailed: 'تعذّر تفعيل الإشعارات. تحقق من الإنترنت وحاول مرة أخرى.', pushNoKey: 'مفتاح Firebase غير موجود في Apps Script (خصائص النص البرمجي ← FCM_KEY).', pushNoDevice: 'هذا الهاتف غير مسجّل بعد. أوقف الإشعارات ثم فعّلها مرة أخرى.', testSent: 'تم إرسال التجربة. ستصل خلال ثوانٍ.', notifyRules: 'من يستقبل كل إشعار', notifyRulesHint: 'اختر الأدوار التي تستقبل كل إشعار. يستقبل كل شخص أخبار شركته فقط، ولا يُرسَل إشعار لمن قام بالتغيير.', ev_lowStock: 'مخزون منخفض', ev_report: 'تقرير يومي فيه مشاكل', ev_comment: 'تعليق جديد', ev_bigSale: 'عملية بيع كبيرة', ev_production: 'اكتمل الإنتاج', ev_expiring: 'دفعات تنتهي صلاحيتها قريبًا', ev_feedback: 'مشكلة أُبلغ عنها في التطبيق', ev_reportReminder: 'تذكير بالتقرير اليومي', ev_reportMissing: 'لم يُرسَل التقرير اليومي', ev_summary: 'ملخص المساء', reminderHour: 'وقت التذكير بالتقرير', escalateHour: 'وقت تنبيه التقرير المفقود', summaryHour: 'وقت ملخص المساء', bigSaleL: 'عملية البيع الكبيرة ابتداءً من (₺)',
   range_today: 'اليوم', range_yesterday: 'أمس', range_d7: '7 أيام', range_d30: '30 يومًا', range_month: 'هذا الشهر', range_ytd: 'منذ بداية السنة', range_m12: '12 شهرًا', range_custom: 'مخصص', from: 'من', to: 'إلى', vsPrev: 'مقارنة بالفترة السابقة', kpiSales: 'المبيعات', kpiNet: 'الوارد − المنصرف', kpiProd: 'الإنتاج', kpiPurch: 'المشتريات', kpiYieldShort: 'مردود الرقائق', avgPrice: 'متوسط سعر العبوة', salesPerDay: 'المبيعات اليومية', salesPerMonth: 'المبيعات الشهرية', invoiceNo: 'رقم الفاتورة', noteL: 'ملاحظة', comments: 'التعليقات', addComment: 'اكتب تعليقًا…', sendComment: 'إرسال', reportProblem: 'الإبلاغ عن مشكلة', reportProblemHint: 'صف ما حدث وفي أي شاشة. سيراه المسؤول.', problemSent: 'شكرًا، تم الإرسال إلى المسؤول', exportTitle: 'تصدير للمحاسب', exportHint: 'ينشئ ملف Excel واحدًا للشهر المختار: المبيعات والمشتريات والصندوق. أرسله إلى محاسبك.', exportBtn: 'إنشاء ملف Excel', exportReady: 'جاهز: نزّل ملف Excel', monthL: 'الشهر', versionL: 'إصدار التطبيق', recentReports: 'آخر التقارير',
   updating: 'جارٍ التحديث…',
@@ -424,10 +454,10 @@ ar: {
   co_ALL: 'كل الشركات', co_COMPOST: 'الكومبوست', co_CHIPS: 'رقائق الفطر',
   kpiSales7: 'المبيعات · 7 أيام', kpiCash: 'الوارد − المنصرف · 7 أيام', kpiOutput: 'الإنتاج · 7 أيام', kpiYield: 'مردود الرقائق', kpiCostBag: 'تكلفة العبوة',
   alerts: 'يحتاج إلى متابعة', noAlerts: 'لا يوجد ما يحتاج إلى متابعة الآن',
-  alertLow: '{item}: المتبقي {qty}، حد إعادة الطلب {rp}', alertExp: 'الدفعة {lot} من {item} تنتهي صلاحيتها خلال {d} أيام', alertReport: '{co}: لم يُرسَل تقرير اليوم',
+  alertLow: '{item}: المتبقي {qty} ({pct}% من {rp})، اطلب الآن', alertExp: 'الدفعة {lot} من {item} تنتهي صلاحيتها خلال {d} أيام', alertReport: '{co}: لم يُرسَل تقرير اليوم',
   salesTrend: 'المبيعات، آخر 14 يومًا', openOrders: 'أوامر الإنتاج المفتوحة', seeAll: 'عرض الكل',
   search: 'بحث…', all: 'الكل', raw: 'المواد الخام', packaging: 'مواد التعبئة', product: 'المنتجات',
-  inStock: 'متوفر', low: 'منخفض', out: 'نفد', onHand: 'الرصيد', reorderAt: 'حد إعادة الطلب', avgCost: 'متوسط التكلفة', value: 'قيمة المخزون',
+  inStock: 'متوفر', low: 'اطلب الآن', out: 'نفد', onHand: 'الرصيد', reorderAt: 'مستوى المخزون الكامل (100%)', avgCost: 'متوسط التكلفة', value: 'قيمة المخزون',
   batches: 'الدفعات', lot: 'الدفعة', expires: 'تاريخ الانتهاء', source: 'المصدر', receive: 'استلام بضاعة', movements: 'آخر الحركات',
   planned: 'مخطط', inProgress: 'قيد التنفيذ', done: 'منجز', newOrder: 'أمر إنتاج جديد', recipe: 'الوصفة', quantity: 'الكمية',
   materials: 'المواد المطلوبة', needed: 'المطلوب', available: 'المتوفر', short: 'نقص {n}', enough: 'المخزون كافٍ لهذا الأمر',
@@ -447,6 +477,9 @@ ar: {
   unit_kg: 'كغ', unit_t: 'طن', unit_pcs: 'قطعة', unit_l: 'لتر'
 },
 ru: {
+  maxQtyErr: 'Больше, чем позволяет одна бронь; разделите или позвоните нам', fullDay: 'Занято', avail: 'свободно', fewLeft: 'осталось мало', upTo: 'В этот день можно забронировать до {n} т', maxPerOrder: 'Максимум на бронь (т)', maxPerOrderHint: 'Клиенты не видят реальную мощность: только ✓ (свободно), «≤ N т», если осталось мало, или «Занято».', threeMonths: '3 месяца', oneMonth: '1 месяц', daysW: 'дней', bookRule4: 'До {max} т на одну бронь',
+  noCapacity: 'В этот день недостаточно свободных тонн', badDate: 'Эту дату нельзя забронировать', minQtyErr: 'Меньше минимального количества', badStatus: 'Эту бронь больше нельзя изменить', kpiProfit: 'Прибыль', mainSheet: 'Основная таблица (пользователи)', customerAccount: 'Название клиента', customerAccountHint: 'Точно как в продажах и бронях. Клиент видит только этот счёт.', needPartner: 'Укажите клиента или поставщика', category: 'Категория', catHint: 'Платежи клиентов и поставщикам закрывают их счета. Зарплата, энергия, аренда и прочее — расходы в прибыли.', cogs: 'Себестоимость проданного', grossProfit: 'Валовая прибыль', totalExpenses: 'Всего расходов', netProfit: 'Чистая прибыль', howProfit: 'Как считается прибыль', howProfit1: 'Продажи = всё отгруженное и выставленное в периоде, оплачено или нет.', howProfit2: 'Себестоимость = фактическая стоимость материалов проданных партий.', howProfit3: 'Расходы = платежи с категорией зарплата, энергия, аренда, транспорт, ремонт, налоги или прочее.', howProfit4: 'Авансы и неоплаченные счета не меняют прибыль — они видны в «Расчётах». Суммы без НДС, как введены.', custOwe: 'Клиенты должны вам', custAdvance: 'Авансы клиентов', weOwe: 'Вы должны поставщикам', customers: 'Клиенты', suppliers: 'Поставщики', billed: 'Выставлено', paidL: 'Оплачено', balance: 'Сальдо', deposit: 'Предоплата', dailyCap: 'Дневная мощность', seeSettings: 'задаётся в Настройках', closeDay: 'Закрыть или ограничить день', newBooking: 'Новая бронь', closed: 'Закрыто', waitingApproval: 'Ждут подтверждения', reject: 'Отклонить', approve: 'Подтвердить', upcoming: 'Предстоящие', history: 'История', payNotices: 'Уведомления клиентов об оплате', recordPayment: 'Записать оплату', deliver: 'Отгрузка', markDelivered: 'Отгружено (создаёт продажу)', editBooking: 'Изменить или отменить', pricePerT: 'Цена за тонну (₺)', cancelBooking: 'Отменить бронь', tapAgain: 'Нажмите ещё раз для подтверждения', freeOn: 'В этот день свободно {t} т', closeDayHint: 'Укажите 0, чтобы закрыть день (праздник, ремонт), или меньшее число, чтобы ограничить.', capacityT: 'Мощность (т)', holidayEg: 'напр. Праздник', bookingSettings: 'Бронирование компоста', bookingSettingsHint: 'Что клиенты могут бронировать: продукт, цена, минимум, предоплата и тонн в каждый день недели.', depositPct: 'Предоплата (%)', minQty: 'Минимальный заказ (т)', leadDays: 'Бронь минимум за … дней', horizonDays: 'Клиенты видят', bookRule1: 'Минимум {min} т · бронь минимум за {lead} дн.', bookRule2: 'После подтверждения внесите предоплату {pct}%.', bookRule3: 'Чтобы изменить или отменить бронь, позвоните нам.', pickDay: 'Выберите день', freeLegend: 'свободно т', bookFor: 'Бронь на {date}', reqNoteEg: 'напр. номер машины, время', sendRequest: 'Отправить заявку', reqHint: 'Мы подтвердим заявку и пришлём уведомление.', iPaid: 'Я оплатил', iPaidHint: 'Сообщите сумму. Мы подтвердим, когда она поступит.', forOrder: 'Для брони', payNoteEg: 'напр. номер перевода', noOrdersYet: 'Броней пока нет', callToChange: 'Чтобы изменить или отменить, позвоните нам.', bs_requested: 'Ожидает', bs_approved: 'Подтверждено', bs_delivered: 'Отгружено', bs_rejected: 'Отклонено', bs_cancelled: 'Отменено', accountant: 'Бухгалтер (только просмотр)', roleHint_accountant: 'Видит продажи, закупки, кассу, расчёты, прибыль и выгрузки. Ничего не меняет и не открывает таблицы.', roleHint_customer: 'Только бронирование компоста: свободные дни, свои брони и свой счёт.', ev_stockWarn: 'Запас 70% (скоро заказать)', ev_bookingNew: 'Новая заявка на компост', ev_payNotice: 'Клиент сообщил об оплате', accounts: 'Расчёты', profit: 'Прибыль', bookings: 'Брони', book: 'Забронировать', myorders: 'Мои заказы', cat_customer: 'Оплата клиента', cat_supplier: 'Оплата поставщику', cat_other_in: 'Прочий доход', cat_wages: 'Зарплата', cat_energy: 'Электричество и топливо', cat_rent: 'Аренда', cat_transport: 'Транспорт', cat_maintenance: 'Ремонт и обслуживание', cat_tax: 'Налоги и сборы', cat_refund: 'Возврат клиенту', cat_other_out: 'Прочий расход', owesUs: 'должен вам', weOweThem: 'вы должны', advance: 'аванс', prepaid: 'вы предоплатили', settled: 'закрыто', recordReceived: 'Записать поступление', recordPaid: 'Записать оплату', youOwe: 'Ваш долг', yourCredit: 'Ваш аванс',
+  warn: 'Скоро заказать', alertWarn: '{item}: осталось {qty} ({pct}% от {rp}), скоро закажите', soldQty: 'Продано', entries: 'Записей', net: 'Итого',
   notifs: 'Уведомления', noNotifs: 'Уведомлений пока нет', pushTitle: 'Уведомления на этом телефоне', pushOn: 'Включить уведомления', pushOnHint: 'Оповещения на этот телефон, даже когда приложение закрыто: низкий остаток, отчёты, комментарии и другое.', pushBanner: 'Получайте оповещения на этот телефон', pushEnabled: 'Уведомления на этом телефоне включены', pushTest: 'Отправить тест', pushOff: 'Выключить', pushOffDone: 'Уведомления на этом телефоне выключены', pushBlocked: 'Уведомления заблокированы. Откройте настройки телефона → Приложения → это приложение (или браузер) → Уведомления и разрешите их.', pushDismissed: 'Вы не разрешили уведомления. Нажмите кнопку ещё раз и выберите «Разрешить».', pushIos: 'На iPhone: сначала добавьте приложение на экран «Домой» (Поделиться → На экран «Домой»), затем откройте его с иконки и включите уведомления здесь.', pushUnsupported: 'Этот браузер не показывает уведомления. Используйте Chrome или Samsung Internet на Android либо установленное приложение на iPhone.', pushWeb: 'Уведомления на телефон работают в установленном приложении (ссылка Vercel). Здесь они видны под значком 🔔.', pushFailed: 'Не удалось включить уведомления. Проверьте интернет и попробуйте снова.', pushNoKey: 'В Apps Script нет ключа Firebase (Свойства скрипта → FCM_KEY).', pushNoDevice: 'Этот телефон ещё не зарегистрирован. Выключите и снова включите уведомления.', testSent: 'Тест отправлен. Он придёт через несколько секунд.', notifyRules: 'Кто какие уведомления получает', notifyRulesHint: 'Отметьте роли для каждого уведомления. Каждый получает новости только своей компании. Автор изменения уведомление не получает.', ev_lowStock: 'Низкий остаток', ev_report: 'Ежедневный отчёт с проблемами', ev_comment: 'Новый комментарий', ev_bigSale: 'Крупная продажа', ev_production: 'Выпуск завершён', ev_expiring: 'Партии с истекающим сроком', ev_feedback: 'Сообщение о проблеме в приложении', ev_reportReminder: 'Напоминание о ежедневном отчёте', ev_reportMissing: 'Ежедневный отчёт не отправлен', ev_summary: 'Вечерняя сводка', reminderHour: 'Напоминание об отчёте в', escalateHour: 'Оповещение об отсутствии отчёта в', summaryHour: 'Вечерняя сводка в', bigSaleL: 'Крупная продажа от (₺)',
   range_today: 'Сегодня', range_yesterday: 'Вчера', range_d7: '7 дней', range_d30: '30 дней', range_month: 'Этот месяц', range_ytd: 'С начала года', range_m12: '12 месяцев', range_custom: 'Период', from: 'С', to: 'По', vsPrev: 'к предыдущему периоду', kpiSales: 'Продажи', kpiNet: 'Приход − расход', kpiProd: 'Выпуск', kpiPurch: 'Закупки', kpiYieldShort: 'Выход чипсов', avgPrice: 'Средняя цена пачки', salesPerDay: 'Продажи по дням', salesPerMonth: 'Продажи по месяцам', invoiceNo: '№ счёта-фактуры', noteL: 'Примечание', comments: 'Комментарии', addComment: 'Напишите комментарий…', sendComment: 'Отправить', reportProblem: 'Сообщить о проблеме', reportProblemHint: 'Опишите, что случилось и на каком экране. Администратор это увидит.', problemSent: 'Спасибо, отправлено администратору', exportTitle: 'Выгрузка для бухгалтера', exportHint: 'Создаёт один файл Excel за выбранный месяц: продажи, закупки и касса. Отправьте его бухгалтеру.', exportBtn: 'Создать файл Excel', exportReady: 'Готово: скачайте файл Excel', monthL: 'Месяц', versionL: 'Версия приложения', recentReports: 'Последние отчёты',
   updating: 'Обновление…',
@@ -478,10 +511,10 @@ ru: {
   co_ALL: 'Все компании', co_COMPOST: 'Компост', co_CHIPS: 'Грибные чипсы',
   kpiSales7: 'Продажи · 7 дней', kpiCash: 'Приход − расход · 7 дней', kpiOutput: 'Выпуск · 7 дней', kpiYield: 'Выход чипсов', kpiCostBag: 'Себестоимость пачки',
   alerts: 'Требует внимания', noAlerts: 'Сейчас всё в порядке',
-  alertLow: '{item}: осталось {qty}, минимальный остаток {rp}', alertExp: 'Партия {lot} ({item}): срок годности истекает через {d} дн.', alertReport: '{co}: отчёт за сегодня не отправлен',
+  alertLow: '{item}: осталось {qty} ({pct}% от {rp}), закажите сейчас', alertExp: 'Партия {lot} ({item}): срок годности истекает через {d} дн.', alertReport: '{co}: отчёт за сегодня не отправлен',
   salesTrend: 'Продажи за 14 дней', openOrders: 'Открытые производственные заказы', seeAll: 'Все',
   search: 'Поиск…', all: 'Все', raw: 'Сырьё', packaging: 'Упаковка', product: 'Продукция',
-  inStock: 'В наличии', low: 'Мало', out: 'Нет в наличии', onHand: 'Остаток', reorderAt: 'Минимальный остаток', avgCost: 'Средняя себестоимость', value: 'Стоимость запаса',
+  inStock: 'В наличии', low: 'Заказать сейчас', out: 'Нет в наличии', onHand: 'Остаток', reorderAt: 'Полный запас (100%)', avgCost: 'Средняя себестоимость', value: 'Стоимость запаса',
   batches: 'Партии', lot: 'Партия', expires: 'Годен до', source: 'Источник', receive: 'Приёмка товара', movements: 'Последние операции',
   planned: 'Запланирован', inProgress: 'В работе', done: 'Выполнен', newOrder: 'Новый производственный заказ', recipe: 'Рецептура', quantity: 'Количество',
   materials: 'Необходимые материалы', needed: 'Нужно', available: 'В наличии', short: 'Не хватает {n}', enough: 'Запаса для этого заказа достаточно',
@@ -509,7 +542,10 @@ function addDays(ymd, n) { const p = ymd.split('-').map(Number); const d = new D
 function daysBetween(a, b) { const pa = a.split('-').map(Number), pb = b.split('-').map(Number); return Math.round((new Date(pb[0], pb[1] - 1, pb[2]) - new Date(pa[0], pa[1] - 1, pa[2])) / 864e5); }
 function r3(n) { return Math.round(n * 1000) / 1000; }
 function onHand(code) { const it = DB.items[code]; return it ? r3(it.batches.reduce((s, b) => s + b.qty, 0)) : 0; }
-function status(code) { const it = DB.items[code], q = onHand(code); return q <= 0 ? 'out' : (it.rp > 0 && q < it.rp ? 'low' : 'ok'); }
+/* Stock level: the number in 'reorder point' is your full stock level (100%). Red at 40% or less, yellow at 70% or less. */
+const LV_RED = 0.4, LV_YELLOW = 0.7;
+function levelPct(code) { const it = DB.items[code]; return it && it.rp > 0 ? onHand(code) / it.rp * 100 : null; }
+function status(code) { const it = DB.items[code], q = onHand(code); if (q <= 0) return 'out'; if (!(it.rp > 0)) return 'ok'; return q <= it.rp * LV_RED ? 'low' : q <= it.rp * LV_YELLOW ? 'warn' : 'ok'; }
 function recipeNeeds(rid, qty) { const r = RECIPES.find(x => x.id === rid); return r.lines.map(([code, q]) => ({ code, need: r3(q * qty / r.per), have: onHand(code) })); }
 function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
 function call(action, payload) {
@@ -547,7 +583,7 @@ function iname(code) { const it = DB.items[code]; return it ? (it.n[S.lang] || i
 function unit(code) { const it = DB.items[code]; return it ? t('unit_' + it.unit) : ''; }
 function fq(code, q) { const it = DB.items[code]; return nf(q, it && it.unit === 't' ? 2 : 1) + ' ' + unit(code); }
 function rname(r) { return r ? iname(r.out) + ' · ' + iname(r.main) : ''; }
-function errText(e) { const m = (e && e.message) || ''; return ({ NOT_ENOUGH: t('notEnoughStock'), VALIDATION: t('required'), FORBIDDEN: t('viewOnly'), LOCKED: t('locked'), BADLOGIN: t('wrongPin'), FUTURE_DATE: t('required'), PIN_RULE: t('pinRule'), NAME_TAKEN: t('nameTaken'), LAST_ADMIN: t('lastAdmin'), offline: t('offlineMsg') })[m] || t('error'); }
+function errText(e) { const m = (e && e.message) || ''; return ({ NOT_ENOUGH: t('notEnoughStock'), VALIDATION: t('required'), FORBIDDEN: t('viewOnly'), LOCKED: t('locked'), BADLOGIN: t('wrongPin'), FUTURE_DATE: t('required'), PIN_RULE: t('pinRule'), NAME_TAKEN: t('nameTaken'), LAST_ADMIN: t('lastAdmin'), offline: t('offlineMsg'), NO_CAPACITY: t('noCapacity'), BAD_DATE: t('badDate'), MIN_QTY: t('minQtyErr'), MAX_QTY: t('maxQtyErr'), BAD_STATUS: t('badStatus') })[m] || t('error'); }
 function isAdmin() { return S.user && S.user.role === 'admin'; }
 function canEdit() { return S.user && (S.user.role === 'admin' || S.user.role === 'manager'); }
 function canProduce() { return canEdit() || (S.user && S.user.role === 'operator'); }
@@ -557,7 +593,7 @@ async function act(action, payload, btn, msg) {
   catch (e) { toast(errText(e), true); if (btn && document.body.contains(btn)) { btn.disabled = false; btn.textContent = btn.dataset.label; } }
 }
 function logout() { PUSH.signOut(); store('ops_token', null); store('ops_snap', null); S.user = null; DB = null; showLogin(); }
-const APP_V = '2.3';
+const APP_V = '3.1';
 const LOGO = '<span class="lg-l"><svg viewBox="56 34 400 400"><g transform="translate(256,256) scale(1.0) translate(-256,-285)"><path d="M198,392 C206,336 306,336 314,392 Z" fill="#2f7d5d" stroke="#f7f5ee" stroke-width="12" paint-order="stroke"/><path d="M230.5,194 Q245.8,286.0 227.95,382 L284.05,382 Q266.2,286.0 281.5,194 Z" fill="#2f7d5d" stroke="#f7f5ee" stroke-width="12" stroke-linejoin="round" paint-order="stroke"/><path d="M150.5,254 Q197.0,316.0 210.35,382 L266.45,382 Q217.39999999999998,316.0 201.5,254 Z" fill="#2f7d5d" stroke="#f7f5ee" stroke-width="12" stroke-linejoin="round" paint-order="stroke"/><path d="M312.84,252 Q295.95599999999996,315.0 246.36400000000003,382 L301.716,382 Q316.084,315.0 363.16,252 Z" fill="#2f7d5d" stroke="#f7f5ee" stroke-width="12" stroke-linejoin="round" paint-order="stroke"/><path d="M230.5,300 Q245.8,339.0 227.95,382 L284.05,382 Q266.2,339.0 281.5,300 Z" fill="#2f7d5d" stroke="#f7f5ee" stroke-width="12" stroke-linejoin="round" paint-order="stroke"/><path d="M129.6,322 Q183.18,350.0 210.24,382 L255.12,382 Q199.5,350.0 170.4,322 Z" fill="#2f7d5d" stroke="#f7f5ee" stroke-width="12" stroke-linejoin="round" paint-order="stroke"/><path d="M340.62,322 Q311.688,350.0 257.562,382 L300.198,382 Q327.192,350.0 379.38,322 Z" fill="#2f7d5d" stroke="#f7f5ee" stroke-width="12" stroke-linejoin="round" paint-order="stroke"/><g transform="rotate(0 256 190)"><path d="M181.0,190 C177.0,130.6 214.0,122.67999999999999 256,124 C298.0,122.67999999999999 335.0,130.6 331.0,190 C301.0,200.56 211.0,200.56 181.0,190 Z" fill="#1d5a43" stroke="#f7f5ee" stroke-width="12" stroke-linejoin="round" paint-order="stroke"/><path d="M187.0,191 C211.0,200.56 301.0,200.56 325.0,191 C298.0,212.44 214.0,212.44 187.0,191 Z" fill="#7cc3a0"/><line x1="224.05" y1="195.28" x2="233.63500000000002" y2="204.52" stroke="#f7f5ee" stroke-width="2.5" stroke-linecap="round" opacity=".55"/><line x1="240.1" y1="195.28" x2="244.87" y2="204.52" stroke="#f7f5ee" stroke-width="2.5" stroke-linecap="round" opacity=".55"/><line x1="256.15" y1="195.28" x2="256.10499999999996" y2="204.52" stroke="#f7f5ee" stroke-width="2.5" stroke-linecap="round" opacity=".55"/><line x1="272.2" y1="195.28" x2="267.34" y2="204.52" stroke="#f7f5ee" stroke-width="2.5" stroke-linecap="round" opacity=".55"/><line x1="288.25" y1="195.28" x2="278.575" y2="204.52" stroke="#f7f5ee" stroke-width="2.5" stroke-linecap="round" opacity=".55"/></g><g transform="rotate(-14 176 250)"><path d="M101.0,250 C97.0,192.4 134.0,184.72 176,186 C218.0,184.72 255.0,192.4 251.0,250 C221.0,260.24 131.0,260.24 101.0,250 Z" fill="#1d5a43" stroke="#f7f5ee" stroke-width="12" stroke-linejoin="round" paint-order="stroke"/><path d="M107.0,251 C131.0,260.24 221.0,260.24 245.0,251 C218.0,271.76 134.0,271.76 107.0,251 Z" fill="#7cc3a0"/><line x1="144.05" y1="255.12" x2="153.63500000000002" y2="264.08" stroke="#f7f5ee" stroke-width="2.5" stroke-linecap="round" opacity=".55"/><line x1="160.1" y1="255.12" x2="164.87" y2="264.08" stroke="#f7f5ee" stroke-width="2.5" stroke-linecap="round" opacity=".55"/><line x1="176.15" y1="255.12" x2="176.10500000000002" y2="264.08" stroke="#f7f5ee" stroke-width="2.5" stroke-linecap="round" opacity=".55"/><line x1="192.2" y1="255.12" x2="187.34" y2="264.08" stroke="#f7f5ee" stroke-width="2.5" stroke-linecap="round" opacity=".55"/><line x1="208.25" y1="255.12" x2="198.575" y2="264.08" stroke="#f7f5ee" stroke-width="2.5" stroke-linecap="round" opacity=".55"/></g><g transform="rotate(13 338 248)"><path d="M264.0,248 C260.0,192.2 296.56,184.76 338,186 C379.44,184.76 416.0,192.2 412.0,248 C382.4,257.92 293.6,257.92 264.0,248 Z" fill="#1d5a43" stroke="#f7f5ee" stroke-width="12" stroke-linejoin="round" paint-order="stroke"/><path d="M270.0,249 C293.6,257.92 382.4,257.92 406.0,249 C379.44,269.08 296.56,269.08 270.0,249 Z" fill="#7cc3a0"/><line x1="306.476" y1="252.96" x2="315.9332" y2="261.64" stroke="#f7f5ee" stroke-width="2.5" stroke-linecap="round" opacity=".55"/><line x1="322.312" y1="252.96" x2="327.0184" y2="261.64" stroke="#f7f5ee" stroke-width="2.5" stroke-linecap="round" opacity=".55"/><line x1="338.14799999999997" y1="252.96" x2="338.1036" y2="261.64" stroke="#f7f5ee" stroke-width="2.5" stroke-linecap="round" opacity=".55"/><line x1="353.984" y1="252.96" x2="349.1888" y2="261.64" stroke="#f7f5ee" stroke-width="2.5" stroke-linecap="round" opacity=".55"/><line x1="369.82" y1="252.96" x2="360.274" y2="261.64" stroke="#f7f5ee" stroke-width="2.5" stroke-linecap="round" opacity=".55"/></g><g transform="rotate(-3 256 296)"><path d="M181.0,296 C177.0,238.4 214.0,230.72 256,232 C298.0,230.72 335.0,238.4 331.0,296 C301.0,306.24 211.0,306.24 181.0,296 Z" fill="#1d5a43" stroke="#f7f5ee" stroke-width="12" stroke-linejoin="round" paint-order="stroke"/><path d="M187.0,297 C211.0,306.24 301.0,306.24 325.0,297 C298.0,317.76 214.0,317.76 187.0,297 Z" fill="#7cc3a0"/><line x1="224.05" y1="301.12" x2="233.63500000000002" y2="310.08" stroke="#f7f5ee" stroke-width="2.5" stroke-linecap="round" opacity=".55"/><line x1="240.1" y1="301.12" x2="244.87" y2="310.08" stroke="#f7f5ee" stroke-width="2.5" stroke-linecap="round" opacity=".55"/><line x1="256.15" y1="301.12" x2="256.10499999999996" y2="310.08" stroke="#f7f5ee" stroke-width="2.5" stroke-linecap="round" opacity=".55"/><line x1="272.2" y1="301.12" x2="267.34" y2="310.08" stroke="#f7f5ee" stroke-width="2.5" stroke-linecap="round" opacity=".55"/><line x1="288.25" y1="301.12" x2="278.575" y2="310.08" stroke="#f7f5ee" stroke-width="2.5" stroke-linecap="round" opacity=".55"/></g><g transform="rotate(-22 150 318)"><path d="M90.0,318 C86.0,269.4 116.4,262.92 150,264 C183.6,262.92 214.0,269.4 210.0,318 C186.0,326.64 114.0,326.64 90.0,318 Z" fill="#1d5a43" stroke="#f7f5ee" stroke-width="12" stroke-linejoin="round" paint-order="stroke"/><path d="M96.0,319 C114.0,326.64 186.0,326.64 204.0,319 C183.6,336.36 116.4,336.36 96.0,319 Z" fill="#7cc3a0"/><line x1="124.44" y1="322.32" x2="132.108" y2="329.88" stroke="#f7f5ee" stroke-width="2.5" stroke-linecap="round" opacity=".55"/><line x1="137.28" y1="322.32" x2="141.096" y2="329.88" stroke="#f7f5ee" stroke-width="2.5" stroke-linecap="round" opacity=".55"/><line x1="150.12" y1="322.32" x2="150.084" y2="329.88" stroke="#f7f5ee" stroke-width="2.5" stroke-linecap="round" opacity=".55"/><line x1="162.95999999999998" y1="322.32" x2="159.07199999999997" y2="329.88" stroke="#f7f5ee" stroke-width="2.5" stroke-linecap="round" opacity=".55"/><line x1="175.8" y1="322.32" x2="168.06" y2="329.88" stroke="#f7f5ee" stroke-width="2.5" stroke-linecap="round" opacity=".55"/></g><g transform="rotate(20 360 318)"><path d="M303.0,318 C299.0,271.2 328.08,264.96 360,266 C391.92,264.96 421.0,271.2 417.0,318 C394.2,326.32 325.8,326.32 303.0,318 Z" fill="#1d5a43" stroke="#f7f5ee" stroke-width="12" stroke-linejoin="round" paint-order="stroke"/><path d="M309.0,319 C325.8,326.32 394.2,326.32 411.0,319 C391.92,335.68 328.08,335.68 309.0,319 Z" fill="#7cc3a0"/><line x1="335.71799999999996" y1="322.16" x2="343.0026" y2="329.44" stroke="#f7f5ee" stroke-width="2.5" stroke-linecap="round" opacity=".55"/><line x1="347.916" y1="322.16" x2="351.5412" y2="329.44" stroke="#f7f5ee" stroke-width="2.5" stroke-linecap="round" opacity=".55"/><line x1="360.114" y1="322.16" x2="360.0798" y2="329.44" stroke="#f7f5ee" stroke-width="2.5" stroke-linecap="round" opacity=".55"/><line x1="372.312" y1="322.16" x2="368.6184" y2="329.44" stroke="#f7f5ee" stroke-width="2.5" stroke-linecap="round" opacity=".55"/><line x1="384.51" y1="322.16" x2="377.157" y2="329.44" stroke="#f7f5ee" stroke-width="2.5" stroke-linecap="round" opacity=".55"/></g></g></svg></span><span class="lg-d"><svg viewBox="56 34 400 400"><g transform="translate(256,256) scale(1.0) translate(-256,-285)"><path d="M198,392 C206,336 306,336 314,392 Z" fill="#cfe9dc" stroke="#10291f" stroke-width="12" paint-order="stroke"/><path d="M230.5,194 Q245.8,286.0 227.95,382 L284.05,382 Q266.2,286.0 281.5,194 Z" fill="#cfe9dc" stroke="#10291f" stroke-width="12" stroke-linejoin="round" paint-order="stroke"/><path d="M150.5,254 Q197.0,316.0 210.35,382 L266.45,382 Q217.39999999999998,316.0 201.5,254 Z" fill="#cfe9dc" stroke="#10291f" stroke-width="12" stroke-linejoin="round" paint-order="stroke"/><path d="M312.84,252 Q295.95599999999996,315.0 246.36400000000003,382 L301.716,382 Q316.084,315.0 363.16,252 Z" fill="#cfe9dc" stroke="#10291f" stroke-width="12" stroke-linejoin="round" paint-order="stroke"/><path d="M230.5,300 Q245.8,339.0 227.95,382 L284.05,382 Q266.2,339.0 281.5,300 Z" fill="#cfe9dc" stroke="#10291f" stroke-width="12" stroke-linejoin="round" paint-order="stroke"/><path d="M129.6,322 Q183.18,350.0 210.24,382 L255.12,382 Q199.5,350.0 170.4,322 Z" fill="#cfe9dc" stroke="#10291f" stroke-width="12" stroke-linejoin="round" paint-order="stroke"/><path d="M340.62,322 Q311.688,350.0 257.562,382 L300.198,382 Q327.192,350.0 379.38,322 Z" fill="#cfe9dc" stroke="#10291f" stroke-width="12" stroke-linejoin="round" paint-order="stroke"/><g transform="rotate(0 256 190)"><path d="M181.0,190 C177.0,130.6 214.0,122.67999999999999 256,124 C298.0,122.67999999999999 335.0,130.6 331.0,190 C301.0,200.56 211.0,200.56 181.0,190 Z" fill="#f4efe2" stroke="#10291f" stroke-width="12" stroke-linejoin="round" paint-order="stroke"/><path d="M187.0,191 C211.0,200.56 301.0,200.56 325.0,191 C298.0,212.44 214.0,212.44 187.0,191 Z" fill="#7cc3a0"/><line x1="224.05" y1="195.28" x2="233.63500000000002" y2="204.52" stroke="#10291f" stroke-width="2.5" stroke-linecap="round" opacity=".55"/><line x1="240.1" y1="195.28" x2="244.87" y2="204.52" stroke="#10291f" stroke-width="2.5" stroke-linecap="round" opacity=".55"/><line x1="256.15" y1="195.28" x2="256.10499999999996" y2="204.52" stroke="#10291f" stroke-width="2.5" stroke-linecap="round" opacity=".55"/><line x1="272.2" y1="195.28" x2="267.34" y2="204.52" stroke="#10291f" stroke-width="2.5" stroke-linecap="round" opacity=".55"/><line x1="288.25" y1="195.28" x2="278.575" y2="204.52" stroke="#10291f" stroke-width="2.5" stroke-linecap="round" opacity=".55"/></g><g transform="rotate(-14 176 250)"><path d="M101.0,250 C97.0,192.4 134.0,184.72 176,186 C218.0,184.72 255.0,192.4 251.0,250 C221.0,260.24 131.0,260.24 101.0,250 Z" fill="#f4efe2" stroke="#10291f" stroke-width="12" stroke-linejoin="round" paint-order="stroke"/><path d="M107.0,251 C131.0,260.24 221.0,260.24 245.0,251 C218.0,271.76 134.0,271.76 107.0,251 Z" fill="#7cc3a0"/><line x1="144.05" y1="255.12" x2="153.63500000000002" y2="264.08" stroke="#10291f" stroke-width="2.5" stroke-linecap="round" opacity=".55"/><line x1="160.1" y1="255.12" x2="164.87" y2="264.08" stroke="#10291f" stroke-width="2.5" stroke-linecap="round" opacity=".55"/><line x1="176.15" y1="255.12" x2="176.10500000000002" y2="264.08" stroke="#10291f" stroke-width="2.5" stroke-linecap="round" opacity=".55"/><line x1="192.2" y1="255.12" x2="187.34" y2="264.08" stroke="#10291f" stroke-width="2.5" stroke-linecap="round" opacity=".55"/><line x1="208.25" y1="255.12" x2="198.575" y2="264.08" stroke="#10291f" stroke-width="2.5" stroke-linecap="round" opacity=".55"/></g><g transform="rotate(13 338 248)"><path d="M264.0,248 C260.0,192.2 296.56,184.76 338,186 C379.44,184.76 416.0,192.2 412.0,248 C382.4,257.92 293.6,257.92 264.0,248 Z" fill="#f4efe2" stroke="#10291f" stroke-width="12" stroke-linejoin="round" paint-order="stroke"/><path d="M270.0,249 C293.6,257.92 382.4,257.92 406.0,249 C379.44,269.08 296.56,269.08 270.0,249 Z" fill="#7cc3a0"/><line x1="306.476" y1="252.96" x2="315.9332" y2="261.64" stroke="#10291f" stroke-width="2.5" stroke-linecap="round" opacity=".55"/><line x1="322.312" y1="252.96" x2="327.0184" y2="261.64" stroke="#10291f" stroke-width="2.5" stroke-linecap="round" opacity=".55"/><line x1="338.14799999999997" y1="252.96" x2="338.1036" y2="261.64" stroke="#10291f" stroke-width="2.5" stroke-linecap="round" opacity=".55"/><line x1="353.984" y1="252.96" x2="349.1888" y2="261.64" stroke="#10291f" stroke-width="2.5" stroke-linecap="round" opacity=".55"/><line x1="369.82" y1="252.96" x2="360.274" y2="261.64" stroke="#10291f" stroke-width="2.5" stroke-linecap="round" opacity=".55"/></g><g transform="rotate(-3 256 296)"><path d="M181.0,296 C177.0,238.4 214.0,230.72 256,232 C298.0,230.72 335.0,238.4 331.0,296 C301.0,306.24 211.0,306.24 181.0,296 Z" fill="#f4efe2" stroke="#10291f" stroke-width="12" stroke-linejoin="round" paint-order="stroke"/><path d="M187.0,297 C211.0,306.24 301.0,306.24 325.0,297 C298.0,317.76 214.0,317.76 187.0,297 Z" fill="#7cc3a0"/><line x1="224.05" y1="301.12" x2="233.63500000000002" y2="310.08" stroke="#10291f" stroke-width="2.5" stroke-linecap="round" opacity=".55"/><line x1="240.1" y1="301.12" x2="244.87" y2="310.08" stroke="#10291f" stroke-width="2.5" stroke-linecap="round" opacity=".55"/><line x1="256.15" y1="301.12" x2="256.10499999999996" y2="310.08" stroke="#10291f" stroke-width="2.5" stroke-linecap="round" opacity=".55"/><line x1="272.2" y1="301.12" x2="267.34" y2="310.08" stroke="#10291f" stroke-width="2.5" stroke-linecap="round" opacity=".55"/><line x1="288.25" y1="301.12" x2="278.575" y2="310.08" stroke="#10291f" stroke-width="2.5" stroke-linecap="round" opacity=".55"/></g><g transform="rotate(-22 150 318)"><path d="M90.0,318 C86.0,269.4 116.4,262.92 150,264 C183.6,262.92 214.0,269.4 210.0,318 C186.0,326.64 114.0,326.64 90.0,318 Z" fill="#f4efe2" stroke="#10291f" stroke-width="12" stroke-linejoin="round" paint-order="stroke"/><path d="M96.0,319 C114.0,326.64 186.0,326.64 204.0,319 C183.6,336.36 116.4,336.36 96.0,319 Z" fill="#7cc3a0"/><line x1="124.44" y1="322.32" x2="132.108" y2="329.88" stroke="#10291f" stroke-width="2.5" stroke-linecap="round" opacity=".55"/><line x1="137.28" y1="322.32" x2="141.096" y2="329.88" stroke="#10291f" stroke-width="2.5" stroke-linecap="round" opacity=".55"/><line x1="150.12" y1="322.32" x2="150.084" y2="329.88" stroke="#10291f" stroke-width="2.5" stroke-linecap="round" opacity=".55"/><line x1="162.95999999999998" y1="322.32" x2="159.07199999999997" y2="329.88" stroke="#10291f" stroke-width="2.5" stroke-linecap="round" opacity=".55"/><line x1="175.8" y1="322.32" x2="168.06" y2="329.88" stroke="#10291f" stroke-width="2.5" stroke-linecap="round" opacity=".55"/></g><g transform="rotate(20 360 318)"><path d="M303.0,318 C299.0,271.2 328.08,264.96 360,266 C391.92,264.96 421.0,271.2 417.0,318 C394.2,326.32 325.8,326.32 303.0,318 Z" fill="#f4efe2" stroke="#10291f" stroke-width="12" stroke-linejoin="round" paint-order="stroke"/><path d="M309.0,319 C325.8,326.32 394.2,326.32 411.0,319 C391.92,335.68 328.08,335.68 309.0,319 Z" fill="#7cc3a0"/><line x1="335.71799999999996" y1="322.16" x2="343.0026" y2="329.44" stroke="#10291f" stroke-width="2.5" stroke-linecap="round" opacity=".55"/><line x1="347.916" y1="322.16" x2="351.5412" y2="329.44" stroke="#10291f" stroke-width="2.5" stroke-linecap="round" opacity=".55"/><line x1="360.114" y1="322.16" x2="360.0798" y2="329.44" stroke="#10291f" stroke-width="2.5" stroke-linecap="round" opacity=".55"/><line x1="372.312" y1="322.16" x2="368.6184" y2="329.44" stroke="#10291f" stroke-width="2.5" stroke-linecap="round" opacity=".55"/><line x1="384.51" y1="322.16" x2="377.157" y2="329.44" stroke="#10291f" stroke-width="2.5" stroke-linecap="round" opacity=".55"/></g></g></svg></span>';
 function coDot(co) { return co === 'COMPOST' || co === 'CHIPS' ? `<span class="cdot ${co}"></span>` : ''; }
 function coTag(co) { return `<span class="cotag ${co}">${esc(t('co_' + co))}</span>`; }
@@ -582,60 +618,39 @@ const ICON = {
   msg: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
   bug: '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M12 8v4"/><path d="M12 16h.01"/>',
   bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+  bookings: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/>',
+  book: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M12 13v6M9 16h6"/>',
+  myorders: '<path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/>',
+  profit: '<path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/>',
+  accounts: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
   plus: '<path d="M12 5v14M5 12h14"/>', back: '<path d="M15 5l-7 7 7 7"/>', chev: '<path d="M9 5l7 7-7 7"/>'
 };
 function ic(n, cls) { return '<svg class="ic ' + (cls || '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICON[n] + '</svg>'; }
 
+function startView(role) { return role === 'operator' ? 'factory' : role === 'customer' ? 'book' : 'home'; }
+function seesMoney() { return S.user && ['admin', 'owner', 'accountant'].includes(S.user.role); }
+function hasBooking() { return !!(DB && DB.booking) && S.user && ['admin', 'owner', 'manager'].includes(S.user.role); }
 function navFor(role) {
+  if (role === 'customer') return ['book', 'myorders', 'settings'];
   if (role === 'operator') return ['factory', 'stock', 'reports', 'settings'];
-  return ['home', 'stock', 'production', 'trace', 'sales', 'purchases', 'money', 'reports', 'settings'];
+  if (role === 'accountant') return ['home', 'profit', 'accounts', 'sales', 'purchases', 'money', 'settings'];
+  return ['home', 'stock', 'production', ...(hasBooking() ? ['bookings'] : []), 'trace', 'sales', 'purchases', 'money', 'accounts', ...(seesMoney() ? ['profit'] : []), 'reports', 'settings'];
 }
 function mobileNav(role) {
+  if (role === 'customer') return ['book', 'myorders', 'settings'];
   if (role === 'operator') return ['factory', 'stock', 'reports', 'settings'];
-  return ['home', 'stock', 'production', 'trace', 'more'];
+  if (role === 'accountant') return ['home', 'profit', 'accounts', 'money', 'more'];
+  return ['home', 'stock', hasBooking() ? 'bookings' : 'production', 'trace', 'more'];
 }
+function moreList() { const m = mobileNav(S.user.role); return navFor(S.user.role).filter(k => !m.includes(k)).concat(S.user.role === 'accountant' || S.user.role === 'customer' ? [] : ['factory']); }
 
-/* ---------- login ---------- */
-function showLogin() { renderLogin(); }
-function renderLogin(err) {
-  document.getElementById('app').innerHTML = `
-  <div class="login">
-    <form class="login-card" id="lf" autocomplete="on">
-      <div class="brand big"><span class="logo">${LOGO}</span><span>${esc(t('appName'))}</span></div>
-      <div class="lang-row">${Object.keys(LANG_NAMES).map(l => `<button type="button" class="seg ${l === S.lang ? 'on' : ''}" data-lang="${l}">${LANG_NAMES[l]}</button>`).join('')}</div>
-      <h2>${esc(t('signIn'))}</h2>
-      <label for="ln">${esc(t('userName'))}</label><input id="ln" name="username" autocomplete="username" autocapitalize="words" value="${esc(store('ops_name') || '')}">
-      <label for="lp">${esc(t('pinLabel'))}</label><input id="lp" name="password" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="current-password">
-      <div class="err">${esc(err || '')}</div>
-      <button class="btn wide" id="lb" type="submit">${esc(t('signIn'))}</button>
-    </form>
-  </div>`;
-  document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { setLang(b.dataset.lang); renderLogin(); });
-  document.getElementById('lf').onsubmit = async ev => {
-    ev.preventDefault();
-    const name = document.getElementById('ln').value.trim(), pin = document.getElementById('lp').value.trim();
-    if (!name || !pin) return renderLogin(t('required'));
-    const b = document.getElementById('lb'); b.disabled = true; b.textContent = t('loading');
-    try {
-      const d = await call('login', { name, pin });
-      store('ops_token', d.token); store('ops_name', name);
-      if (!store('ops_lang')) setLang(d.user.lang);
-      await boot();
-    } catch (e) { renderLogin(errText(e)); }
-  };
-  if (!store('ops_name')) document.getElementById('ln').focus();
-}
-function offlineScreen() {
-  document.getElementById('app').innerHTML = `<div class="login"><div class="login-card center"><div class="brand big"><span class="logo">${LOGO}</span><span>${esc(t('appName'))}</span></div><p>${esc(t('offlineMsg'))}</p><button class="btn wide" id="retry">${esc(t('retry'))}</button></div></div>`;
-  document.getElementById('retry').onclick = () => (store('ops_token') ? boot() : showLogin());
-}
 async function boot() {
   let shown = false;
-  try { const c = JSON.parse(store('ops_snap') || 'null'); if (c && c.user) { DB = c; RECIPES = c.recipes || []; S.user = c.user; S.co = c.user.co; S.view = c.user.role === 'operator' ? 'factory' : 'home'; openFromHash(); S.syncing = true; render(); shown = true; } } catch (e) {}
+  try { const c = JSON.parse(store('ops_snap') || 'null'); if (c && c.user) { DB = c; RECIPES = c.recipes || []; S.user = c.user; S.co = c.user.co; S.view = startView(c.user.role); openFromHash(); S.syncing = true; render(); shown = true; } } catch (e) {}
   if (!shown) document.getElementById('app').innerHTML = `<div class="login"><p class="muted">${esc(t('loading'))}</p></div>`;
   try { await refresh(); } catch (e) { S.syncing = false; if (e && e.message === 'AUTH') return; if (!shown) return offlineScreen(); toast(t('offlineMsg'), true); render(); return; }
   S.syncing = false;
-  if (!shown) { S.user = DB.user; S.co = DB.user.co; S.view = DB.user.role === 'operator' ? 'factory' : 'home'; }
+  if (!shown) { S.user = DB.user; S.co = DB.user.co; S.view = startView(DB.user.role); }
   S.user = DB.user;
   openFromHash();
   if (!document.querySelector('#sheet.open')) render();
@@ -653,7 +668,7 @@ function setLang(l) { S.lang = l; store('ops_lang', l); document.documentElement
 /* ---------- shell ---------- */
 function render() {
   if (!S.user || !DB) return showLogin();
-  const views = { home: vHome, stock: vStock, item: vItem, production: vProduction, factory: vFactory, trace: vTrace, sales: vSales, purchases: vPurchases, money: vMoney, reports: vReports, settings: vSettings, more: vMore };
+  const views = { book: vBook, myorders: vMyOrders, bookings: vBookings, accounts: vAccounts, profit: vProfit, home: vHome, stock: vStock, item: vItem, production: vProduction, factory: vFactory, trace: vTrace, sales: vSales, purchases: vPurchases, money: vMoney, reports: vReports, settings: vSettings, more: vMore };
   const navKey = S.view === 'item' ? 'stock' : S.view;
   const body = views[S.view]();
   document.getElementById('app').innerHTML = `
@@ -671,7 +686,7 @@ function render() {
       </header>
       <div class="content">${body}</div>
     </div>
-    <nav class="bottom">${mobileNav(S.user.role).map(k => `<button class="${navKey === k || (k === 'more' && ['sales', 'purchases', 'money', 'reports', 'settings'].includes(navKey) && S.user.role !== 'operator') ? 'on' : ''}" data-go="${k}">${ic(k)}<span>${esc(t(k))}</span></button>`).join('')}</nav>
+    <nav class="bottom">${mobileNav(S.user.role).map(k => `<button class="${navKey === k || (k === 'more' && moreList().includes(navKey)) ? 'on' : ''}" data-go="${k}">${ic(k)}<span>${esc(t(k))}</span></button>`).join('')}</nav>
   </div>`;
   document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go, b.dataset.arg));
   document.querySelectorAll('[data-co]').forEach(b => b.onclick = () => { S.co = b.dataset.co; render(); });
@@ -686,7 +701,9 @@ function alertsList() {
   Object.values(DB.items).forEach(it => {
     if (!inCo(it.co) || !myCos().includes(it.co)) return;
     const q = onHand(it.code);
-    if (it.rp > 0 && q < it.rp) out.push({ kind: 'low', text: t('alertLow', { item: iname(it.code), qty: fq(it.code, q), rp: nf(it.rp) }), go: ['item', it.code] });
+    const st = status(it.code);
+    if (st === 'low' || st === 'out' && it.rp > 0) out.push({ kind: 'low', text: t('alertLow', { item: iname(it.code), qty: fq(it.code, q), pct: nf(levelPct(it.code) || 0, 0), rp: fq(it.code, it.rp) }), go: ['item', it.code] });
+    else if (st === 'warn') out.push({ kind: 'warn', text: t('alertWarn', { item: iname(it.code), qty: fq(it.code, q), pct: nf(levelPct(it.code), 0), rp: fq(it.code, it.rp) }), go: ['item', it.code] });
     it.batches.forEach(b => { if (b.exp) { const d = daysBetween(dayStr(0), b.exp); if (d <= 3) out.push({ kind: 'exp', text: t('alertExp', { lot: b.lot, item: iname(it.code), d: Math.max(d, 0) }), go: ['trace', b.lot] }); } });
   });
   myCos().filter(inCo).forEach(c => { if (!DB.reports.some(r => r.co === c && r.date === dayStr(0))) out.push({ kind: 'rep', text: t('alertReport', { co: t('co_' + c) }), go: ['reports'] }); });
@@ -714,13 +731,43 @@ function rangeDates(key) {
   else { const n = len(from, to); pto = addDays(from, -1); pfrom = addDays(from, -n); }
   return { from, to, pfrom, pto };
 }
+function profitOf(x) { return x.s - x.cogs - x.exp; }
+function rangeBar() {
+  const r = rangeDates(S.range);
+  return `<div class="ranges" id="ranges">${RANGES.map(k => `<button class="rchip ${S.range === k ? 'on' : ''}" data-range="${k}">${esc(t('range_' + k))}</button>`).join('')}</div>
+  ${S.range === 'custom' ? `<div class="custom"><label>${esc(t('from'))}<input type="date" id="rf" value="${r.from}" max="${dayStr(0)}"></label><label>${esc(t('to'))}<input type="date" id="rt" value="${r.to}" max="${dayStr(0)}"></label></div>` : ''}
+  <p class="muted small range-line">${dfmt(r.from)}${r.from !== r.to ? ' – ' + dfmt(r.to) : ''}</p>`;
+}
+/* The chip row keeps its scroll position and the chosen chip always stays in view. */
+function bindRange() {
+  const bar = document.getElementById('ranges'); if (!bar) return;
+  bar.scrollLeft = S.rangeScroll || 0;
+  const on = bar.querySelector('.on');
+  if (on) { const a = on.getBoundingClientRect(), p = bar.getBoundingClientRect(); if (a.right > p.right - 4 || a.left < p.left + 4) bar.scrollLeft += (a.left + a.width / 2) - (p.left + p.width / 2); }
+  S.rangeScroll = bar.scrollLeft;
+  bar.onscroll = () => { S.rangeScroll = bar.scrollLeft; };
+  bar.querySelectorAll('[data-range]').forEach(b => b.onclick = () => { S.range = b.dataset.range; store('ops_range', S.range); render(); });
+  const rf = document.getElementById('rf'), rt = document.getElementById('rt');
+  if (rf) rf.onchange = rt.onchange = () => { S.from = rf.value; S.to = rt.value; render(); };
+}
+/* Lists use the snapshot (last 90 days); older ranges are fetched once from the server. */
+const HIST = {};
+function rowsIn(kind) {
+  const r = rangeDates(S.range), start = DB.histFrom || addDays(dayStr(0), -90);
+  const inR = x => { const d = kind === 'orders' ? x.doneDate : x.date; return d >= r.from && d <= r.to; };
+  if (r.from >= start) return DB[kind].filter(inR);
+  const key = r.from + '|' + r.to;
+  if (HIST[key] && HIST[key].data) return HIST[key].data[kind].filter(inR);
+  if (!HIST[key]) { HIST[key] = { loading: true }; call('history', { from: r.from, to: r.to }).then(d => { HIST[key] = { data: d }; render(); }, () => { delete HIST[key]; toast(t('offlineMsg'), true); }); }
+  return null;
+}
 function sumDaily(from, to) {
-  const z = { s: 0, sq: 0, ci: 0, co: 0, p: 0, ou: 0, okg: 0, ikg: 0, cost: 0 }, by = { COMPOST: { ...z }, CHIPS: { ...z } };
+  const z = { s: 0, sq: 0, ci: 0, co: 0, p: 0, ou: 0, okg: 0, ikg: 0, cost: 0, cogs: 0, exp: 0 }, by = { COMPOST: { ...z, ex: {} }, CHIPS: { ...z, ex: {} } };
   Object.keys(DB.daily || {}).forEach(d => {
     if (d < from || d > to) return;
-    Object.keys(DB.daily[d]).forEach(co => { if (!inCo(co) || !by[co]) return; const x = DB.daily[d][co]; Object.keys(z).forEach(k => { by[co][k] += x[k] || 0; }); });
+    Object.keys(DB.daily[d]).forEach(co => { if (!inCo(co) || !by[co]) return; const x = DB.daily[d][co]; Object.keys(z).forEach(k => { by[co][k] += x[k] || 0; }); Object.keys(x.ex || {}).forEach(e => { by[co].ex[e] = (by[co].ex[e] || 0) + x.ex[e]; }); });
   });
-  const all = { ...z }; Object.keys(z).forEach(k => { all[k] = by.COMPOST[k] + by.CHIPS[k]; });
+  const all = { ...z, ex: {} }; Object.keys(z).forEach(k => { all[k] = by.COMPOST[k] + by.CHIPS[k]; }); ['COMPOST', 'CHIPS'].forEach(c => Object.keys(by[c].ex).forEach(e => { all.ex[e] = (all.ex[e] || 0) + by[c].ex[e]; }));
   return { all, ...by };
 }
 function delta(cur, prev, goodUp) {
@@ -731,7 +778,7 @@ function delta(cur, prev, goodUp) {
 }
 function vHome() {
   const r = rangeDates(S.range), cur = sumDaily(r.from, r.to), prev = sumDaily(r.pfrom, r.pto);
-  const kpi = (k, v, d, cls) => `<div class="kpi ${cls || ''}"><div class="k">${esc(t(k))}</div><div class="v">${v}</div>${d ? `<div class="s">${d} <span class="muted">${esc(t('vsPrev'))}</span></div>` : ''}</div>`;
+  const kpi = (k, v, d, cls) => `<div class="kpi ${cls || ''}"><div class="k">${esc(t(k))}</div><div class="v">${v}</div>${d ? `<div class="s">${d}${/[▲▼]/.test(d) ? ` <span class="muted">${esc(t('vsPrev'))}</span>` : ''}</div>` : ''}</div>`;
   const cy = cur.CHIPS, py = prev.CHIPS;
   const yieldC = cy.ikg ? cy.okg / cy.ikg * 100 : null, yieldP = py.ikg ? py.okg / py.ikg * 100 : null;
   const costC = cy.ou ? cy.cost / cy.ou : null, costP = py.ou ? py.cost / py.ou : null;
@@ -742,11 +789,10 @@ function vHome() {
   const al = alertsList();
   const open = DB.orders.filter(o => o.status !== 'done' && inCo(o.co));
   return `${PUSH.state() === 'off' && !store('ops_push_hide') ? `<section class="card push-banner"><span>${ic('bell')}</span><div><b>${esc(t('pushBanner'))}</b><small class="muted">${esc(t('pushOnHint'))}</small></div><button class="btn" id="pushOn1">${esc(t('pushOn'))}</button><button class="x" id="pushHide" aria-label="${esc(t('close'))}">✕</button></section>` : ''}
-  <div class="ranges">${RANGES.map(k => `<button class="rchip ${S.range === k ? 'on' : ''}" data-range="${k}">${esc(t('range_' + k))}</button>`).join('')}</div>
-  ${S.range === 'custom' ? `<div class="custom"><label>${esc(t('from'))}<input type="date" id="rf" value="${r.from}" max="${dayStr(0)}"></label><label>${esc(t('to'))}<input type="date" id="rt" value="${r.to}" max="${dayStr(0)}"></label></div>` : ''}
-  <p class="muted small range-line">${dfmt(r.from)}${r.from !== r.to ? ' – ' + dfmt(r.to) : ''}</p>
+  ${rangeBar()}
   <div class="kpis">
     ${kpi('kpiSales', money(cur.all.s), delta(cur.all.s, prev.all.s, true))}
+    ${seesMoney() ? `<button class="kpi profit ${profitOf(cur.all) < 0 ? 'neg' : ''}" data-go="profit"><div class="k">${esc(t('kpiProfit'))}</div><div class="v">${money(profitOf(cur.all))}</div><div class="s">${delta(profitOf(cur.all), profitOf(prev.all), true) || ''}${delta(profitOf(cur.all), profitOf(prev.all), true) ? ` <span class="muted">${esc(t('vsPrev'))}</span>` : ''}${cur.all.s ? ` · ${esc(t('margin'))} ${nf(profitOf(cur.all) / cur.all.s * 100, 0)}%` : ''}</div></button>` : ''}
     ${kpi('kpiNet', money(cur.all.ci - cur.all.co), delta(cur.all.ci - cur.all.co, prev.all.ci - prev.all.co, true), cur.all.ci - cur.all.co < 0 ? 'neg' : '')}
     ${kpi('kpiProd', prod.join('<br>'), inCo('CHIPS') && !inCo('COMPOST') ? delta(cur.CHIPS.ou, prev.CHIPS.ou, true) : inCo('COMPOST') && !inCo('CHIPS') ? delta(cur.COMPOST.ou, prev.COMPOST.ou, true) : '', prod.length > 1 ? 'multi' : '')}
     ${kpi('kpiPurch', money(cur.all.p), delta(cur.all.p, prev.all.p, false))}
@@ -770,11 +816,9 @@ function vHome() {
   </div>`;
 }
 after.home = () => {
+  bindRange();
   const p1 = document.getElementById('pushOn1'); if (p1) p1.onclick = () => pushEnable(p1);
   const ph = document.getElementById('pushHide'); if (ph) ph.onclick = () => { store('ops_push_hide', '1'); render(); };
-  document.querySelectorAll('[data-range]').forEach(b => b.onclick = () => { S.range = b.dataset.range; store('ops_range', S.range); render(); });
-  const rf = document.getElementById('rf'), rt = document.getElementById('rt');
-  if (rf) rf.onchange = rt.onchange = () => { S.from = rf.value; S.to = rt.value; render(); };
   bindOrderButtons();
   const el = document.getElementById('salesFig'); if (!el) return;
   const r = rangeDates(S.range), n = daysBetween(r.from, r.to) + 1, monthly = n > 62;
@@ -800,12 +844,12 @@ after.home = () => {
 };
 
 /* ---------- stock ---------- */
-function statusChip(code) { const s = status(code); return `<span class="chip ${s}">${esc(t(s === 'ok' ? 'inStock' : s))}</span>`; }
+function statusChip(code) { const s = status(code), p = levelPct(code); return `<span class="chip ${s}">${esc(t(s === 'ok' ? 'inStock' : s))}${p != null && (s === 'low' || s === 'warn') ? ' · ' + nf(p, 0) + '%' : ''}</span>`; }
 function vStock() {
   const types = ['all', 'raw', 'packaging', 'product'];
   const list = Object.values(DB.items).filter(it => inCo(it.co) && myCos().includes(it.co) && (S.stockFilter === 'all' || it.type === S.stockFilter) &&
     (!S.q || iname(it.code).toLowerCase().includes(S.q.toLowerCase()) || it.code.toLowerCase().includes(S.q.toLowerCase())));
-  list.sort((a, b) => ({ out: 0, low: 1, ok: 2 }[status(a.code)] - { out: 0, low: 1, ok: 2 }[status(b.code)]));
+  list.sort((a, b) => ({ out: 0, low: 1, warn: 2, ok: 3 }[status(a.code)] - { out: 0, low: 1, warn: 2, ok: 3 }[status(b.code)]));
   const canBuy = canEdit();
   return `
   <div class="toolbar">
@@ -895,16 +939,21 @@ function bindOrderButtons() {
 }
 function vProduction() {
   const f = S.prodFilter;
-  const list = DB.orders.filter(o => inCo(o.co) && myCos().includes(o.co) && (f === 'open' ? o.status !== 'done' : o.status === 'done')).slice().reverse().slice(0, 30);
-  return `
+  const done = f === 'done' ? mine(rowsIn('orders')) : null;
+  const list = f === 'open' ? DB.orders.filter(o => inCo(o.co) && myCos().includes(o.co) && o.status !== 'done').slice().reverse() : (done || []).filter(o => o.status === 'done').slice().reverse().slice(0, 300);
+  const sumBy = (co, k) => list.filter(o => o.co === co).reduce((a, o) => a + (o[k] || 0), 0);
+  const chipsOut = sumBy('CHIPS', 'output'), chipsCost = sumBy('CHIPS', 'cost');
+  return `${f === 'done' ? rangeBar() : ''}
   <div class="toolbar">
     <div class="segs small"><button class="seg ${f === 'open' ? 'on' : ''}" data-pf="open">${esc(t('planned'))} / ${esc(t('inProgress'))}</button><button class="seg ${f === 'done' ? 'on' : ''}" data-pf="done">${esc(t('done'))}</button></div>
     <button class="btn ghost" data-go="factory">${ic('factory')}<span>${esc(t('factory'))}</span></button>
     ${canEdit() ? `<button class="btn" id="newMo">${ic('plus')}<span>${esc(t('newOrder'))}</span></button>` : ''}
   </div>
-  <section class="card flush">${list.map(orderRow).join('') || `<p class="empty">—</p>`}</section>`;
+  ${f === 'done' && done ? kpiRow([[t('kpiProd'), [inCo('CHIPS') ? nf(chipsOut, 0) + ' ' + t('unit_pcs') : '', inCo('COMPOST') ? nf(sumBy('COMPOST', 'output'), 1) + ' ' + t('unit_t') : ''].filter(Boolean).join('<br>'), 'multi'], ...(inCo('CHIPS') ? [[t('kpiCostBag'), chipsOut ? money2(chipsCost / chipsOut) : '—']] : []), [t('entries'), nf(list.length, 0)]]) : ''}
+  ${f === 'done' && !done ? `<p class="empty">${esc(t('loading'))}</p>` : `<section class="card flush">${list.map(orderRow).join('') || `<p class="empty">—</p>`}</section>`}`;
 }
 after.production = () => {
+  bindRange();
   document.querySelectorAll('[data-pf]').forEach(b => b.onclick = () => { S.prodFilter = b.dataset.pf; render(); });
   const nm = document.getElementById('newMo'); if (nm) nm.onclick = orderSheet;
   bindOrderButtons();
@@ -957,33 +1006,43 @@ after.trace = () => { document.getElementById('lotSel').onchange = e => go('trac
 
 /* ---------- sales / purchases / cash ---------- */
 function txTable(rows, kind) {
+  if (rows === null) return `<p class="empty">${esc(t('loading'))}</p>`;
   return `<section class="card flush"><table class="stack"><thead><tr><th>${esc(t('date'))}</th><th>${esc(t('item'))}</th><th>${esc(t('partner'))}</th><th class="num">${esc(t('qty'))}</th><th class="num">${esc(t('total'))}</th></tr></thead><tbody>
-  ${rows.slice().reverse().slice(0, 40).map(r => `<tr><td class="nowrap">${dfmt(r.date)}</td><td>${esc(iname(r.code))}</td><td>${esc(r.partner)}${r.invoice ? `<br><small class="muted">${esc(t('invoiceNo'))} ${esc(r.invoice)}</small>` : ''}${r.note ? `<br><small class="muted">📝 ${esc(r.note)}</small>` : ''}</td><td class="num">${fq(r.code, r.qty)}</td><td class="num"><b>${money(r.qty * r.price)}</b></td></tr>`).join('') || `<tr><td colspan="5" class="empty">—</td></tr>`}
+  ${rows.slice().reverse().slice(0, 300).map(r => `<tr><td class="nowrap">${dfmt(r.date)}</td><td>${coDot(r.co)}${esc(iname(r.code))}</td><td>${esc(r.partner)}${r.invoice ? `<br><small class="muted">${esc(t('invoiceNo'))} ${esc(r.invoice)}</small>` : ''}${r.note ? `<br><small class="muted">📝 ${esc(r.note)}</small>` : ''}</td><td class="num">${fq(r.code, r.qty)}</td><td class="num">${money(r.qty * r.price)}</td></tr>`).join('') || `<tr><td colspan="5" class="empty">—</td></tr>`}
   </tbody></table></section>`;
 }
+function mine(rows) { return rows === null ? null : rows.filter(s => inCo(s.co) && myCos().includes(s.co)); }
+function kpiRow(list) { return `<div class="kpis">${list.map(([k, v, cls]) => `<div class="kpi ${cls || ''}"><div class="k">${esc(k)}</div><div class="v">${v}</div></div>`).join('')}</div>`; }
 function vSales() {
-  const rows = DB.sales.filter(s => inCo(s.co) && myCos().includes(s.co));
-  const in7 = last(7), sum7 = rows.filter(r => in7(r.date)).reduce((a, r) => a + r.qty * r.price, 0);
-  return `<div class="toolbar"><div class="kpi inline"><div class="k">${esc(t('kpiSales7'))}</div><div class="v">${money(sum7)}</div></div>${canEdit() ? `<button class="btn" id="newSale">${ic('plus')}<span>${esc(t('newSale'))}</span></button>` : ''}</div>${txTable(rows)}`;
+  const rows = mine(rowsIn('sales')), tot = rows ? rows.reduce((a, r) => a + r.qty * r.price, 0) : 0;
+  const bags = rows ? rows.filter(r => DB.items[r.code] && DB.items[r.code].unit === 'pcs').reduce((a, r) => a + r.qty, 0) : 0;
+  const tons = rows ? rows.filter(r => DB.items[r.code] && DB.items[r.code].unit === 't').reduce((a, r) => a + r.qty, 0) : 0;
+  return `${rangeBar()}
+  <div class="toolbar"><span></span>${canEdit() ? `<button class="btn" id="newSale">${ic('plus')}<span>${esc(t('newSale'))}</span></button>` : ''}</div>
+  ${rows ? kpiRow([[t('kpiSales'), money(tot)], [t('soldQty'), [inCo('CHIPS') ? nf(bags, 0) + ' ' + t('unit_pcs') : '', inCo('COMPOST') ? nf(tons, 1) + ' ' + t('unit_t') : ''].filter(Boolean).join('<br>'), 'multi'], [t('entries'), nf(rows.length, 0)]]) : ''}
+  ${txTable(rows)}`;
 }
-after.sales = () => { const b = document.getElementById('newSale'); if (b) b.onclick = () => saleSheet(); };
+after.sales = () => { bindRange(); const b = document.getElementById('newSale'); if (b) b.onclick = () => saleSheet(); };
 function vPurchases() {
-  const rows = DB.purchases.filter(s => inCo(s.co) && myCos().includes(s.co));
-  return `<div class="toolbar"><span></span>${canEdit() ? `<button class="btn" id="newPur">${ic('plus')}<span>${esc(t('newPurchase'))}</span></button>` : ''}</div>${txTable(rows)}`;
+  const rows = mine(rowsIn('purchases')), tot = rows ? rows.reduce((a, r) => a + r.qty * r.price, 0) : 0;
+  return `${rangeBar()}
+  <div class="toolbar"><span></span>${canEdit() ? `<button class="btn" id="newPur">${ic('plus')}<span>${esc(t('newPurchase'))}</span></button>` : ''}</div>
+  ${rows ? kpiRow([[t('kpiPurch'), money(tot)], [t('entries'), nf(rows.length, 0)]]) : ''}
+  ${txTable(rows)}`;
 }
-after.purchases = () => { const b = document.getElementById('newPur'); if (b) b.onclick = () => purchaseSheet(); };
+after.purchases = () => { bindRange(); const b = document.getElementById('newPur'); if (b) b.onclick = () => purchaseSheet(); };
 function vMoney() {
-  const in7 = last(7);
-  const rows = DB.cash.filter(c => inCo(c.co) && myCos().includes(c.co));
-  const i = rows.filter(r => in7(r.date) && r.type === 'in').reduce((a, r) => a + r.amount, 0);
-  const o = rows.filter(r => in7(r.date) && r.type === 'out').reduce((a, r) => a + r.amount, 0);
-  return `<div class="kpis"><div class="kpi"><div class="k">${esc(t('in'))} · 7</div><div class="v pos">${money(i)}</div></div><div class="kpi"><div class="k">${esc(t('out'))} · 7</div><div class="v">${money(o)}</div></div><div class="kpi ${i - o < 0 ? 'neg' : ''}"><div class="k">${esc(t('balance7'))}</div><div class="v">${money(i - o)}</div></div></div>
+  const rows = mine(rowsIn('cash'));
+  if (rows === null) return rangeBar() + `<p class="empty">${esc(t('loading'))}</p>`;
+  const i = rows.filter(r => r.type === 'in').reduce((a, r) => a + r.amount, 0), o = rows.filter(r => r.type === 'out').reduce((a, r) => a + r.amount, 0);
+  return `${rangeBar()}
+  ${kpiRow([[t('in'), `<span class="pos">${money(i)}</span>`], [t('out'), money(o)], [t('net'), money(i - o), i - o < 0 ? 'neg' : '']])}
   <div class="toolbar"><span></span>${canEdit() ? `<button class="btn" id="newPay">${ic('plus')}<span>${esc(t('addPayment'))}</span></button>` : ''}</div>
   <section class="card flush"><table class="stack"><thead><tr><th>${esc(t('date'))}</th><th>${esc(t('type'))}</th><th>${esc(t('partner'))}</th><th class="num">${esc(t('amount'))}</th></tr></thead><tbody>
-  ${rows.slice().reverse().slice(0, 40).map(r => `<tr><td class="nowrap">${dfmt(r.date)}</td><td><span class="chip ${r.type === 'in' ? 'ok' : 'planned'}">${esc(t(r.type === 'in' ? 'received' : 'paid'))}</span> <small class="muted">${esc(t('co_' + r.co))}</small></td><td>${esc(r.partner || '')}${r.note ? `<br><small class="muted">📝 ${esc(r.note)}</small>` : ''}</td><td class="num ${r.type === 'in' ? 'plus' : 'minus'}"><b>${r.type === 'in' ? '+' : '−'}${money(r.amount)}</b></td></tr>`).join('')}
+  ${rows.slice().reverse().slice(0, 300).map(r => `<tr><td class="nowrap">${dfmt(r.date)}</td><td><span class="chip ${r.type === 'in' ? 'ok' : 'planned'}">${esc(t(r.type === 'in' ? 'received' : 'paid'))}</span>${r.cat ? ` <small class="muted">${esc(t('cat_' + r.cat))}</small>` : ''} <small class="muted">${esc(t('co_' + r.co))}</small></td><td>${esc(r.partner || '')}${r.note ? `<br><small class="muted">📝 ${esc(r.note)}</small>` : ''}</td><td class="num ${r.type === 'in' ? 'plus' : 'minus'}">${r.type === 'in' ? '+' : '−'}${money(r.amount)}</td></tr>`).join('') || `<tr><td colspan="4" class="empty">—</td></tr>`}
   </tbody></table></section>`;
 }
-after.money = () => { const b = document.getElementById('newPay'); if (b) b.onclick = paySheet; };
+after.money = () => { bindRange(); const b = document.getElementById('newPay'); if (b) b.onclick = paySheet; };
 
 /* ---------- comments (everyone who can see it may comment; nothing is ever deleted) ---------- */
 function commentBox(type, ref, co) {
@@ -1030,21 +1089,22 @@ after.reports = () => {
 
 /* ---------- settings & more ---------- */
 function vSettings() {
-  const admin = isAdmin(), viewer = S.user.role === 'owner';
+  const admin = isAdmin(), viewer = S.user.role === 'owner' || S.user.role === 'accountant';
   return `
   <section class="card"><div class="card-h"><h2>${esc(t('language'))}</h2></div>
     <div class="segs">${Object.keys(LANG_NAMES).map(l => `<button class="seg ${l === S.lang ? 'on' : ''}" data-lang="${l}">${LANG_NAMES[l]}</button>`).join('')}</div></section>
-  ${(admin || viewer) && DB.sheetUrl ? `<section class="card"><div class="card-h"><h2>${esc(t('backup'))}</h2></div><p class="muted">${esc(t('backupHint'))}</p><a class="btn" href="${esc(DB.sheetUrl)}" target="_blank" rel="noopener">${esc(t('backup'))}</a></section>` : ''}
+  ${admin && DB.sheetUrls ? `<section class="card"><div class="card-h"><h2>${esc(t('backup'))}</h2></div><p class="muted">${esc(t('backupHint'))}</p><div class="actions left">${Object.keys(DB.sheetUrls).map(k => `<a class="btn ghost" href="${esc(DB.sheetUrls[k])}" target="_blank" rel="noopener">${esc(k === 'MAIN' ? t('mainSheet') : t('co_' + k))}</a>`).join('')}</div></section>` : ''}
   ${admin ? `
   <section class="card flush"><div class="card-h pad"><h2>${esc(t('users'))}</h2><button class="btn" id="addU">${ic('plus')}<span>${esc(t('addUser'))}</span></button></div>
     ${DB.users.map((u, i) => `<button class="row" data-ui="${i}"><span class="av">${esc(u.name.split(' ').map(w => w[0]).join('').slice(0, 2))}</span><span class="row-main"><b>${esc(u.name)}</b><small>${esc(t(u.role))}${u.role === 'manager' || u.role === 'operator' ? ' · ' + esc(t('co_' + u.co)) : ''} · ${LANG_NAMES[u.lang] || ''}</small></span><span class="row-end">${!u.active ? `<span class="chip out">${esc(t('inactive'))}</span>` : (!u.hasPin ? `<span class="chip low">${esc(t('noPin'))}</span>` : '')}</span>${ic('chev', 'flip end')}</button>`).join('')}
   </section>` : ''}
   ${admin || viewer ? `<section class="card"><div class="card-h"><h2>${esc(t('recipes'))}</h2></div>${RECIPES.map(r => `<div class="recipe"><b>${esc(rname(r))}</b><small class="muted"> · ${esc(t('per'))} ${fq(r.out, r.per)}</small><ul>${r.lines.map(([c, q]) => `<li><span>${esc(iname(c))}</span><span class="num">${fq(c, q)}</span></li>`).join('')}</ul></div>`).join('')}</section>` : ''}
   ${admin || viewer ? `<section class="card"><div class="card-h"><h2>${esc(t('exportTitle'))}</h2></div><p class="muted">${esc(t('exportHint'))}</p>
-    <div class="two"><div><label for="exm">${esc(t('monthL'))}</label><select id="exm">${Array.from({ length: 12 }, (_, i) => { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - i); const k = d.getFullYear() + '-' + pad(d.getMonth() + 1); return `<option value="${k}">${new Intl.DateTimeFormat(LOC[S.lang], { month: 'long', year: 'numeric' }).format(d)}</option>`; }).join('')}</select></div><div><label>&nbsp;</label><button class="btn wide0" id="exb">${esc(t('exportBtn'))}</button></div></div>
+    ${myCos().length > 1 ? `<label for="exc">${esc(t('companyL'))}</label><select id="exc"><option value="COMPOST">${esc(t('co_COMPOST'))}</option><option value="CHIPS">${esc(t('co_CHIPS'))}</option></select>` : ''}<div class="two"><div><label for="exm">${esc(t('monthL'))}</label><select id="exm">${Array.from({ length: 12 }, (_, i) => { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - i); const k = d.getFullYear() + '-' + pad(d.getMonth() + 1); return `<option value="${k}">${new Intl.DateTimeFormat(LOC[S.lang], { month: 'long', year: 'numeric' }).format(d)}</option>`; }).join('')}</select></div><div><label>&nbsp;</label><button class="btn wide0" id="exb">${esc(t('exportBtn'))}</button></div></div>
     <div id="exr"></div></section>` : ''}
   ${pushCard()}
   ${admin ? rulesCard() : ''}
+  ${admin && DB.booking ? bookingCfgCard() : ''}
   <section class="card"><div class="card-h"><h2>${esc(t('reportProblem'))}</h2></div><p class="muted">${esc(t('reportProblemHint'))}</p><button class="btn ghost" id="fbk">${ic('bug')}<span>${esc(t('reportProblem'))}</span></button></section>
   <div class="actions"><span class="pill">${esc(S.user.name)} · ${esc(t(S.user.role))}</span><button class="btn ghost" id="out">${esc(t('signOut'))}</button></div>
   <p class="muted small center">${esc(t('versionL'))} ${APP_V}${DB.version && DB.version !== APP_V ? ' · server ' + esc(DB.version) : ''}</p>`;
@@ -1061,6 +1121,7 @@ after.settings = () => {
     try { const r = await call('testPush', {}); toast(r.sent ? t('testSent') : t(r.error === 'NO_FCM_KEY' ? 'pushNoKey' : r.error === 'NO_DEVICE' ? 'pushNoDevice' : 'pushFailed'), !r.sent); await refresh(); render(); }
     catch (e) { toast(errText(e), true); pT.disabled = false; }
   };
+  bindBookingCfg();
   const rs = document.getElementById('rulesSave'); if (rs) rs.onclick = () => {
     const events = {};
     Object.keys(DB.notifyRules.events).forEach(k => { events[k] = [...document.querySelectorAll(`[data-ev="${k}"]:checked`)].map(x => x.dataset.role); });
@@ -1068,7 +1129,7 @@ after.settings = () => {
   };
   const ex = document.getElementById('exb'); if (ex) ex.onclick = async () => {
     ex.disabled = true; ex.textContent = t('loading');
-    try { const r = await call('exportMonth', { month: val('exm') }); document.getElementById('exr').innerHTML = `<a class="btn wide" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(t('exportReady'))}</a>`; }
+    try { const r = await call('exportMonth', { month: val('exm'), company: (document.getElementById('exc') || {}).value || '' }); document.getElementById('exr').innerHTML = `<a class="btn wide" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(t('exportReady'))}</a>`; }
     catch (e) { toast(errText(e), true); }
     ex.disabled = false; ex.textContent = t('exportBtn');
   };
@@ -1084,22 +1145,24 @@ function feedbackSheet() {
   });
 }
 function userSheet(u) {
-  const roles = ['admin', 'owner', 'manager', 'operator'];
+  const roles = ['admin', 'owner', 'manager', 'operator', 'accountant', 'customer'];
   openSheet(u ? t('editUser') : t('addUser'), `
     <label for="un">${esc(t('userName'))}</label><input id="un" value="${esc(u ? u.name : '')}" maxlength="40">
     <label for="up">${esc(t('pinLabel'))}</label><input id="up" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="new-password" placeholder="${u ? esc(t('pinKeep')) : ''}">
     <p class="muted small">${esc(t('pinRule'))}</p>
     <label for="ur">${esc(t('roleL'))}</label><select id="ur">${roles.map(r => `<option value="${r}" ${u && u.role === r ? 'selected' : ''}>${esc(t(r))}</option>`).join('')}</select>
     <p class="muted small" id="urh"></p>
-    <div id="ucw"><label for="uc">${esc(t('companyL'))}</label><select id="uc">${['COMPOST', 'CHIPS'].map(c => `<option value="${c}" ${u && u.co === c ? 'selected' : ''}>${esc(t('co_' + c))}</option>`).join('')}</select></div>
+    <div id="ucw"><label for="uc">${esc(t('companyL'))}</label><select id="uc">${['ALL', 'COMPOST', 'CHIPS'].map(c => `<option value="${c}" ${u && u.co === c ? 'selected' : ''}>${esc(t('co_' + c))}</option>`).join('')}</select></div>
+    <div id="upw"><label for="upn">${esc(t('customerAccount'))}</label><input id="upn" list="partners" value="${esc(u && u.partner || '')}"><p class="muted small">${esc(t('customerAccountHint'))}</p></div>${partnersList()}
     <label for="ul">${esc(t('language'))}</label><select id="ul">${Object.keys(LANG_NAMES).map(l => `<option value="${l}" ${(u ? u.lang : 'tr') === l ? 'selected' : ''}>${LANG_NAMES[l]}</option>`).join('')}</select>
     <label for="ue">${esc(t('emailL'))}</label><input id="ue" type="email" value="${esc(u ? u.email : '')}">
     <label class="check"><input type="checkbox" id="ua" ${!u || u.active ? 'checked' : ''}> ${esc(t('activeL'))}</label>
     <button class="btn wide" id="us">${esc(t('save'))}</button>`, () => {
-    const upd = () => { const r = val('ur'); document.getElementById('ucw').style.display = r === 'manager' || r === 'operator' ? '' : 'none'; document.getElementById('urh').textContent = t('roleHint_' + r); };
+    const upd = () => { const r = val('ur'), uc = document.getElementById('uc'); document.getElementById('ucw').style.display = ['manager', 'operator', 'owner', 'accountant'].includes(r) ? '' : 'none'; uc.querySelector('[value=ALL]').hidden = ['manager', 'operator'].includes(r); if (['manager', 'operator'].includes(r) && uc.value === 'ALL') uc.value = 'COMPOST'; document.getElementById('upw').style.display = r === 'customer' ? '' : 'none'; document.getElementById('urh').textContent = t('roleHint_' + r); };
     document.getElementById('ur').onchange = upd; upd();
     document.getElementById('us').onclick = async () => {
-      const p = { original: u ? u.name : '', name: val('un'), pin: val('up'), role: val('ur'), company: val('uc'), language: val('ul'), email: val('ue'), active: document.getElementById('ua').checked };
+      const p = { original: u ? u.name : '', name: val('un'), pin: val('up'), role: val('ur'), company: val('uc'), language: val('ul'), email: val('ue'), active: document.getElementById('ua').checked, partner: val('upn') };
+      if (p.role === 'customer' && !p.partner) return toast(t('needPartner'), true);
       if (!p.name || (!u && !p.pin)) return toast(t('required'), true);
       if (p.pin && !/^\d{4,6}$/.test(p.pin)) return toast(t('pinRule'), true);
       const self = u && u.name === S.user.name;
@@ -1109,7 +1172,7 @@ function userSheet(u) {
   });
 }
 function vMore() {
-  return `<section class="card flush">${['sales', 'purchases', 'money', 'reports', 'factory', 'settings'].map(k => `<button class="row" data-go="${k}"><span class="row-ic">${ic(k)}</span><span class="row-main"><b>${esc(t(k))}</b></span>${ic('chev', 'flip end')}</button>`).join('')}</section>`;
+  return `<section class="card flush">${moreList().map(k => `<button class="row" data-go="${k}"><span class="row-ic">${ic(k)}</span><span class="row-main"><b>${esc(t(k))}</b></span>${ic('chev', 'flip end')}</button>`).join('')}</section>`;
 }
 
 /* ---------- sheets (forms) ---------- */
@@ -1147,7 +1210,7 @@ function purchaseSheet(code) {
   });
 }
 function partnersList() {
-  const names = new Set(); DB.sales.concat(DB.purchases).forEach(x => names.add(x.partner));
+  const names = new Set(); DB.sales.concat(DB.purchases).forEach(x => names.add(x.partner)); (DB.accounts || []).forEach(a => names.add(a.name)); ((DB.booking || {}).partners || []).forEach(p => names.add(p.name));
   return `<datalist id="partners">${[...names].map(n => `<option value="${esc(n)}">`).join('')}</datalist>`;
 }
 function saleSheet(code) {
@@ -1173,18 +1236,27 @@ function saleSheet(code) {
     };
   });
 }
-function paySheet() {
+const CAT_IN = ['customer', 'other_in'], CAT_OUT = ['supplier', 'wages', 'energy', 'rent', 'transport', 'maintenance', 'tax', 'refund', 'other_out'];
+function paySheet(pre) {
+  pre = pre || {};
+  const cos = myCos().filter(inCo);
   openSheet(t('addPayment'), `
-    ${myCos().filter(inCo).length > 1 ? `<label for="mc">${esc(t('co_ALL'))}</label><select id="mc">${myCos().map(c => `<option value="${c}">${esc(t('co_' + c))}</option>`).join('')}</select>` : ''}
-    <label for="mt">${esc(t('type'))}</label><select id="mt"><option value="in">${esc(t('received'))}</option><option value="out">${esc(t('paid'))}</option></select>
-    <label for="ma">${esc(t('amount'))}</label><input id="ma" type="number" inputmode="decimal" min="0">
-    <label for="mr">${esc(t('partner'))}</label><input id="mr" list="partners">
-    <label for="mn">${esc(t('noteL'))}</label><input id="mn">
+    ${cos.length > 1 && !pre.co ? `<label for="mc">${esc(t('companyL'))}</label><select id="mc">${cos.map(c => `<option value="${c}">${esc(t('co_' + c))}</option>`).join('')}</select>` : ''}
+    <label for="mt">${esc(t('type'))}</label><select id="mt"><option value="in" ${pre.type !== 'out' ? 'selected' : ''}>${esc(t('received'))}</option><option value="out" ${pre.type === 'out' ? 'selected' : ''}>${esc(t('paid'))}</option></select>
+    <label for="mk">${esc(t('category'))}</label><select id="mk"></select>
+    <label for="ma">${esc(t('amount'))}</label><input id="ma" type="number" inputmode="decimal" min="0" value="${pre.amount || ''}">
+    <div id="mrw"><label for="mr">${esc(t('partner'))}</label><input id="mr" list="partners" value="${esc(pre.partner || '')}"></div>
+    <label for="mn">${esc(t('noteL'))}</label><input id="mn" value="${esc(pre.note || '')}">
+    <p class="muted small">${esc(t('catHint'))}</p>
     <button class="btn wide" id="msave">${esc(t('save'))}</button>${partnersList()}`, () => {
+    const fill = () => { const ty = val('mt'), list = ty === 'in' ? CAT_IN : CAT_OUT; document.getElementById('mk').innerHTML = list.map(c => `<option value="${c}" ${pre.cat === c ? 'selected' : ''}>${esc(t('cat_' + c))}</option>`).join(''); need(); };
+    const need = () => { const k = val('mk'); document.getElementById('mrw').style.display = ['customer', 'supplier', 'refund'].includes(k) || ['other_in'].includes(k) ? '' : 'none'; };
+    document.getElementById('mt').onchange = fill; document.getElementById('mk').onchange = need; fill();
     document.getElementById('msave').onclick = () => {
       const a = +val('ma'); if (!(a > 0)) return toast(t('required'), true);
+      const k = val('mk'); if (['customer', 'supplier', 'refund'].includes(k) && !val('mr')) return toast(t('needPartner'), true);
       const mc = document.getElementById('mc');
-      act('cash', { company: mc ? mc.value : myCos().filter(inCo)[0], type: val('mt'), amount: a, partner: val('mr'), note: val('mn') }, document.getElementById('msave'));
+      act('cash', { company: pre.co || (mc ? mc.value : cos[0]), type: val('mt'), category: k, amount: a, partner: document.getElementById('mrw').style.display === 'none' ? '' : val('mr'), note: val('mn'), ref: pre.ref || '' }, document.getElementById('msave'));
     };
   });
 }
@@ -1320,7 +1392,7 @@ function pushCard() {
 }
 function rulesCard() {
   const R = DB.notifyRules; if (!R) return '';
-  const roles = ['admin', 'owner', 'manager', 'operator'], hours = sel => Array.from({ length: 24 }, (_, h) => `<option value="${h}" ${h === sel ? 'selected' : ''}>${pad(h)}:00</option>`).join('');
+  const roles = ['admin', 'owner', 'manager', 'operator', 'accountant'], hours = sel => Array.from({ length: 24 }, (_, h) => `<option value="${h}" ${h === sel ? 'selected' : ''}>${pad(h)}:00</option>`).join('');
   return `<section class="card"><div class="card-h"><h2>${esc(t('notifyRules'))}</h2></div><p class="muted">${esc(t('notifyRulesHint'))}</p>
     <div class="rules"><table><thead><tr><th></th>${roles.map(r => `<th>${esc(t(r).split(' (')[0])}</th>`).join('')}</tr></thead><tbody>
     ${Object.keys(R.events).map(k => `<tr><td>${esc(t('ev_' + k))}</td>${roles.map(r => `<td><input type="checkbox" data-ev="${k}" data-role="${r}" ${R.events[k].includes(r) ? 'checked' : ''} aria-label="${esc(t('ev_' + k) + ' · ' + t(r))}"></td>`).join('')}</tr>`).join('')}
@@ -1338,6 +1410,200 @@ function openFromHash() {
   S.view = v; S.arg = a || null; return true;
 }
 window.addEventListener('hashchange', () => { if (openFromHash()) { refresh().then(render, render); } });
+
+/* ---------- profit (internal): sales − cost of the goods sold − expenses. Not the same as cash in − cash out. ---------- */
+const EXP_CATS = ['wages', 'energy', 'rent', 'transport', 'maintenance', 'tax', 'other_out'];
+function vProfit() {
+  const r = rangeDates(S.range), cur = sumDaily(r.from, r.to), cos = myCos().filter(inCo);
+  const cols = cos.length > 1 ? [...cos, 'ALL'] : cos, X = c => c === 'ALL' ? cur.all : cur[c];
+  const pct = (a, b) => b ? `<small class="muted"> ${nf(a / b * 100, 0)}%</small>` : '';
+  const row = (label, f, cls) => `<tr class="${cls || ''}"><td>${label}</td>${cols.map(c => `<td class="num">${f(X(c))}</td>`).join('')}</tr>`;
+  const exps = EXP_CATS.filter(e => cols.some(c => (X(c).ex || {})[e]));
+  return `${rangeBar()}
+  <section class="card flush scrollx"><table class="pl"><thead><tr><th></th>${cols.map(c => `<th class="num">${coDot(c)}${esc(t('co_' + c))}</th>`).join('')}</tr></thead><tbody>
+    ${row(esc(t('kpiSales')), x => money(x.s))}
+    ${row(esc(t('cogs')), x => '−' + money(x.cogs))}
+    ${row(`<b>${esc(t('grossProfit'))}</b>`, x => `<b>${money(x.s - x.cogs)}</b>${pct(x.s - x.cogs, x.s)}`, 'sub')}
+    ${exps.map(e => row(esc(t('cat_' + e)), x => '−' + money((x.ex || {})[e] || 0))).join('')}
+    ${row(esc(t('totalExpenses')), x => '−' + money(x.exp), 'sub')}
+    ${row(`<b>${esc(t('netProfit'))}</b>`, x => `<b class="${profitOf(x) < 0 ? 'minus' : 'plus'}">${money(profitOf(x))}</b>${pct(profitOf(x), x.s)}`, 'total')}
+  </tbody></table></section>
+  <section class="card"><h3>${esc(t('howProfit'))}</h3><ul class="explain"><li>${esc(t('howProfit1'))}</li><li>${esc(t('howProfit2'))}</li><li>${esc(t('howProfit3'))}</li><li>${esc(t('howProfit4'))}</li></ul></section>`;
+}
+after.profit = () => bindRange();
+
+/* ---------- customer & supplier accounts ---------- */
+function vAccounts() {
+  const k = S.accKind || 'customer', list = (DB.accounts || []).filter(a => a.kind === k && inCo(a.co) && myCos().includes(a.co) && (a.billed || a.paid));
+  const owe = (DB.accounts || []).filter(a => a.kind === 'customer' && inCo(a.co) && a.balance > 0).reduce((s, a) => s + a.balance, 0);
+  const adv = (DB.accounts || []).filter(a => a.kind === 'customer' && inCo(a.co) && a.balance < 0).reduce((s, a) => s - a.balance, 0);
+  const pay = (DB.accounts || []).filter(a => a.kind === 'supplier' && inCo(a.co) && a.balance > 0).reduce((s, a) => s + a.balance, 0);
+  return `${kpiRow([[t('custOwe'), money(owe)], [t('custAdvance'), money(adv)], [t('weOwe'), money(pay)]])}
+  <div class="toolbar"><div class="segs small"><button class="seg ${k === 'customer' ? 'on' : ''}" data-ak="customer">${esc(t('customers'))}</button><button class="seg ${k === 'supplier' ? 'on' : ''}" data-ak="supplier">${esc(t('suppliers'))}</button></div>
+  ${canEdit() ? `<button class="btn" id="accPay">${ic('plus')}<span>${esc(t('addPayment'))}</span></button>` : ''}</div>
+  <section class="card flush">${list.map((a, i) => `<button class="row" data-acc="${i}"><span class="row-main"><b>${esc(a.name)}</b><small>${coDot(a.co)}${esc(t('co_' + a.co))} · ${esc(t('billed'))} ${money(a.billed)} · ${esc(t('paidL'))} ${money(a.paid)}</small></span>
+    <span class="row-end"><b class="num ${a.balance > 0 ? (k === 'customer' ? 'plus' : 'minus') : ''}">${money(Math.abs(a.balance))}</b><small class="muted">${esc(t(a.balance > 0 ? (k === 'customer' ? 'owesUs' : 'weOweThem') : a.balance < 0 ? (k === 'customer' ? 'advance' : 'prepaid') : 'settled'))}</small></span>${ic('chev', 'flip end')}</button>`).join('') || `<p class="empty">—</p>`}</section>`;
+}
+after.accounts = () => {
+  document.querySelectorAll('[data-ak]').forEach(b => b.onclick = () => { S.accKind = b.dataset.ak; render(); });
+  const k = S.accKind || 'customer', list = (DB.accounts || []).filter(a => a.kind === k && inCo(a.co) && myCos().includes(a.co) && (a.billed || a.paid));
+  document.querySelectorAll('[data-acc]').forEach(b => b.onclick = () => statementSheet(list[+b.dataset.acc]));
+  const p = document.getElementById('accPay'); if (p) p.onclick = () => paySheet({ type: k === 'customer' ? 'in' : 'out', cat: k });
+};
+async function statementSheet(a) {
+  openSheet(a.name, `<p class="muted">${esc(t('loading'))}</p>`);
+  try {
+    const s = await call('statement', { company: a.co, name: a.name, kind: a.kind });
+    const el = document.querySelector('#sheet .panel-b'); if (!el) return;
+    el.innerHTML = `<p>${coTag(a.co)} <b class="${s.balance > 0 ? 'plus' : ''}">${money(Math.abs(s.balance))}</b> <span class="muted">${esc(t(s.balance > 0 ? (a.kind === 'customer' ? 'owesUs' : 'weOweThem') : s.balance < 0 ? (a.kind === 'customer' ? 'advance' : 'prepaid') : 'settled'))}</span></p>
+      <table class="stack"><thead><tr><th>${esc(t('date'))}</th><th></th><th class="num">${esc(t(a.kind === 'customer' ? 'billed' : 'billed'))}</th><th class="num">${esc(t('paidL'))}</th><th class="num">${esc(t('balance'))}</th></tr></thead><tbody>
+      ${s.lines.slice().reverse().map(l => `<tr><td class="nowrap">${dfmt(l.date)}</td><td>${esc(l.text)}${l.invoice ? `<br><small class="muted">${esc(l.invoice)}</small>` : ''}</td><td class="num">${l.debit ? money(l.debit) : ''}</td><td class="num plus">${l.credit ? money(l.credit) : ''}</td><td class="num">${money(l.balance)}</td></tr>`).join('')}
+      </tbody></table>
+      ${canEdit() ? `<button class="btn wide" id="stPay">${esc(t(a.kind === 'customer' ? 'recordReceived' : 'recordPaid'))}</button>` : ''}`;
+    const b = document.getElementById('stPay'); if (b) b.onclick = () => paySheet({ co: a.co, partner: a.name, type: a.kind === 'customer' ? 'in' : 'out', cat: a.kind, amount: s.balance > 0 ? s.balance : '' });
+  } catch (e) { toast(errText(e), true); closeSheet(); }
+}
+
+/* ---------- compost bookings (staff) ---------- */
+const BST = { requested: 'planned', approved: 'ok', delivered: 'done', rejected: 'out', cancelled: 'out' };
+function bchip(s) { return `<span class="chip ${BST[s] || ''}">${esc(t('bs_' + s))}</span>`; }
+function tons(q) { return nf(q, 1) + ' ' + t('unit_t'); }
+function vBookings() {
+  const B = DB.booking; if (!B) return `<p class="empty">—</p>`;
+  const waiting = B.list.filter(b => b.status === 'requested').sort((a, b) => a.date < b.date ? -1 : 1);
+  const days = B.days, sel = S.bookDay || null;
+  const upcoming = B.list.filter(b => ['approved', 'requested'].includes(b.status) && (!sel || b.date === sel)).sort((a, b) => a.date < b.date ? -1 : 1);
+  const done = B.list.filter(b => ['delivered', 'cancelled', 'rejected'].includes(b.status) && (!sel || b.date === sel)).sort((a, b) => a.date < b.date ? 1 : -1).slice(0, 30);
+  const card = b => `<button class="row" data-bk="${b.id}"><span class="row-main"><b>${esc(b.partner)}</b><small>${dfmt(b.date)} · ${tons(b.qty)} · ${money(b.qty * b.price)}${b.deposit ? ` · ${esc(t('deposit'))} ${money(b.deposit)}` : ''}${b.paid ? ` · ${esc(t('paidL'))} ${money(b.paid)}` : ''}</small></span><span class="row-end">${bchip(b.status)}</span>${ic('chev', 'flip end')}</button>`;
+  return `
+  <div class="toolbar"><span></span>${canEdit() ? `<button class="btn ghost" id="capBtn">${esc(t('closeDay'))}</button><button class="btn" id="newBk">${ic('plus')}<span>${esc(t('newBooking'))}</span></button>` : ''}</div>
+  <div class="daystrip">${days.map(d => { const p = d.cap ? Math.min(100, d.used / d.cap * 100) : 100; return `<button class="dcell ${sel === d.date ? 'on' : ''} ${d.cap <= 0 ? 'closed' : d.free <= 0 ? 'full' : ''}" data-day="${d.date}"><small>${new Intl.DateTimeFormat(LOC[S.lang], { weekday: 'short' }).format(new Date(d.date + 'T12:00'))}</small><b>${dfmt(d.date)}</b><span class="lbar"><i style="width:${p}%"></i></span><small>${d.cap <= 0 ? esc(t('closed')) : nf(d.used, 0) + '/' + nf(d.cap, 0) + ' t'}</small></button>`; }).join('')}</div>
+  ${sel ? `<p class="muted small">${dfmt(sel)} · <button class="link" id="allDays">${esc(t('seeAll'))}</button></p>` : ''}
+  ${waiting.length ? `<section class="card flush"><div class="card-h pad"><h2>${esc(t('waitingApproval'))}</h2><span class="count red">${waiting.length}</span></div>${waiting.map(b => `<div class="row static"><span class="row-main"><b>${esc(b.partner)}</b><small>${dfmt(b.date)} · ${tons(b.qty)} · ${money(b.qty * b.price)}${b.note ? ' · 📝 ' + esc(b.note) : ''}</small></span>${canEdit() ? `<span class="row-end two-btn"><button class="btn ghost" data-dec="reject|${b.id}">${esc(t('reject'))}</button><button class="btn" data-dec="approve|${b.id}">${esc(t('approve'))}</button></span>` : bchip(b.status)}</div>`).join('')}</section>` : ''}
+  <h3>${esc(t('upcoming'))}</h3><section class="card flush">${upcoming.map(card).join('') || `<p class="empty">—</p>`}</section>
+  ${done.length ? `<h3>${esc(t('history'))}</h3><section class="card flush">${done.map(card).join('')}</section>` : ''}
+  ${B.notes.length ? `<h3>${esc(t('payNotices'))}</h3><section class="card">${B.notes.slice().reverse().slice(0, 10).map(n => `<div class="cm"><b>${esc(n.by)}</b> <small class="muted">${n.ref ? esc(n.ref) + ' · ' : ''}${esc(ago(n.at))}</small><div>${esc(n.text)}</div></div>`).join('')}</section>` : ''}`;
+}
+after.bookings = () => {
+  document.querySelectorAll('[data-day]').forEach(b => b.onclick = () => { S.bookDay = S.bookDay === b.dataset.day ? null : b.dataset.day; render(); });
+  const a = document.getElementById('allDays'); if (a) a.onclick = () => { S.bookDay = null; render(); };
+  document.querySelectorAll('[data-dec]').forEach(b => b.onclick = () => { const [d, id] = b.dataset.dec.split('|'); act('bookDecide', { id, decision: d }, b); });
+  document.querySelectorAll('[data-bk]').forEach(b => b.onclick = () => bookingSheet(DB.booking.list.find(x => x.id === b.dataset.bk)));
+  const n = document.getElementById('newBk'); if (n) n.onclick = () => newBookingSheet(S.bookDay);
+  const c = document.getElementById('capBtn'); if (c) c.onclick = capacitySheet;
+  if (S.arg) { const b = DB.booking && DB.booking.list.find(x => x.id === S.arg); S.arg = null; if (b) bookingSheet(b); }
+};
+function bookingSheet(b) {
+  if (!b) return;
+  const staff = canEdit(), open = ['requested', 'approved'].includes(b.status);
+  const notes = (DB.booking.notes || []).filter(n => n.ref === b.id);
+  openSheet(b.partner + ' · ' + b.id, `
+    <p>${bchip(b.status)} <b>${dfmt(b.date)}</b> · ${tons(b.qty)} × ${money(b.price)} = <b>${money(b.qty * b.price)}</b></p>
+    <p class="muted">${esc(t('deposit'))}: ${money(b.deposit)} · ${esc(t('paidL'))}: <b class="${b.paid >= b.deposit && b.deposit ? 'plus' : ''}">${money(b.paid)}</b>${b.invoice ? ' · ' + esc(t('invoiceNo')) + ' ' + esc(b.invoice) : ''}</p>
+    ${b.note ? `<p>📝 ${esc(b.note)}</p>` : ''}${notes.map(n => `<p class="muted small">${esc(n.text)} · ${esc(ago(n.at))}</p>`).join('')}
+    ${staff && b.status === 'requested' ? `<div class="two"><button class="btn ghost wide0" id="bRej">${esc(t('reject'))}</button><button class="btn wide0" id="bApp">${esc(t('approve'))}</button></div>` : ''}
+    ${staff && open ? `<h3>${esc(t('recordPayment'))}</h3><div class="two"><div><input id="bpa" type="number" inputmode="decimal" placeholder="${esc(t('amount'))}" value="${Math.max(0, b.deposit - b.paid) || ''}"></div><div><button class="btn wide0" id="bPay">${esc(t('save'))}</button></div></div>` : ''}
+    ${staff && b.status === 'approved' ? `<h3>${esc(t('deliver'))}</h3><div class="two"><div><label for="bdq">${esc(t('qty'))} (t)</label><input id="bdq" type="number" inputmode="decimal" value="${b.qty}"></div><div><label for="bdi">${esc(t('invoiceNo'))}</label><input id="bdi"></div></div><button class="btn wide" id="bDel">${esc(t('markDelivered'))}</button>` : ''}
+    ${staff && open ? `<details class="more"><summary>${esc(t('editBooking'))}</summary>
+      <div class="two"><div><label for="bed">${esc(t('date'))}</label><input id="bed" type="date" value="${b.date}" min="${dayStr(0)}"></div><div><label for="beq">${esc(t('qty'))} (t)</label><input id="beq" type="number" inputmode="decimal" value="${b.qty}"></div></div>
+      <div class="two"><div><label for="bep">${esc(t('pricePerT'))}</label><input id="bep" type="number" inputmode="decimal" value="${b.price}"></div><div><label for="bedp">${esc(t('deposit'))}</label><input id="bedp" type="number" inputmode="decimal" value="${b.deposit}"></div></div>
+      <button class="btn ghost wide" id="bEdit">${esc(t('save'))}</button><button class="btn ghost wide danger" id="bCan">${esc(t('cancelBooking'))}</button></details>` : ''}`, () => {
+    const on = (id, f) => { const e = document.getElementById(id); if (e) e.onclick = f; };
+    on('bApp', () => act('bookDecide', { id: b.id, decision: 'approve' }, document.getElementById('bApp')));
+    on('bRej', () => act('bookDecide', { id: b.id, decision: 'reject' }, document.getElementById('bRej')));
+    on('bPay', () => { const a = +val('bpa'); if (!(a > 0)) return toast(t('required'), true); act('bookPay', { id: b.id, amount: a }, document.getElementById('bPay')); });
+    on('bDel', () => act('bookDeliver', { id: b.id, qty: +val('bdq'), invoice_no: val('bdi') }, document.getElementById('bDel')));
+    on('bEdit', () => act('bookEdit', { id: b.id, date: val('bed'), qty: +val('beq'), price: +val('bep'), deposit: val('bedp') }, document.getElementById('bEdit')));
+    on('bCan', () => { if (!document.getElementById('bCan').dataset.sure) { document.getElementById('bCan').dataset.sure = 1; document.getElementById('bCan').textContent = t('tapAgain'); return; } act('bookCancel', { id: b.id }, document.getElementById('bCan')); });
+  });
+}
+function newBookingSheet(day) {
+  const B = DB.booking, d0 = day || (B.days.find(d => d.free > 0 && d.date > dayStr(0)) || {}).date || dayStr(1);
+  openSheet(t('newBooking'), `
+    <label for="nbp">${esc(t('customer'))}</label><input id="nbp" list="partners">
+    <div class="two"><div><label for="nbd">${esc(t('date'))}</label><input id="nbd" type="date" value="${d0}" min="${dayStr(0)}"></div><div><label for="nbq">${esc(t('qty'))} (t)</label><input id="nbq" type="number" inputmode="decimal"></div></div>
+    <p class="muted small" id="nbf"></p>
+    <label for="nbr">${esc(t('pricePerT'))}</label><input id="nbr" type="number" inputmode="decimal" placeholder="${B.cfg.price}">
+    <label for="nbn">${esc(t('noteL'))}</label><input id="nbn">
+    <button class="btn wide" id="nbs">${esc(t('save'))}</button>${partnersList()}`, () => {
+    const free = () => { const d = B.days.find(x => x.date === val('nbd')); document.getElementById('nbf').textContent = d ? t('freeOn', { t: nf(d.free, 1) }) : ''; };
+    document.getElementById('nbd').onchange = free; free();
+    document.getElementById('nbp').onchange = () => { const p = (B.partners || []).find(x => x.name.toLowerCase() === val('nbp').toLowerCase()); if (p && p.price) document.getElementById('nbr').value = p.price; };
+    document.getElementById('nbs').onclick = () => { if (!val('nbp') || !(+val('nbq') > 0)) return toast(t('required'), true); act('bookRequest', { partner: val('nbp'), date: val('nbd'), qty: +val('nbq'), price: +val('nbr') || 0, note: val('nbn') }, document.getElementById('nbs')); };
+  });
+}
+function capacitySheet() {
+  openSheet(t('closeDay'), `<p class="muted">${esc(t('closeDayHint'))}</p>
+    <div class="two"><div><label for="cpd">${esc(t('date'))}</label><input id="cpd" type="date" value="${S.bookDay || dayStr(1)}" min="${dayStr(0)}"></div><div><label for="cpc">${esc(t('capacityT'))}</label><input id="cpc" type="number" inputmode="decimal" value="0"></div></div>
+    <label for="cpn">${esc(t('noteL'))}</label><input id="cpn" placeholder="${esc(t('holidayEg'))}"><button class="btn wide" id="cps">${esc(t('save'))}</button>`, () => {
+    document.getElementById('cps').onclick = () => act('setCapacity', { date: val('cpd'), capacity: +val('cpc'), note: val('cpn') }, document.getElementById('cps'));
+  });
+}
+function bookingCfgCard() {
+  const c = DB.booking.cfg, wd = [1, 2, 3, 4, 5, 6, 0], items = Object.values(DB.items).filter(i => i.co === 'COMPOST' && i.type === 'product');
+  return `<section class="card"><div class="card-h"><h2>${esc(t('bookingSettings'))}</h2></div><p class="muted">${esc(t('bookingSettingsHint'))}</p>
+    <label for="bcI">${esc(t('item'))}</label><select id="bcI">${items.map(i => `<option value="${i.code}" ${i.code === c.item ? 'selected' : ''}>${esc(iname(i.code))}</option>`).join('')}</select>
+    <div class="two"><div><label for="bcP">${esc(t('pricePerT'))}</label><input id="bcP" type="number" value="${c.price}"></div><div><label for="bcD">${esc(t('depositPct'))}</label><input id="bcD" type="number" value="${c.depositPct}"></div></div>
+    <div class="two"><div><label for="bcM">${esc(t('minQty'))}</label><input id="bcM" type="number" value="${c.minQty}"></div><div><label for="bcX">${esc(t('maxPerOrder'))}</label><input id="bcX" type="number" value="${c.maxPerOrder}"></div></div>
+    <div class="two"><div><label for="bcL">${esc(t('leadDays'))}</label><input id="bcL" type="number" value="${c.leadDays}"></div><div><label for="bcH">${esc(t('horizonDays'))}</label><select id="bcH">${[14, 30, 45, 60, 92].map(n => `<option value="${n}" ${n === c.horizon ? 'selected' : ''}>${n === 92 ? esc(t('threeMonths')) : n === 30 ? esc(t('oneMonth')) : n + ' ' + esc(t('daysW'))}</option>`).join('')}</select></div></div>
+    <p class="muted small">${esc(t('maxPerOrderHint'))}</p>
+    <label>${esc(t('dailyCap'))} (t)</label><div class="wdays">${wd.map(d => `<label><small>${new Intl.DateTimeFormat(LOC[S.lang], { weekday: 'short' }).format(new Date(2024, 0, 7 + d))}</small><input data-wd="${d}" type="number" inputmode="decimal" value="${c.days[d]}"></label>`).join('')}</div>
+    <button class="btn wide" id="bcS">${esc(t('save'))}</button></section>`;
+}
+function bindBookingCfg() {
+  const s = document.getElementById('bcS'); if (!s) return;
+  s.onclick = () => { const days = [0, 1, 2, 3, 4, 5, 6].map(d => +document.querySelector(`[data-wd="${d}"]`).value || 0);
+    act('saveBookingCfg', { item: val('bcI'), price: +val('bcP'), depositPct: +val('bcD'), minQty: +val('bcM'), maxPerOrder: +val('bcX'), leadDays: +val('bcL'), horizon: +val('bcH'), days }, s); };
+}
+
+/* ---------- customer portal: book compost on a free day, see own orders and own account ---------- */
+function vBook() {
+  const B = DB.booking || {}, days = DB.days || [], first = DB.today || dayStr(0);
+  const minDay = addDays(first, B.leadDays || 1), sel = S.pickDay;
+  const startPad = (new Date(first + 'T12:00').getDay() + 6) % 7;
+  const cells = Array.from({ length: startPad }, () => '<span class="cday pad"></span>').join('') + days.map(d => {
+    const ok = d.date >= minDay && (d.level === 'open' || d.level === 'limited'), dd = +d.date.slice(8);
+    const lab = d.date < minDay ? '' : d.level === 'open' ? '✓' : d.level === 'limited' ? '≤' + nf(d.max, 0) + ' t' : d.level === 'full' ? esc(t('fullDay')) : '—';
+    return `<button class="cday ${ok ? 'free' : 'no'} ${d.level === 'limited' ? 'lim' : ''} ${sel === d.date ? 'on' : ''}" ${ok ? `data-pick="${d.date}"` : 'disabled'}><b>${dd}</b><small>${lab}</small></button>`;
+  }).join('');
+  const name = B.product ? (B.product[S.lang] || B.product.en) : '';
+  return `<section class="card"><h2 class="h2">${esc(name)}</h2><p class="big">${money(B.price || 0)} <span class="muted">/ ${esc(t('unit_t'))}</span></p>
+    <ul class="explain"><li>${esc(t('bookRule1', { min: nf(B.minQty || 1, 0), lead: B.leadDays || 1 }))}</li><li>${esc(t('bookRule4', { max: nf(B.maxPerOrder || 20, 0) }))}</li><li>${esc(t('bookRule2', { pct: B.depositPct || 0 }))}</li><li>${esc(t('bookRule3'))}</li></ul></section>
+  <section class="card"><div class="card-h"><h2>${esc(t('pickDay'))}</h2><span class="legend"><span class="cdot ok"></span>${esc(t('avail'))} <span class="cdot lim"></span>${esc(t('fewLeft'))}</span></div>
+    <div class="cal-head">${[1, 2, 3, 4, 5, 6, 0].map(d => `<small>${new Intl.DateTimeFormat(LOC[S.lang], { weekday: 'narrow' }).format(new Date(2024, 0, 7 + d))}</small>`).join('')}</div>
+    <div class="cal">${cells}</div></section>`;
+}
+after.book = () => { document.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => { S.pickDay = b.dataset.pick; requestSheet(b.dataset.pick); }); };
+function requestSheet(date) {
+  const B = DB.booking, d = DB.days.find(x => x.date === date);
+  openSheet(t('bookFor', { date: dfmt(date) }), `<p class="muted">${esc(t('upTo', { n: nf(d.max, 1) }))}</p>
+    <label for="rq">${esc(t('qty'))} (t)</label><input id="rq" type="number" inputmode="decimal" min="${B.minQty}" max="${d.max}" step="0.5">
+    <div class="total" id="rqt"></div>
+    <label for="rn">${esc(t('noteL'))}</label><input id="rn" placeholder="${esc(t('reqNoteEg'))}">
+    <button class="btn wide" id="rs">${esc(t('sendRequest'))}</button><p class="muted small">${esc(t('reqHint'))}</p>`, () => {
+    const upd = () => { const q = +val('rq') || 0; document.getElementById('rqt').innerHTML = q ? `${esc(t('total'))}: <b>${money(q * B.price)}</b> · ${esc(t('deposit'))} (${B.depositPct}%): <b>${money(Math.round(q * B.price * B.depositPct / 100))}</b>` : ''; };
+    document.getElementById('rq').oninput = upd;
+    document.getElementById('rs').onclick = async () => { const q = +val('rq'); if (!(q > 0)) return toast(t('required'), true); if (q > d.max) return toast(t('upTo', { n: nf(d.max, 1) }), true); if (q < B.minQty) return toast(t('minQtyErr'), true);
+      const r = await act('bookRequest', { date, qty: q, note: val('rn') }, document.getElementById('rs')); if (r) { S.pickDay = null; go('myorders'); } };
+  });
+}
+function vMyOrders() {
+  const a = DB.account || { balance: 0, billed: 0, paid: 0 }, mine = DB.mine || [];
+  return `${kpiRow([[t(a.balance > 0 ? 'youOwe' : a.balance < 0 ? 'yourCredit' : 'balance'), money(Math.abs(a.balance)), a.balance > 0 ? 'neg' : ''], [t('billed'), money(a.billed)], [t('paidL'), money(a.paid)]])}
+  <div class="toolbar"><span></span><button class="btn ghost" id="pn">${esc(t('iPaid'))}</button><button class="btn" data-go="book">${ic('plus')}<span>${esc(t('newBooking'))}</span></button></div>
+  <section class="card flush">${mine.map(b => `<div class="row static"><span class="row-main"><b>${dfmt(b.date)} · ${tons(b.qty)}</b><small>${money(b.qty * b.price)}${b.deposit ? ` · ${esc(t('deposit'))} ${money(b.deposit)}` : ''} · ${esc(t('paidL'))} ${money(b.paid)}${b.invoice ? ' · ' + esc(b.invoice) : ''}</small></span><span class="row-end">${bchip(b.status)}</span></div>`).join('') || `<p class="empty">${esc(t('noOrdersYet'))}</p>`}</section>
+  <p class="muted small center">${esc(t('callToChange'))}</p>`;
+}
+after.myorders = () => { const b = document.getElementById('pn'); if (b) b.onclick = payNoticeSheet; };
+function payNoticeSheet() {
+  const open = (DB.mine || []).filter(b => ['requested', 'approved', 'delivered'].includes(b.status));
+  openSheet(t('iPaid'), `<p class="muted">${esc(t('iPaidHint'))}</p>
+    <label for="pa">${esc(t('amount'))}</label><input id="pa" type="number" inputmode="decimal">
+    <label for="pr">${esc(t('forOrder'))}</label><select id="pr"><option value="">—</option>${open.map(b => `<option value="${b.id}">${dfmt(b.date)} · ${tons(b.qty)}</option>`).join('')}</select>
+    <label for="pnn">${esc(t('noteL'))}</label><input id="pnn" placeholder="${esc(t('payNoteEg'))}"><button class="btn wide" id="pns">${esc(t('send'))}</button>`, () => {
+    document.getElementById('pns').onclick = () => { const a = +val('pa'); if (!(a > 0)) return toast(t('required'), true); act('paymentNotice', { amount: a, ref: val('pr'), note: val('pnn') }, document.getElementById('pns')); };
+  });
+}
 
 /* ---------- automatic error log (max one report per minute) ---------- */
 let lastErr = 0;
