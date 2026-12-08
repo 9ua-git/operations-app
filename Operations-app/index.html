@@ -212,6 +212,21 @@ input.big{font-size:28px;font-weight:700;min-height:64px}
 .pinpad .okk{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
 .dots span.opt{opacity:.35}
 .center{text-align:center}
+.top-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:1 1 auto}
+.bell{position:relative;border:0;background:transparent;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;cursor:pointer;color:var(--ink)}
+.bell:hover{background:var(--soft)}.bell .ic{width:22px;height:22px}
+.bell .badge{position:absolute;top:4px;inset-inline-end:3px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--red);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;line-height:1}
+.nlist{display:flex;flex-direction:column}
+.nrow{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:2px;padding:12px 4px;border-bottom:1px solid var(--line)}
+.nrow b{font-size:14.5px}.nrow span{font-size:14px}.nrow.new{background:var(--brand-soft);margin:0 -10px;padding:12px 14px;border-radius:10px;border-bottom-color:transparent;margin-bottom:4px}
+.push-banner{display:flex;align-items:center;gap:12px;padding:12px 14px}.push-banner>span{color:var(--brand)}.push-banner div{flex:1;display:flex;flex-direction:column}
+.push-banner .x{border:0;background:transparent;cursor:pointer;color:var(--muted);font-size:16px;padding:6px}
+@media (max-width:600px){.push-banner{flex-wrap:wrap}.push-banner div{flex-basis:70%}}
+.rules{overflow-x:auto;margin:8px 0 6px}.rules table{border-collapse:collapse;width:100%;font-size:13.5px}
+.rules th{font-weight:600;color:var(--muted);padding:6px 4px;text-align:center;white-space:nowrap}.rules td{padding:7px 4px;border-top:1px solid var(--line)}
+.rules td:not(:first-child){text-align:center}.rules input{width:20px;height:20px;accent-color:var(--brand)}
+.actions.left{justify-content:flex-start}
+
 .cdot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:6px;vertical-align:middle;background:var(--muted)}
 .cdot.COMPOST{background:var(--compost)}.cdot.CHIPS{background:var(--chips)}.cdot.ALL{display:none}
 .cotag{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px}
@@ -268,6 +283,7 @@ a.btn{text-decoration:none}
 <script>
 const L = {
 en: {
+  notifs: 'Notifications', noNotifs: 'No notifications yet', pushTitle: 'Notifications on this phone', pushOn: 'Turn on notifications', pushOnHint: 'Get alerts on this phone even when the app is closed: low stock, reports, comments and more.', pushBanner: 'Get alerts on this phone', pushEnabled: 'Notifications are on for this phone', pushTest: 'Send a test', pushOff: 'Turn off', pushOffDone: 'Notifications turned off for this phone', pushBlocked: 'Notifications are blocked. Open the phone settings → Apps → this app (or the browser) → Notifications, and allow them.', pushDismissed: 'You did not allow notifications. Tap the button again and choose Allow.', pushIos: 'On iPhone: first add the app to the Home Screen (Share → Add to Home Screen), then open it from the icon and turn notifications on here.', pushUnsupported: 'This browser cannot show notifications. Use Chrome or Samsung Internet on Android, or the installed app on iPhone.', pushWeb: 'Phone notifications work in the installed app (the Vercel link). Here you still see them in the 🔔 bell.', pushFailed: 'Could not turn on notifications. Check the internet and try again.', pushNoKey: 'The Firebase key is missing in Apps Script (Script Properties → FCM_KEY).', pushNoDevice: 'This phone is not registered yet. Turn notifications off and on again.', testSent: 'Test sent. It arrives within a few seconds.', notifyRules: 'Who gets which notification', notifyRulesHint: 'Tick the roles that get each notification. People only get news about their own company. The person who made the change is never notified.', ev_lowStock: 'Low stock', ev_report: 'Daily report with problems', ev_comment: 'New comment', ev_bigSale: 'Big sale', ev_production: 'Production finished', ev_expiring: 'Batches expiring soon', ev_feedback: 'Problem reported in the app', ev_reportReminder: 'Daily report reminder', ev_reportMissing: 'Daily report missing', ev_summary: 'Evening summary', reminderHour: 'Report reminder at', escalateHour: 'Missing report alert at', summaryHour: 'Evening summary at', bigSaleL: 'Big sale from (₺)',
   range_today: 'Today', range_yesterday: 'Yesterday', range_d7: '7 days', range_d30: '30 days', range_month: 'This month', range_ytd: 'Year to date', range_m12: '12 months', range_custom: 'Custom', from: 'From', to: 'To', vsPrev: 'vs previous period', kpiSales: 'Sales', kpiNet: 'Cash in − out', kpiProd: 'Production', kpiPurch: 'Purchases', kpiYieldShort: 'Chips yield', avgPrice: 'Average price per bag', salesPerDay: 'Sales per day', salesPerMonth: 'Sales per month', invoiceNo: 'Invoice no.', noteL: 'Note', comments: 'Comments', addComment: 'Write a comment…', sendComment: 'Send', reportProblem: 'Report a problem', reportProblemHint: 'Describe what happened and on which screen. The admin will see it.', problemSent: 'Thanks, sent to the admin', exportTitle: 'Accountant export', exportHint: 'Creates one Excel file for the chosen month: sales, purchases and cash. Send it to your accountant.', exportBtn: 'Create Excel file', exportReady: 'Ready: download the Excel file', monthL: 'Month', versionL: 'App version', recentReports: 'Recent reports',
   updating: 'Updating…',
   signIn: 'Sign in',
@@ -321,6 +337,7 @@ en: {
   unit_kg: 'kg', unit_t: 't', unit_pcs: 'pcs', unit_l: 'l'
 },
 tr: {
+  notifs: 'Bildirimler', noNotifs: 'Henüz bildirim yok', pushTitle: 'Bu telefonda bildirimler', pushOn: 'Bildirimleri aç', pushOnHint: 'Uygulama kapalıyken bile bu telefona uyarı gelsin: düşük stok, raporlar, yorumlar ve daha fazlası.', pushBanner: 'Uyarılar bu telefona gelsin', pushEnabled: 'Bu telefonda bildirimler açık', pushTest: 'Test gönder', pushOff: 'Kapat', pushOffDone: 'Bu telefonda bildirimler kapatıldı', pushBlocked: 'Bildirimler engellenmiş. Telefon ayarları → Uygulamalar → bu uygulama (veya tarayıcı) → Bildirimler bölümünden izin verin.', pushDismissed: 'Bildirimlere izin vermediniz. Butona tekrar dokunup İzin ver\'i seçin.', pushIos: 'iPhone\'da: önce uygulamayı Ana Ekrana ekleyin (Paylaş → Ana Ekrana Ekle), sonra simgeden açıp bildirimleri buradan açın.', pushUnsupported: 'Bu tarayıcı bildirim gösteremiyor. Android\'de Chrome veya Samsung Internet, iPhone\'da yüklü uygulamayı kullanın.', pushWeb: 'Telefon bildirimleri yüklü uygulamada (Vercel bağlantısı) çalışır. Burada bildirimleri 🔔 zil simgesinde görürsünüz.', pushFailed: 'Bildirimler açılamadı. İnterneti kontrol edip tekrar deneyin.', pushNoKey: 'Apps Script\'te Firebase anahtarı eksik (Komut dosyası özellikleri → FCM_KEY).', pushNoDevice: 'Bu telefon henüz kayıtlı değil. Bildirimleri kapatıp tekrar açın.', testSent: 'Test gönderildi. Birkaç saniye içinde gelir.', notifyRules: 'Kim hangi bildirimi alır', notifyRulesHint: 'Her bildirimi alacak rolleri işaretleyin. Herkes yalnızca kendi şirketiyle ilgili bildirim alır. Değişikliği yapan kişiye bildirim gitmez.', ev_lowStock: 'Düşük stok', ev_report: 'Sorun içeren günlük rapor', ev_comment: 'Yeni yorum', ev_bigSale: 'Büyük satış', ev_production: 'Üretim tamamlandı', ev_expiring: 'Son kullanma tarihi yaklaşan partiler', ev_feedback: 'Uygulamada bildirilen sorun', ev_reportReminder: 'Günlük rapor hatırlatması', ev_reportMissing: 'Günlük rapor gönderilmedi', ev_summary: 'Akşam özeti', reminderHour: 'Rapor hatırlatma saati', escalateHour: 'Eksik rapor uyarı saati', summaryHour: 'Akşam özeti saati', bigSaleL: 'Büyük satış alt sınırı (₺)',
   range_today: 'Bugün', range_yesterday: 'Dün', range_d7: '7 gün', range_d30: '30 gün', range_month: 'Bu ay', range_ytd: 'Yılbaşından beri', range_m12: '12 ay', range_custom: 'Özel', from: 'Başlangıç', to: 'Bitiş', vsPrev: 'önceki döneme göre', kpiSales: 'Satış', kpiNet: 'Giren − çıkan para', kpiProd: 'Üretim', kpiPurch: 'Alımlar', kpiYieldShort: 'Cips verimi', avgPrice: 'Ortalama paket fiyatı', salesPerDay: 'Günlük satış', salesPerMonth: 'Aylık satış', invoiceNo: 'Fatura no.', noteL: 'Not', comments: 'Yorumlar', addComment: 'Yorum yazın…', sendComment: 'Gönder', reportProblem: 'Sorun bildir', reportProblemHint: 'Ne olduğunu ve hangi ekranda olduğunu yazın. Yönetici görecek.', problemSent: 'Teşekkürler, yöneticiye gönderildi', exportTitle: 'Muhasebeci için dışa aktarma', exportHint: 'Seçilen ay için tek bir Excel dosyası oluşturur: satışlar, alışlar ve kasa. Muhasebecinize gönderin.', exportBtn: 'Excel dosyası oluştur', exportReady: 'Hazır: Excel dosyasını indirin', monthL: 'Ay', versionL: 'Uygulama sürümü', recentReports: 'Son raporlar',
   updating: 'Güncelleniyor…',
   signIn: 'Giriş yap',
@@ -374,6 +391,7 @@ tr: {
   unit_kg: 'kg', unit_t: 'ton', unit_pcs: 'adet', unit_l: 'lt'
 },
 ar: {
+  notifs: 'الإشعارات', noNotifs: 'لا توجد إشعارات بعد', pushTitle: 'الإشعارات على هذا الهاتف', pushOn: 'تفعيل الإشعارات', pushOnHint: 'تصلك التنبيهات على هذا الهاتف حتى والتطبيق مغلق: المخزون المنخفض والتقارير والتعليقات وغيرها.', pushBanner: 'استقبل التنبيهات على هذا الهاتف', pushEnabled: 'الإشعارات مفعّلة على هذا الهاتف', pushTest: 'إرسال تجربة', pushOff: 'إيقاف', pushOffDone: 'تم إيقاف الإشعارات على هذا الهاتف', pushBlocked: 'الإشعارات محظورة. افتح إعدادات الهاتف ← التطبيقات ← هذا التطبيق (أو المتصفح) ← الإشعارات، واسمح بها.', pushDismissed: 'لم تسمح بالإشعارات. اضغط الزر مرة أخرى واختر «السماح».', pushIos: 'على الآيفون: أضف التطبيق أولًا إلى الشاشة الرئيسية (مشاركة ← إضافة إلى الشاشة الرئيسية)، ثم افتحه من الأيقونة وفعّل الإشعارات من هنا.', pushUnsupported: 'هذا المتصفح لا يعرض الإشعارات. استخدم Chrome أو Samsung Internet على أندرويد، أو التطبيق المثبّت على الآيفون.', pushWeb: 'إشعارات الهاتف تعمل في التطبيق المثبّت (رابط Vercel). هنا تظهر الإشعارات في الجرس 🔔.', pushFailed: 'تعذّر تفعيل الإشعارات. تحقق من الإنترنت وحاول مرة أخرى.', pushNoKey: 'مفتاح Firebase غير موجود في Apps Script (خصائص النص البرمجي ← FCM_KEY).', pushNoDevice: 'هذا الهاتف غير مسجّل بعد. أوقف الإشعارات ثم فعّلها مرة أخرى.', testSent: 'تم إرسال التجربة. ستصل خلال ثوانٍ.', notifyRules: 'من يستقبل كل إشعار', notifyRulesHint: 'اختر الأدوار التي تستقبل كل إشعار. يستقبل كل شخص أخبار شركته فقط، ولا يُرسَل إشعار لمن قام بالتغيير.', ev_lowStock: 'مخزون منخفض', ev_report: 'تقرير يومي فيه مشاكل', ev_comment: 'تعليق جديد', ev_bigSale: 'عملية بيع كبيرة', ev_production: 'اكتمل الإنتاج', ev_expiring: 'دفعات تنتهي صلاحيتها قريبًا', ev_feedback: 'مشكلة أُبلغ عنها في التطبيق', ev_reportReminder: 'تذكير بالتقرير اليومي', ev_reportMissing: 'لم يُرسَل التقرير اليومي', ev_summary: 'ملخص المساء', reminderHour: 'وقت التذكير بالتقرير', escalateHour: 'وقت تنبيه التقرير المفقود', summaryHour: 'وقت ملخص المساء', bigSaleL: 'عملية البيع الكبيرة ابتداءً من (₺)',
   range_today: 'اليوم', range_yesterday: 'أمس', range_d7: '7 أيام', range_d30: '30 يومًا', range_month: 'هذا الشهر', range_ytd: 'منذ بداية السنة', range_m12: '12 شهرًا', range_custom: 'مخصص', from: 'من', to: 'إلى', vsPrev: 'مقارنة بالفترة السابقة', kpiSales: 'المبيعات', kpiNet: 'الوارد − المنصرف', kpiProd: 'الإنتاج', kpiPurch: 'المشتريات', kpiYieldShort: 'مردود الرقائق', avgPrice: 'متوسط سعر العبوة', salesPerDay: 'المبيعات اليومية', salesPerMonth: 'المبيعات الشهرية', invoiceNo: 'رقم الفاتورة', noteL: 'ملاحظة', comments: 'التعليقات', addComment: 'اكتب تعليقًا…', sendComment: 'إرسال', reportProblem: 'الإبلاغ عن مشكلة', reportProblemHint: 'صف ما حدث وفي أي شاشة. سيراه المسؤول.', problemSent: 'شكرًا، تم الإرسال إلى المسؤول', exportTitle: 'تصدير للمحاسب', exportHint: 'ينشئ ملف Excel واحدًا للشهر المختار: المبيعات والمشتريات والصندوق. أرسله إلى محاسبك.', exportBtn: 'إنشاء ملف Excel', exportReady: 'جاهز: نزّل ملف Excel', monthL: 'الشهر', versionL: 'إصدار التطبيق', recentReports: 'آخر التقارير',
   updating: 'جارٍ التحديث…',
   signIn: 'تسجيل الدخول',
@@ -427,6 +445,7 @@ ar: {
   unit_kg: 'كغ', unit_t: 'طن', unit_pcs: 'قطعة', unit_l: 'لتر'
 },
 ru: {
+  notifs: 'Уведомления', noNotifs: 'Уведомлений пока нет', pushTitle: 'Уведомления на этом телефоне', pushOn: 'Включить уведомления', pushOnHint: 'Оповещения на этот телефон, даже когда приложение закрыто: низкий остаток, отчёты, комментарии и другое.', pushBanner: 'Получайте оповещения на этот телефон', pushEnabled: 'Уведомления на этом телефоне включены', pushTest: 'Отправить тест', pushOff: 'Выключить', pushOffDone: 'Уведомления на этом телефоне выключены', pushBlocked: 'Уведомления заблокированы. Откройте настройки телефона → Приложения → это приложение (или браузер) → Уведомления и разрешите их.', pushDismissed: 'Вы не разрешили уведомления. Нажмите кнопку ещё раз и выберите «Разрешить».', pushIos: 'На iPhone: сначала добавьте приложение на экран «Домой» (Поделиться → На экран «Домой»), затем откройте его с иконки и включите уведомления здесь.', pushUnsupported: 'Этот браузер не показывает уведомления. Используйте Chrome или Samsung Internet на Android либо установленное приложение на iPhone.', pushWeb: 'Уведомления на телефон работают в установленном приложении (ссылка Vercel). Здесь они видны под значком 🔔.', pushFailed: 'Не удалось включить уведомления. Проверьте интернет и попробуйте снова.', pushNoKey: 'В Apps Script нет ключа Firebase (Свойства скрипта → FCM_KEY).', pushNoDevice: 'Этот телефон ещё не зарегистрирован. Выключите и снова включите уведомления.', testSent: 'Тест отправлен. Он придёт через несколько секунд.', notifyRules: 'Кто какие уведомления получает', notifyRulesHint: 'Отметьте роли для каждого уведомления. Каждый получает новости только своей компании. Автор изменения уведомление не получает.', ev_lowStock: 'Низкий остаток', ev_report: 'Ежедневный отчёт с проблемами', ev_comment: 'Новый комментарий', ev_bigSale: 'Крупная продажа', ev_production: 'Выпуск завершён', ev_expiring: 'Партии с истекающим сроком', ev_feedback: 'Сообщение о проблеме в приложении', ev_reportReminder: 'Напоминание о ежедневном отчёте', ev_reportMissing: 'Ежедневный отчёт не отправлен', ev_summary: 'Вечерняя сводка', reminderHour: 'Напоминание об отчёте в', escalateHour: 'Оповещение об отсутствии отчёта в', summaryHour: 'Вечерняя сводка в', bigSaleL: 'Крупная продажа от (₺)',
   range_today: 'Сегодня', range_yesterday: 'Вчера', range_d7: '7 дней', range_d30: '30 дней', range_month: 'Этот месяц', range_ytd: 'С начала года', range_m12: '12 месяцев', range_custom: 'Период', from: 'С', to: 'По', vsPrev: 'к предыдущему периоду', kpiSales: 'Продажи', kpiNet: 'Приход − расход', kpiProd: 'Выпуск', kpiPurch: 'Закупки', kpiYieldShort: 'Выход чипсов', avgPrice: 'Средняя цена пачки', salesPerDay: 'Продажи по дням', salesPerMonth: 'Продажи по месяцам', invoiceNo: '№ счёта-фактуры', noteL: 'Примечание', comments: 'Комментарии', addComment: 'Напишите комментарий…', sendComment: 'Отправить', reportProblem: 'Сообщить о проблеме', reportProblemHint: 'Опишите, что случилось и на каком экране. Администратор это увидит.', problemSent: 'Спасибо, отправлено администратору', exportTitle: 'Выгрузка для бухгалтера', exportHint: 'Создаёт один файл Excel за выбранный месяц: продажи, закупки и касса. Отправьте его бухгалтеру.', exportBtn: 'Создать файл Excel', exportReady: 'Готово: скачайте файл Excel', monthL: 'Месяц', versionL: 'Версия приложения', recentReports: 'Последние отчёты',
   updating: 'Обновление…',
   signIn: 'Войти',
@@ -535,8 +554,8 @@ async function act(action, payload, btn, msg) {
   try { const out = await call(action, payload); const r = out && out.result !== undefined ? out.result : out; if (out && out.snapshot) setDB(out.snapshot); else await refresh(); closeSheet(); toast(t('saved') + (msg ? msg(r) : '')); render(); return r || true; }
   catch (e) { toast(errText(e), true); if (btn && document.body.contains(btn)) { btn.disabled = false; btn.textContent = btn.dataset.label; } }
 }
-function logout() { store('ops_token', null); store('ops_snap', null); S.user = null; DB = null; showLogin(); }
-const APP_V = '2.1';
+function logout() { PUSH.signOut(); store('ops_token', null); store('ops_snap', null); S.user = null; DB = null; showLogin(); }
+const APP_V = '2.2';
 function coDot(co) { return co === 'COMPOST' || co === 'CHIPS' ? `<span class="cdot ${co}"></span>` : ''; }
 function coTag(co) { return `<span class="cotag ${co}">${esc(t('co_' + co))}</span>`; }
 function inCo(co) { return S.co === 'ALL' || S.co === co; }
@@ -559,6 +578,7 @@ const ICON = {
   more: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>',
   msg: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
   bug: '<path d="M8 2l1.9 1.9M16 2l-1.9 1.9M9 7.1V6a3 3 0 0 1 6 0v1.1"/><path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6zM12 20v-9M6.5 13H3M21 13h-3.5M6 17l-3 2M18 17l3 2M6 9 3 7M18 9l3-2"/>',
+  bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
   plus: '<path d="M12 5v14M5 12h14"/>', back: '<path d="M15 5l-7 7 7 7"/>', chev: '<path d="M9 5l7 7-7 7"/>'
 };
 function ic(n, cls) { return '<svg class="ic ' + (cls || '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICON[n] + '</svg>'; }
@@ -608,13 +628,15 @@ function offlineScreen() {
 }
 async function boot() {
   let shown = false;
-  try { const c = JSON.parse(store('ops_snap') || 'null'); if (c && c.user) { DB = c; RECIPES = c.recipes || []; S.user = c.user; S.co = c.user.co; S.view = c.user.role === 'operator' ? 'factory' : 'home'; S.syncing = true; render(); shown = true; } } catch (e) {}
+  try { const c = JSON.parse(store('ops_snap') || 'null'); if (c && c.user) { DB = c; RECIPES = c.recipes || []; S.user = c.user; S.co = c.user.co; S.view = c.user.role === 'operator' ? 'factory' : 'home'; openFromHash(); S.syncing = true; render(); shown = true; } } catch (e) {}
   if (!shown) document.getElementById('app').innerHTML = `<div class="login"><p class="muted">${esc(t('loading'))}</p></div>`;
   try { await refresh(); } catch (e) { S.syncing = false; if (e && e.message === 'AUTH') return; if (!shown) return offlineScreen(); toast(t('offlineMsg'), true); render(); return; }
   S.syncing = false;
   if (!shown) { S.user = DB.user; S.co = DB.user.co; S.view = DB.user.role === 'operator' ? 'factory' : 'home'; }
   S.user = DB.user;
+  openFromHash();
   if (!document.querySelector('#sheet.open')) render();
+  PUSH.resync();
 }
 /* Refresh quietly when the app comes back to the screen. */
 document.addEventListener('visibilitychange', () => {
@@ -640,7 +662,8 @@ function render() {
     </aside>
     <div class="main">
       <header class="top">
-        <h1>${esc(t(navKey))}${S.syncing ? ` <span class="sync">${esc(t('updating'))}</span>` : ''}</h1>
+        <div class="top-row"><h1>${esc(t(navKey))}${S.syncing ? ` <span class="sync">${esc(t('updating'))}</span>` : ''}</h1>
+        <button class="bell" id="bell" aria-label="${esc(t('notifs'))}">${ic('bell')}${unread() ? `<span class="badge">${unread() > 9 ? '9+' : unread()}</span>` : ''}</button></div>
         ${S.user.co === 'ALL' && S.view !== 'settings' && S.view !== 'more' ? `<div class="segs">${['ALL', 'COMPOST', 'CHIPS'].map(c => `<button class="seg ${S.co === c ? 'on' : ''}" data-co="${c}">${coDot(c)}${esc(t('co_' + c))}</button>`).join('')}</div>` : `<span class="pill cotag ${S.user.co}">${esc(t('co_' + S.user.co))}</span>`}
       </header>
       <div class="content">${body}</div>
@@ -649,6 +672,7 @@ function render() {
   </div>`;
   document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go, b.dataset.arg));
   document.querySelectorAll('[data-co]').forEach(b => b.onclick = () => { S.co = b.dataset.co; render(); });
+  document.getElementById('bell').onclick = bellSheet;
   (after[S.view] || (() => {}))();
 }
 const after = {};
@@ -714,7 +738,7 @@ function vHome() {
   if (inCo('COMPOST')) prod.push(nf(cur.COMPOST.ou, 1) + ' ' + t('unit_t'));
   const al = alertsList();
   const open = DB.orders.filter(o => o.status !== 'done' && inCo(o.co));
-  return `
+  return `${PUSH.state() === 'off' && !store('ops_push_hide') ? `<section class="card push-banner"><span>${ic('bell')}</span><div><b>${esc(t('pushBanner'))}</b><small class="muted">${esc(t('pushOnHint'))}</small></div><button class="btn" id="pushOn1">${esc(t('pushOn'))}</button><button class="x" id="pushHide" aria-label="${esc(t('close'))}">✕</button></section>` : ''}
   <div class="ranges">${RANGES.map(k => `<button class="rchip ${S.range === k ? 'on' : ''}" data-range="${k}">${esc(t('range_' + k))}</button>`).join('')}</div>
   ${S.range === 'custom' ? `<div class="custom"><label>${esc(t('from'))}<input type="date" id="rf" value="${r.from}" max="${dayStr(0)}"></label><label>${esc(t('to'))}<input type="date" id="rt" value="${r.to}" max="${dayStr(0)}"></label></div>` : ''}
   <p class="muted small range-line">${dfmt(r.from)}${r.from !== r.to ? ' – ' + dfmt(r.to) : ''}</p>
@@ -743,6 +767,8 @@ function vHome() {
   </div>`;
 }
 after.home = () => {
+  const p1 = document.getElementById('pushOn1'); if (p1) p1.onclick = () => pushEnable(p1);
+  const ph = document.getElementById('pushHide'); if (ph) ph.onclick = () => { store('ops_push_hide', '1'); render(); };
   document.querySelectorAll('[data-range]').forEach(b => b.onclick = () => { S.range = b.dataset.range; store('ops_range', S.range); render(); });
   const rf = document.getElementById('rf'), rt = document.getElementById('rt');
   if (rf) rf.onchange = rt.onchange = () => { S.from = rf.value; S.to = rt.value; render(); };
@@ -1014,6 +1040,8 @@ function vSettings() {
   ${admin || viewer ? `<section class="card"><div class="card-h"><h2>${esc(t('exportTitle'))}</h2></div><p class="muted">${esc(t('exportHint'))}</p>
     <div class="two"><div><label for="exm">${esc(t('monthL'))}</label><select id="exm">${Array.from({ length: 12 }, (_, i) => { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - i); const k = d.getFullYear() + '-' + pad(d.getMonth() + 1); return `<option value="${k}">${new Intl.DateTimeFormat(LOC[S.lang], { month: 'long', year: 'numeric' }).format(d)}</option>`; }).join('')}</select></div><div><label>&nbsp;</label><button class="btn wide0" id="exb">${esc(t('exportBtn'))}</button></div></div>
     <div id="exr"></div></section>` : ''}
+  ${pushCard()}
+  ${admin ? rulesCard() : ''}
   <section class="card"><div class="card-h"><h2>${esc(t('reportProblem'))}</h2></div><p class="muted">${esc(t('reportProblemHint'))}</p><button class="btn ghost" id="fbk">${ic('bug')}<span>${esc(t('reportProblem'))}</span></button></section>
   <div class="actions"><span class="pill">${esc(S.user.name)} · ${esc(t(S.user.role))}</span><button class="btn ghost" id="out">${esc(t('signOut'))}</button></div>
   <p class="muted small center">${esc(t('versionL'))} ${APP_V}${DB.version && DB.version !== APP_V ? ' · server ' + esc(DB.version) : ''}</p>`;
@@ -1023,6 +1051,18 @@ after.settings = () => {
   document.getElementById('out').onclick = logout;
   const a = document.getElementById('addU'); if (a) a.onclick = () => userSheet(null);
   const fb = document.getElementById('fbk'); if (fb) fb.onclick = feedbackSheet;
+  const pOn = document.getElementById('pushOn'); if (pOn) pOn.onclick = () => pushEnable(pOn);
+  const pOff = document.getElementById('pushOff'); if (pOff) pOff.onclick = async () => { await PUSH.disable(); toast(t('pushOffDone')); render(); };
+  const pT = document.getElementById('pushTest'); if (pT) pT.onclick = async () => {
+    pT.disabled = true;
+    try { const r = await call('testPush', {}); toast(r.sent ? t('testSent') : t(r.error === 'NO_FCM_KEY' ? 'pushNoKey' : r.error === 'NO_DEVICE' ? 'pushNoDevice' : 'pushFailed'), !r.sent); await refresh(); render(); }
+    catch (e) { toast(errText(e), true); pT.disabled = false; }
+  };
+  const rs = document.getElementById('rulesSave'); if (rs) rs.onclick = () => {
+    const events = {};
+    Object.keys(DB.notifyRules.events).forEach(k => { events[k] = [...document.querySelectorAll(`[data-ev="${k}"]:checked`)].map(x => x.dataset.role); });
+    act('saveNotifyRules', { events, reminderHour: +val('rh1'), escalateHour: +val('rh2'), summaryHour: +val('rh3'), bigSale: +val('rbs') }, rs).then(r => { if (r) { DB.notifyRules = r; render(); } });
+  };
   const ex = document.getElementById('exb'); if (ex) ex.onclick = async () => {
     ex.disabled = true; ex.textContent = t('loading');
     try { const r = await call('exportMonth', { month: val('exm') }); document.getElementById('exr').innerHTML = `<a class="btn wide" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(t('exportReady'))}</a>`; }
@@ -1201,6 +1241,100 @@ function countSheet(code) {
     };
   });
 }
+
+/* ---------- notifications: bell (in the app) + push (on the phone, installed app only) ---------- */
+const FB_V = '10.14.1';
+function unread() { return (DB && DB.notifs || []).filter(n => !n.read).length; }
+function ago(iso) {
+  const m = Math.max(0, Math.round((Date.now() - new Date(iso)) / 60000));
+  const rtf = new Intl.RelativeTimeFormat(LOC[S.lang], { numeric: 'auto', style: 'short' });
+  return m < 60 ? rtf.format(-m, 'minute') : m < 1440 ? rtf.format(-Math.round(m / 60), 'hour') : rtf.format(-Math.round(m / 1440), 'day');
+}
+function bellSheet() {
+  const list = DB.notifs || [];
+  openSheet(t('notifs'), list.length ? `<div class="nlist">${list.map((n, i) => `<button class="nrow ${n.read ? '' : 'new'}" data-ni="${i}"><b>${esc(n.title)}</b><span>${esc(n.body)}</span><small class="muted">${esc(ago(n.at))}</small></button>`).join('')}</div>` : `<p class="empty">${esc(t('noNotifs'))}</p>`, el => {
+    el.querySelectorAll('[data-ni]').forEach(b => b.onclick = () => { const n = list[+b.dataset.ni]; const views = ['home', 'stock', 'item', 'production', 'factory', 'trace', 'sales', 'purchases', 'money', 'reports', 'settings']; go(views.includes(n.go) ? n.go : 'home', n.arg || null); });
+  });
+  if (unread()) { DB.notifs.forEach(n => { n.read = true; }); setDB(DB); call('readNotifs', {}).catch(() => {}); const bd = document.querySelector('#bell .badge'); if (bd) bd.remove(); }
+}
+const PUSH = {
+  supported() { return 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window && !!window.FIREBASE && !!window.VAPID_KEY && location.protocol === 'https:'; },
+  ios() { return /iphone|ipad|ipod/i.test(navigator.userAgent); },
+  standalone() { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; },
+  state() {
+    if (!window.FIREBASE) return 'web';
+    if (this.ios() && !this.standalone()) return 'ios';
+    if (!this.supported()) return 'unsupported';
+    if (Notification.permission === 'denied') return 'blocked';
+    return store('ops_push') && Notification.permission === 'granted' ? 'on' : 'off';
+  },
+  platform() { const a = navigator.userAgent; return (/android/i.test(a) ? 'Android' : this.ios() ? 'iPhone' : /mac/i.test(a) ? 'Mac' : /windows/i.test(a) ? 'Windows' : 'Other') + (/SamsungBrowser/.test(a) ? ' · Samsung' : /CriOS|Chrome/.test(a) ? ' · Chrome' : /Safari/.test(a) ? ' · Safari' : ''); },
+  async lib() {
+    if (!(window.firebase && firebase.messaging)) {
+      for (const f of ['app', 'messaging']) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = `https://www.gstatic.com/firebasejs/${FB_V}/firebase-${f}-compat.js`; s.onload = res; s.onerror = () => rej(new Error('offline')); document.head.appendChild(s); });
+    }
+    if (!firebase.apps.length) firebase.initializeApp(window.FIREBASE);
+    return firebase.messaging();
+  },
+  async token() { const m = await this.lib(); return m.getToken({ vapidKey: window.VAPID_KEY, serviceWorkerRegistration: await navigator.serviceWorker.ready }); },
+  async send(tk) { await call('registerDevice', { token: tk, platform: this.platform(), origin: location.origin }); store('ops_push', tk); store('ops_push_day', dayStr(0) + '|' + S.user.name); },
+  async enable() {
+    const p = await Notification.requestPermission();
+    if (p !== 'granted') throw new Error(p === 'denied' ? 'PUSH_BLOCKED' : 'PUSH_DISMISSED');
+    const tk = await this.token(); if (!tk) throw new Error('PUSH_FAILED');
+    await this.send(tk); this.listen();
+  },
+  async disable() { const tk = store('ops_push'); store('ops_push', null); if (tk) await call('unregisterDevice', { token: tk }).catch(() => {}); try { (await this.lib()).deleteToken(); } catch (e) {} },
+  signOut() { const tk = store('ops_push'); if (tk && store('ops_token')) call('unregisterDevice', { token: tk }).catch(() => {}); store('ops_push_day', null); },
+  listened: false,
+  async listen() {
+    if (this.listened) return; this.listened = true;
+    try { (await this.lib()).onMessage(m => { const d = m.data || {}; toast(d.title || t('notifs')); refresh().then(() => { if (!document.querySelector('#sheet.open')) render(); }, () => {}); }); } catch (e) { this.listened = false; }
+  },
+  /* Once a day (or after another person signs in on this phone) tell the server which phone this is; tokens can change. */
+  async resync() {
+    if (this.state() !== 'on' || !S.user) return;
+    try { const tk = await this.token(); if (tk && (tk !== store('ops_push') || store('ops_push_day') !== dayStr(0) + '|' + S.user.name)) await this.send(tk); this.listen(); } catch (e) {}
+  }
+};
+async function pushEnable(btn) {
+  if (btn) { btn.disabled = true; btn.textContent = t('loading'); }
+  try { await PUSH.enable(); toast(t('pushEnabled')); }
+  catch (e) { const m = e && e.message; toast(t(m === 'PUSH_BLOCKED' ? 'pushBlocked' : m === 'PUSH_DISMISSED' ? 'pushDismissed' : m === 'offline' ? 'offlineMsg' : 'pushFailed'), true); }
+  render();
+}
+function pushCard() {
+  const st = PUSH.state();
+  const body = {
+    on: `<p>✅ ${esc(t('pushEnabled'))}</p><div class="actions left"><button class="btn" id="pushTest">${esc(t('pushTest'))}</button><button class="btn ghost" id="pushOff">${esc(t('pushOff'))}</button></div>`,
+    off: `<p class="muted">${esc(t('pushOnHint'))}</p><button class="btn" id="pushOn">${ic('bell')}<span>${esc(t('pushOn'))}</span></button>`,
+    blocked: `<p class="muted">${esc(t('pushBlocked'))}</p>`,
+    ios: `<p class="muted">${esc(t('pushIos'))}</p>`,
+    unsupported: `<p class="muted">${esc(t('pushUnsupported'))}</p>`,
+    web: `<p class="muted">${esc(t('pushWeb'))}</p>`
+  }[st];
+  return `<section class="card"><div class="card-h"><h2>${esc(t('pushTitle'))}</h2></div>${body}</section>`;
+}
+function rulesCard() {
+  const R = DB.notifyRules; if (!R) return '';
+  const roles = ['admin', 'owner', 'manager', 'operator'], hours = sel => Array.from({ length: 24 }, (_, h) => `<option value="${h}" ${h === sel ? 'selected' : ''}>${pad(h)}:00</option>`).join('');
+  return `<section class="card"><div class="card-h"><h2>${esc(t('notifyRules'))}</h2></div><p class="muted">${esc(t('notifyRulesHint'))}</p>
+    <div class="rules"><table><thead><tr><th></th>${roles.map(r => `<th>${esc(t(r).split(' (')[0])}</th>`).join('')}</tr></thead><tbody>
+    ${Object.keys(R.events).map(k => `<tr><td>${esc(t('ev_' + k))}</td>${roles.map(r => `<td><input type="checkbox" data-ev="${k}" data-role="${r}" ${R.events[k].includes(r) ? 'checked' : ''} aria-label="${esc(t('ev_' + k) + ' · ' + t(r))}"></td>`).join('')}</tr>`).join('')}
+    </tbody></table></div>
+    <div class="two"><div><label for="rh1">${esc(t('reminderHour'))}</label><select id="rh1">${hours(R.reminderHour)}</select></div><div><label for="rh2">${esc(t('escalateHour'))}</label><select id="rh2">${hours(R.escalateHour)}</select></div></div>
+    <div class="two"><div><label for="rh3">${esc(t('summaryHour'))}</label><select id="rh3">${hours(R.summaryHour)}</select></div><div><label for="rbs">${esc(t('bigSaleL'))}</label><input id="rbs" type="number" inputmode="numeric" min="0" step="1000" value="${R.bigSale}"></div></div>
+    <button class="btn wide" id="rulesSave">${esc(t('save'))}</button></section>`;
+}
+/* A tap on a phone notification opens the app at  …/#screen/arg */
+function openFromHash() {
+  const h = decodeURIComponent(location.hash.slice(1)); if (!h || !S.user) return false;
+  const [v, a] = h.split('/'); history.replaceState(null, '', location.pathname + location.search);
+  const ok = ['home', 'stock', 'item', 'production', 'factory', 'trace', 'sales', 'purchases', 'money', 'reports', 'settings'];
+  if (!ok.includes(v) || (v === 'item' && !(DB.items || {})[a])) return false;
+  S.view = v; S.arg = a || null; return true;
+}
+window.addEventListener('hashchange', () => { if (openFromHash()) { refresh().then(render, render); } });
 
 /* ---------- automatic error log (max one report per minute) ---------- */
 let lastErr = 0;
