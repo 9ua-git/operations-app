@@ -1,5 +1,5 @@
 // Keeps the app screen available offline and shows phone notifications. Data always comes live from the Google Sheet.
-const CACHE = 'ops-shell-v8';
+const CACHE = 'ops-shell-v10';
 const SHELL = ['./', 'index.html', 'config.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'badge-96.png'];
 try {
   importScripts('config.js', 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js', 'https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js');
