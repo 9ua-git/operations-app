@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base target="_top">
+<title>Operations</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1d5a43">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Operations">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<script src="config.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, precise operations software, like a good factory clipboard.
+   IDEA: a production ledger: every number traceable to a batch.
+   PICTURE: live KPI tiles, a sales bar chart and colour-coded status chips.
+   COLOUR and TYPE: forest green brand on warm white, red/amber only for trouble; Inter + Noto Sans Arabic.
+   LAYOUT: sidebar on desktop, bottom tab bar on phones, sheets for every form. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f5f6f3,#101311);--panel:light-dark(#ffffff,#181c19);--ink:light-dark(#16201a,#e8ece8);--muted:light-dark(#5f6b63,#98a39b);
+  --line:light-dark(#e3e7e1,#2a302c);--soft:light-dark(#eef1ec,#202622);
+  --brand:light-dark(#1d5a43,#5cc495);--brand-ink:light-dark(#ffffff,#0d1a14);--brand-soft:light-dark(#e3f0ea,#173126);
+  --red:light-dark(#b8352a,#ff8a7d);--red-soft:light-dark(#fbe9e6,#3a1c19);--amber:light-dark(#9a6412,#f2c06b);--amber-soft:light-dark(#fbf1df,#352a14);
+  --blue:light-dark(#2a5b9c,#8db8f0);--blue-soft:light-dark(#e7eef8,#17263a);
+  --compost:light-dark(#8a5a2b,#d9a066);--compost-soft:light-dark(#f4ebe1,#33261a);--chips:light-dark(#c46a12,#f2a649);--chips-soft:light-dark(#fcefdf,#3a2913);
+  --r:14px;--shadow:0 1px 2px rgba(16,24,20,.05),0 4px 16px rgba(16,24,20,.04)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,"Noto Sans Arabic",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+[dir=rtl] body{font-family:"Noto Sans Arabic",Inter,system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+/* shell */
+.shell{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;background:var(--panel);border-inline-end:1px solid var(--line);display:flex;flex-direction:column;padding:18px 12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;padding:4px 8px 18px}
+.brand.big{font-size:22px;justify-content:center;padding-bottom:12px}
+.logo{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--brand);color:var(--brand-ink)}
+.logo .ic{width:20px;height:20px}
+.side nav{display:flex;flex-direction:column;gap:2px;flex:1}
+.nav{display:flex;align-items:center;gap:12px;padding:10px 12px;border:0;background:none;border-radius:10px;cursor:pointer;color:var(--muted);text-align:start;font-weight:500}
+.nav:hover{background:var(--soft);color:var(--ink)}
+.nav.on{background:var(--brand-soft);color:var(--brand);font-weight:600}
+.ic{width:20px;height:20px;flex:none}
+[dir=rtl] .flip{transform:scaleX(-1)}
+.me{display:flex;align-items:center;gap:10px;padding:10px 8px;border-top:1px solid var(--line)}
+.me small,.users small{display:block;color:var(--muted);font-size:12.5px}
+.av{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--soft);font-weight:600;font-size:13px;flex:none}
+.main{display:flex;flex-direction:column;min-width:0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:18px 28px 6px}
+.top h1{font-size:26px;line-height:1.1;margin:0;letter-spacing:-.01em}
+.content{padding:12px 28px 40px;max-width:1180px;width:100%}
+.bottom{display:none}
+.pill{background:var(--soft);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+/* segmented */
+.segs{display:inline-flex;background:var(--soft);border-radius:11px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg{border:0;background:none;padding:7px 12px;border-radius:8px;cursor:pointer;font-weight:500;color:var(--muted);font-size:14px;min-height:36px}
+.seg.on{background:var(--panel);color:var(--ink);box-shadow:var(--shadow);font-weight:600}
+.segs.small .seg{padding:6px 10px;font-size:13.5px}
+/* cards & kpis */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin-bottom:16px;box-shadow:var(--shadow)}
+.card.flush{padding:0;overflow:hidden}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.card-h.pad{padding:14px 18px 0}
+.card h2,.panel h2{font-size:16px;margin:0}
+.h2{font-size:22px;margin:0;line-height:1.2}
+h3{font-size:13px;text-transform:none;color:var(--muted);margin:18px 0 8px;font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;box-shadow:var(--shadow)}
+.kpi .k{font-size:13px;color:var(--muted);font-weight:500}
+.kpi .v{font-size:clamp(19px,2.1vw,24px);font-weight:700;letter-spacing:-.01em;margin-top:4px;overflow-wrap:anywhere;line-height:1.25}
+.kpis{grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr))}
+@media (max-width:600px){.kpis{grid-template-columns:1fr 1fr}}
+.kpi .v.small{font-size:15px}
+.kpi.multi .v{font-size:clamp(17px,2vw,20px);line-height:1.3;white-space:normal}
+.kpi .s{font-size:12.5px;color:var(--brand);font-weight:600;margin-top:2px}
+.kpi.neg .v{color:var(--red)}
+.kpi .v.pos{color:var(--brand)}
+.kpi.inline{box-shadow:none;padding:8px 14px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.grid2 .card{margin-bottom:16px}
+.sample{font-size:12.5px;color:var(--muted);margin:0 0 10px}
+.muted{color:var(--muted)}.small{font-size:13px}
+.empty{color:var(--muted);padding:14px 18px;margin:0}
+.count{min-width:26px;height:26px;border-radius:999px;display:grid;place-items:center;background:var(--soft);font-weight:700;font-size:13px}
+.count.red{background:var(--red-soft);color:var(--red)}
+/* alerts */
+.alerts{list-style:none;margin:0;padding:0}
+.alerts li{display:flex;align-items:center;gap:10px;padding:10px 4px;border-top:1px solid var(--line);cursor:pointer;font-size:14px}
+.alerts li:first-child{border-top:0}
+.alerts .dot{width:9px;height:9px;border-radius:50%;flex:none;background:var(--red)}
+.alerts .exp .dot{background:var(--amber)}.alerts .rep .dot{background:var(--blue)}
+.alerts li>span:nth-child(2){flex:1}
+.end{color:var(--muted);width:16px;height:16px}
+/* chart */
+.fig{position:relative;height:220px}
+.fig svg{position:absolute;inset:0;direction:ltr}
+.fig .bar{fill:light-dark(#b9d6c8,#2f6a52)}.fig .bar.now{fill:var(--brand)}
+.fig text{font-size:11px;fill:var(--muted)}.fig .maxl{font-weight:600}
+/* toolbar */
+.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.toolbar>span:first-child{flex:1}
+.search{flex:1 1 220px;padding:10px 14px;border:1px solid var(--line);border-radius:11px;background:var(--panel);font-size:16px;min-height:44px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--brand);color:var(--brand-ink);border:0;border-radius:11px;padding:10px 16px;font-weight:600;cursor:pointer;min-height:44px}
+.btn .ic{width:18px;height:18px}
+.btn.ghost{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+.btn.danger{color:var(--red)}
+.btn.wide{width:100%;margin-top:16px}
+.btn:focus-visible,.seg:focus-visible,.nav:focus-visible,.row:focus-visible{outline:3px solid light-dark(#9cc9b3,#2f6a52);outline-offset:2px}
+.link{background:none;border:0;color:var(--brand);font-weight:600;cursor:pointer;padding:6px 0;display:inline-flex;align-items:center;gap:4px}
+.back{margin-bottom:6px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 16px}
+/* rows */
+.row{display:flex;align-items:center;gap:14px;width:100%;padding:13px 18px;border:0;border-top:1px solid var(--line);background:none;cursor:pointer;text-align:start}
+.row:first-child{border-top:0}.row:hover{background:var(--soft)}
+.row-main{flex:1;display:flex;flex-direction:column}
+.row-main small{color:var(--muted);font-size:12.5px}
+.row-end{display:flex;align-items:center;gap:10px}
+.row-ic{color:var(--brand)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:end}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;white-space:nowrap;background:var(--soft);color:var(--muted)}
+.chip.ok{background:var(--brand-soft);color:var(--brand)}
+.chip.low{background:var(--amber-soft);color:var(--amber)}
+.chip.out{background:var(--red-soft);color:var(--red)}
+.chip.planned{background:var(--blue-soft);color:var(--blue)}
+.chip.prog{background:var(--amber-soft);color:var(--amber)}
+.chip.done{background:var(--brand-soft);color:var(--brand)}
+.title-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:10px 18px;border-top:1px solid var(--line);text-align:start;vertical-align:top}
+th{font-size:12.5px;color:var(--muted);font-weight:600;border-top:0}
+tr.click{cursor:pointer}tr.click:hover td{background:var(--soft)}
+.nowrap{white-space:nowrap}.plus{color:var(--brand)}.minus{color:var(--muted)}
+/* orders */
+.order{display:flex;gap:14px;align-items:center;padding:14px 18px;border-top:1px solid var(--line)}
+.card .order:first-of-type{border-top:0}
+.card-h+.order{border-top:0}
+.order-main{flex:1;display:flex;flex-direction:column;gap:2px}
+.stats-line{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:4px;align-items:center}
+.stats-line b{color:var(--ink)}
+/* factory */
+.factory-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.fcard{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.fcard.inProgress{border-color:var(--amber)}
+.fid{font-weight:700;color:var(--muted)}
+.fname{font-size:20px;font-weight:700;line-height:1.25}
+.fqty{font-size:34px;font-weight:700;letter-spacing:-.02em}
+.flines{list-style:none;padding:0;margin:4px 0 8px;font-size:14px}
+.flines li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px dashed var(--line)}
+.fbtn{border:0;border-radius:14px;padding:20px;font-size:22px;font-weight:700;cursor:pointer;margin-top:auto;min-height:72px}
+.fbtn.start{background:var(--brand);color:var(--brand-ink)}
+.fbtn.finish{background:var(--amber);color:light-dark(#fff,#1a1406)}
+/* trace */
+.timeline{list-style:none;margin:0;padding:0;border-inline-start:2px solid var(--line);margin-inline-start:6px}
+.timeline li{display:flex;gap:12px;padding:6px 0 14px;margin-inline-start:-7px}
+.tl-dot{width:12px;height:12px;border-radius:50%;background:var(--brand);border:2px solid var(--panel);flex:none;margin-top:5px}
+.timeline small{display:block;color:var(--muted);font-size:13px}
+.tl-sub{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.lotchip{border:1px solid var(--line);background:var(--soft);border-radius:9px;padding:6px 10px;font-size:13px;cursor:pointer;text-align:start}
+.lotchip:hover{border-color:var(--brand)}
+/* recipe */
+.recipe{padding:10px 0;border-top:1px solid var(--line)}.recipe:first-of-type{border-top:0}
+.recipe ul{list-style:none;padding:0;margin:6px 0 0;font-size:14px}
+.recipe li{display:flex;justify-content:space-between;padding:3px 0;color:var(--muted)}
+/* forms & sheets */
+label{display:block;font-size:13px;color:var(--muted);font-weight:500;margin:14px 0 5px}
+input,select,textarea{width:100%;padding:11px 13px;font-size:16px;border:1px solid var(--line);border-radius:11px;background:var(--panel);min-height:46px}
+textarea{min-height:90px;resize:vertical}
+input.big{font-size:28px;font-weight:700;min-height:64px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.total{margin-top:12px;font-weight:600;color:var(--brand)}
+#sheet{display:none}
+#sheet.open{display:block;position:fixed;inset:0;z-index:20}
+.backdrop{position:absolute;inset:0;background:rgba(10,16,12,.38)}
+.panel{position:absolute;inset-inline:0;margin:auto;top:8vh;max-width:520px;max-height:84vh;overflow:auto;background:var(--panel);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.25);animation:up .18s ease-out}
+.panel-h{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--panel)}
+.panel-b{padding:4px 20px 22px}
+.x{border:0;background:var(--soft);width:36px;height:36px;border-radius:50%;cursor:pointer}
+@keyframes up{from{transform:translateY(16px);opacity:0}}
+.mat{font-size:13.5px}.mat th,.mat td{padding:8px 6px}
+.mat tr.bad td{color:var(--red)}
+.note{margin-top:10px;padding:10px 12px;border-radius:10px;font-weight:600;font-size:14px}
+.note.bad{background:var(--red-soft);color:var(--red)}.note.good{background:var(--brand-soft);color:var(--brand)}
+#toast{position:fixed;inset-inline:0;bottom:24px;margin:auto;width:max-content;max-width:90vw;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30}
+#toast.show{opacity:1}#toast.bad{background:var(--red);color:#fff}
+/* login */
+.login{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(1200px 500px at 50% -10%,var(--brand-soft),transparent)}
+.login-card{width:100%;max-width:440px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:var(--shadow)}
+.login h2{text-align:center;font-size:18px;margin:16px 0 12px}
+.lang-row{display:flex;justify-content:center;gap:4px;flex-wrap:wrap}
+.lang-row .seg{background:var(--soft)}.lang-row .seg.on{background:var(--brand);color:var(--brand-ink)}
+.users{display:grid;gap:8px}
+.users button{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);cursor:pointer;text-align:start}
+.users button:hover{border-color:var(--brand)}
+.dots{display:flex;justify-content:center;gap:14px;margin:8px 0}
+.dots span{width:14px;height:14px;border-radius:50%;border:2px solid var(--muted)}
+.dots span.on{background:var(--brand);border-color:var(--brand)}
+.err{text-align:center;color:var(--red);font-weight:600;min-height:22px}
+.pinpad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:300px;margin:10px auto 0}
+.pinpad button{height:64px;border-radius:16px;border:1px solid var(--line);background:var(--soft);font-size:24px;font-weight:600;cursor:pointer}
+.pinpad button:active{background:var(--brand-soft)}
+.pinpad .okk{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.dots span.opt{opacity:.35}
+.center{text-align:center}
+.cdot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:6px;vertical-align:middle;background:var(--muted)}
+.cdot.COMPOST{background:var(--compost)}.cdot.CHIPS{background:var(--chips)}.cdot.ALL{display:none}
+.cotag{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px}
+.cotag.COMPOST{background:var(--compost-soft);color:var(--compost)}.cotag.CHIPS{background:var(--chips-soft);color:var(--chips)}
+.ranges{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:6px;scrollbar-width:none}
+.rchip{flex:none;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 13px;font-size:13.5px;font-weight:600;color:var(--muted);cursor:pointer;min-height:36px}
+.rchip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.custom{display:flex;gap:10px;margin:6px 0}.custom label{flex:1;margin:0}
+.range-line{margin:2px 0 10px}
+.delta{font-weight:700;font-size:12.5px}.delta.good{color:var(--brand)}.delta.bad{color:var(--red)}
+.kpi .s{color:var(--muted);font-weight:500}
+.kpi.chips{border-top:3px solid var(--chips)}
+.fig .bar.compost{fill:var(--compost)}.fig .bar.chips{fill:var(--chips)}.fig .bar.zero{fill:var(--line)}
+.legend{font-size:12.5px;color:var(--muted);display:flex;gap:10px;align-items:center}
+.thread{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+.cm{padding:6px 0;font-size:14px}.cm small{font-size:12px}
+.cm-new{display:flex;gap:8px;margin-top:6px}.cm-new input{min-height:40px}.cm-new .btn{min-height:40px;padding:8px 12px}
+.card.report p{margin:6px 0}
+.btn.wide0{width:100%}
+
+.sync{font-size:12px;font-weight:600;color:var(--muted);vertical-align:middle;margin-inline-start:8px;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+label.check{display:flex;gap:10px;align-items:center;color:var(--ink);margin-top:18px;font-size:15px}
+label.check input{width:22px;height:22px;min-height:0}
+.login .err{margin-top:10px}
+a.btn{text-decoration:none}
+.btn:disabled{opacity:.6;cursor:default}
+/* phones */
+@media (max-width:900px){
+  .shell{grid-template-columns:1fr}
+  .side{display:none}
+  .top{padding:14px 16px 4px;position:sticky;top:0;background:var(--bg);z-index:5}
+  .top h1{font-size:22px}
+  .content{padding:8px 14px 96px}
+  .grid2{grid-template-columns:1fr;gap:0}
+  .bottom{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;position:fixed;bottom:0;inset-inline:0;background:var(--panel);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:10}
+  .bottom button{display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;color:var(--muted);font-size:11px;font-weight:500;padding:6px 2px;cursor:pointer;min-height:52px}
+  .bottom button.on{color:var(--brand);font-weight:700}
+  .panel{top:auto;bottom:0;max-height:90vh;border-radius:20px 20px 0 0;animation:up .2s ease-out}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .kpi{padding:12px}
+  .order{flex-direction:column;align-items:stretch}
+  .order-act .btn{width:100%}
+  th,td{padding:9px 12px}
+  .stack thead{display:none}.stack tr{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;padding:10px 14px;border-top:1px solid var(--line)}
+  .stack td{border:0;padding:0}.stack td.num{text-align:start}
+  .fqty{font-size:30px}
+}
+@media (max-width:420px){.two{grid-template-columns:1fr}.segs.small .seg{padding:6px 8px;font-size:13px}}
+</style>
+<div id="app"></div>
+<div id="sheet"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+const L = {
+en: {
+  range_today: 'Today', range_yesterday: 'Yesterday', range_d7: '7 days', range_d30: '30 days', range_month: 'This month', range_ytd: 'Year to date', range_m12: '12 months', range_custom: 'Custom', from: 'From', to: 'To', vsPrev: 'vs previous period', kpiSales: 'Sales', kpiNet: 'Cash in − out', kpiProd: 'Production', kpiPurch: 'Purchases', kpiYieldShort: 'Chips yield', avgPrice: 'Average price per bag', salesPerDay: 'Sales per day', salesPerMonth: 'Sales per month', invoiceNo: 'Invoice no.', noteL: 'Note', comments: 'Comments', addComment: 'Write a comment…', sendComment: 'Send', reportProblem: 'Report a problem', reportProblemHint: 'Describe what happened and on which screen. The admin will see it.', problemSent: 'Thanks, sent to the admin', exportTitle: 'Accountant export', exportHint: 'Creates one Excel file for the chosen month: sales, purchases and cash. Send it to your accountant.', exportBtn: 'Create Excel file', exportReady: 'Ready: download the Excel file', monthL: 'Month', versionL: 'App version', recentReports: 'Recent reports',
+  updating: 'Updating…',
+  signIn: 'Sign in',
+  roleHint_operator: 'Uses the factory screen, sees stock and sends the daily report.',
+  roleHint_manager: 'Enters stock, production, sales and cash for one company.',
+  roleHint_owner: 'Sees dashboards and reports and gets notifications. Cannot change anything.',
+  roleHint_admin: 'Can see and change everything, including users.',
+  viewOnly: 'View only: ask an admin',
+  lastAdmin: 'At least one active admin is needed',
+  nameTaken: 'This name is already used',
+  inactive: 'Inactive',
+  activeL: 'Active (can sign in)',
+  emailL: 'Email (for alerts)',
+  companyL: 'Company',
+  roleL: 'Role',
+  pinRule: 'PIN must be 4 to 6 digits',
+  pinKeep: 'Leave empty to keep the current PIN',
+  editUser: 'Edit user',
+  addUser: 'Add user',
+  pinLabel: 'PIN',
+  userName: 'Name',
+  admin: 'Admin',
+  offlineMsg: 'No internet connection. The app needs internet to load your data.', retry: 'Try again',
+  notEnoughStock: 'Not enough in stock',
+  saving: 'Saving…', locked: 'Too many wrong PINs. Try again in 15 minutes.', error: 'Something went wrong. Check your connection and try again.', loading: 'Loading…', countStock: 'Stock count', countHint: 'Enter what you physically counted. The difference is recorded as an adjustment.', counted: 'Counted quantity', noUsers: 'No users with a PIN yet. Add names and PINs in the Users tab of the sheet.', noPin: 'No PIN', diffRecorded: 'Difference recorded: {n}',
+  appName: 'Operations', home: 'Home', stock: 'Stock', production: 'Production', factory: 'Factory screen', trace: 'Traceability',
+  sales: 'Sales', purchases: 'Purchases', money: 'Cash', reports: 'Daily report', settings: 'Settings', more: 'More',
+  co_ALL: 'All companies', co_COMPOST: 'Compost', co_CHIPS: 'Mushroom chips',
+  kpiSales7: 'Sales · 7 days', kpiCash: 'Cash in − out · 7 days', kpiOutput: 'Production · 7 days', kpiYield: 'Chips yield', kpiCostBag: 'Cost per bag',
+  alerts: 'Needs attention', noAlerts: 'Nothing needs attention right now',
+  alertLow: '{item}: {qty} left, reorder at {rp}', alertExp: 'Batch {lot} of {item} expires in {d} days', alertReport: '{co}: today’s report not sent',
+  salesTrend: 'Sales, last 14 days', openOrders: 'Open production orders', seeAll: 'See all',
+  search: 'Search…', all: 'All', raw: 'Raw materials', packaging: 'Packaging', product: 'Products',
+  inStock: 'In stock', low: 'Low', out: 'Out of stock', onHand: 'On hand', reorderAt: 'Reorder at', avgCost: 'Average cost', value: 'Stock value',
+  batches: 'Batches', lot: 'Batch', expires: 'Expires', source: 'Source', receive: 'Receive goods', movements: 'Recent movements',
+  planned: 'Planned', inProgress: 'In progress', done: 'Done', newOrder: 'New production order', recipe: 'Recipe', quantity: 'Quantity',
+  materials: 'Materials needed', needed: 'Needed', available: 'Available', short: 'Short by {n}', enough: 'Enough stock for this order',
+  create: 'Create order', start: 'Start', finish: 'Finish', actualOutput: 'Actual output', yield: 'Yield', costPerUnit: 'Cost per unit',
+  operator: 'Operator', startedAt: 'Started', order: 'Order', notEnough: 'Not enough stock for this order', plannedQty: 'Planned',
+  factoryTitle: 'Today’s work', tapStart: 'Tap Start when you begin, Finish when you are done.', exitFactory: 'Exit factory screen', nothingToday: 'No orders for today',
+  traceTitle: 'Trace a batch', traceHint: 'Choose a batch to see where it came from and where it went.', cameFrom: 'Came from', madeIn: 'Production order', wentTo: 'Went to',
+  supplier: 'Supplier', customer: 'Customer', noTrace: 'Nothing linked yet', usedIn: 'Used in',
+  newSale: 'New sale', newPurchase: 'New purchase', partner: 'Customer / supplier', price: 'Unit price (₺)', total: 'Total', date: 'Date', item: 'Item', qty: 'Quantity',
+  received: 'Received', paid: 'Paid', addPayment: 'Record payment', amount: 'Amount (₺)', in: 'Money in', out: 'Money out', balance7: 'Net, 7 days', type: 'Type',
+  dailyReport: 'Daily report', problems: 'Problems today', decisions: 'Decisions needed from the owners', send: 'Send', sent: 'Sent', notSent: 'Not sent',
+  language: 'Language', users: 'Users', recipes: 'Recipes', per: 'per', signOut: 'Sign out', backup: 'Download backup',
+  backupHint: 'Downloads all data as one Excel file. Do this every week and keep it on a laptop. You must be signed in to a Google account that has access to the sheet.', backupDemo: 'In the real app this downloads all data as an Excel file.',
+  whoAreYou: 'Who are you?', enterPin: 'Enter your PIN', wrongPin: 'Wrong name or PIN', demoNote: 'Demo: the PIN is shown under each name.',
+  save: 'Save', cancel: 'Cancel', close: 'Close', saved: 'Saved', required: 'Fill in the required fields', sampleData: 'Sample data for the demo',
+  owner: 'Owner (view only)', manager: 'Manager', status: 'Status', margin: 'Margin', today: 'Today', lowShort: 'Low', resetDemo: 'Reset demo data',
+  unit_kg: 'kg', unit_t: 't', unit_pcs: 'pcs', unit_l: 'l'
+},
+tr: {
+  range_today: 'Bugün', range_yesterday: 'Dün', range_d7: '7 gün', range_d30: '30 gün', range_month: 'Bu ay', range_ytd: 'Yılbaşından beri', range_m12: '12 ay', range_custom: 'Özel', from: 'Başlangıç', to: 'Bitiş', vsPrev: 'önceki döneme göre', kpiSales: 'Satış', kpiNet: 'Giren − çıkan para', kpiProd: 'Üretim', kpiPurch: 'Alımlar', kpiYieldShort: 'Cips verimi', avgPrice: 'Ortalama paket fiyatı', salesPerDay: 'Günlük satış', salesPerMonth: 'Aylık satış', invoiceNo: 'Fatura no.', noteL: 'Not', comments: 'Yorumlar', addComment: 'Yorum yazın…', sendComment: 'Gönder', reportProblem: 'Sorun bildir', reportProblemHint: 'Ne olduğunu ve hangi ekranda olduğunu yazın. Yönetici görecek.', problemSent: 'Teşekkürler, yöneticiye gönderildi', exportTitle: 'Muhasebeci için dışa aktarma', exportHint: 'Seçilen ay için tek bir Excel dosyası oluşturur: satışlar, alışlar ve kasa. Muhasebecinize gönderin.', exportBtn: 'Excel dosyası oluştur', exportReady: 'Hazır: Excel dosyasını indirin', monthL: 'Ay', versionL: 'Uygulama sürümü', recentReports: 'Son raporlar',
+  updating: 'Güncelleniyor…',
+  signIn: 'Giriş yap',
+  roleHint_operator: 'Fabrika ekranını kullanır, stoku görür ve günlük raporu gönderir.',
+  roleHint_manager: 'Bir şirketin stok, üretim, satış ve kasa kayıtlarını girer.',
+  roleHint_owner: 'Özetleri ve raporları görür, bildirim alır. Hiçbir şeyi değiştiremez.',
+  roleHint_admin: 'Her şeyi görebilir ve değiştirebilir, kullanıcılar dahil.',
+  viewOnly: 'Sadece görüntüleme: bir yöneticiye sorun',
+  lastAdmin: 'En az bir aktif yönetici gerekli',
+  nameTaken: 'Bu ad zaten kullanılıyor',
+  inactive: 'Pasif',
+  activeL: 'Aktif (giriş yapabilir)',
+  emailL: 'E-posta (uyarılar için)',
+  companyL: 'Şirket',
+  roleL: 'Rol',
+  pinRule: 'PIN 4 ile 6 haneli olmalıdır',
+  pinKeep: 'Mevcut PIN’i korumak için boş bırakın',
+  editUser: 'Kullanıcıyı düzenle',
+  addUser: 'Kullanıcı ekle',
+  pinLabel: 'PIN',
+  userName: 'Ad',
+  admin: 'Yönetici',
+  offlineMsg: 'İnternet bağlantısı yok. Uygulama verilerinizi yüklemek için internete ihtiyaç duyar.', retry: 'Tekrar dene',
+  notEnoughStock: 'Stokta yeterli miktar yok',
+  saving: 'Kaydediliyor…', locked: 'Çok fazla hatalı PIN girildi. 15 dakika sonra tekrar deneyin.', error: 'Bir hata oluştu. Bağlantınızı kontrol edip tekrar deneyin.', loading: 'Yükleniyor…', countStock: 'Stok sayımı', countHint: 'Fiziksel olarak saydığınız miktarı girin. Fark, düzeltme kaydı olarak işlenir.', counted: 'Sayılan miktar', noUsers: 'Henüz PIN’i olan kullanıcı yok. Tablodaki Users sekmesine isim ve PIN ekleyin.', noPin: 'PIN yok', diffRecorded: 'Fark kaydedildi: {n}',
+  appName: 'Operasyon', home: 'Ana sayfa', stock: 'Stok', production: 'Üretim', factory: 'Fabrika ekranı', trace: 'İzlenebilirlik',
+  sales: 'Satışlar', purchases: 'Satın alma', money: 'Kasa', reports: 'Günlük rapor', settings: 'Ayarlar', more: 'Diğer',
+  co_ALL: 'Tüm şirketler', co_COMPOST: 'Kompost', co_CHIPS: 'Mantar cipsi',
+  kpiSales7: 'Satış · 7 gün', kpiCash: 'Giren − çıkan para · 7 gün', kpiOutput: 'Üretim · 7 gün', kpiYield: 'Cips verimi', kpiCostBag: 'Paket başı maliyet',
+  alerts: 'İlgilenilmesi gerekenler', noAlerts: 'Şu an bekleyen bir sorun yok',
+  alertLow: '{item}: {qty} kaldı, sipariş seviyesi {rp}', alertExp: '{item}, {lot} partisi: son kullanma tarihine {d} gün kaldı', alertReport: '{co}: bugünkü rapor gönderilmedi',
+  salesTrend: 'Satışlar, son 14 gün', openOrders: 'Açık üretim emirleri', seeAll: 'Tümünü gör',
+  search: 'Ara…', all: 'Tümü', raw: 'Hammaddeler', packaging: 'Ambalaj', product: 'Ürünler',
+  inStock: 'Stokta', low: 'Az kaldı', out: 'Tükendi', onHand: 'Eldeki miktar', reorderAt: 'Sipariş seviyesi', avgCost: 'Ortalama maliyet', value: 'Stok değeri',
+  batches: 'Partiler', lot: 'Parti', expires: 'Son kullanma', source: 'Kaynak', receive: 'Mal kabul', movements: 'Son hareketler',
+  planned: 'Planlandı', inProgress: 'Üretimde', done: 'Tamamlandı', newOrder: 'Yeni üretim emri', recipe: 'Reçete', quantity: 'Miktar',
+  materials: 'Gereken malzemeler', needed: 'Gereken', available: 'Mevcut', short: '{n} eksik', enough: 'Bu emir için stok yeterli',
+  create: 'Emri oluştur', start: 'Başlat', finish: 'Bitir', actualOutput: 'Gerçekleşen üretim', yield: 'Verim', costPerUnit: 'Birim maliyet',
+  operator: 'Operatör', startedAt: 'Başlangıç', order: 'Emir', notEnough: 'Bu emir için stok yetersiz', plannedQty: 'Planlanan',
+  factoryTitle: 'Bugünkü işler', tapStart: 'İşe başlarken Başlat’a, bitirince Bitir’e dokunun.', exitFactory: 'Fabrika ekranından çık', nothingToday: 'Bugün için emir yok',
+  traceTitle: 'Parti izleme', traceHint: 'Nereden geldiğini ve nereye gittiğini görmek için bir parti seçin.', cameFrom: 'Geldiği yer', madeIn: 'Üretim emri', wentTo: 'Gittiği yer',
+  supplier: 'Tedarikçi', customer: 'Müşteri', noTrace: 'Henüz bağlantı yok', usedIn: 'Kullanıldığı emir',
+  newSale: 'Yeni satış', newPurchase: 'Yeni satın alma', partner: 'Müşteri / tedarikçi', price: 'Birim fiyat (₺)', total: 'Toplam', date: 'Tarih', item: 'Malzeme / ürün', qty: 'Miktar',
+  received: 'Tahsilat', paid: 'Ödeme', addPayment: 'Ödeme kaydet', amount: 'Tutar (₺)', in: 'Giren para', out: 'Çıkan para', balance7: 'Net, 7 gün', type: 'Tür',
+  dailyReport: 'Günlük rapor', problems: 'Bugünkü sorunlar', decisions: 'Ortaklardan beklenen kararlar', send: 'Gönder', sent: 'Gönderildi', notSent: 'Gönderilmedi',
+  language: 'Dil', users: 'Kullanıcılar', recipes: 'Reçeteler', per: 'başına', signOut: 'Çıkış yap', backup: 'Yedeği indir',
+  backupHint: 'Tüm verileri tek bir Excel dosyası olarak indirir. Bunu her hafta yapın ve bir dizüstü bilgisayarda saklayın. Tabloya erişimi olan bir Google hesabıyla oturum açmış olmanız gerekir.', backupDemo: 'Gerçek uygulamada bu, tüm verileri Excel dosyası olarak indirir.',
+  whoAreYou: 'Siz kimsiniz?', enterPin: 'PIN kodunuzu girin', wrongPin: 'Ad veya PIN hatalı', demoNote: 'Demo: PIN her ismin altında yazıyor.',
+  save: 'Kaydet', cancel: 'Vazgeç', close: 'Kapat', saved: 'Kaydedildi', required: 'Zorunlu alanları doldurun', sampleData: 'Demo için örnek veriler',
+  owner: 'Ortak (sadece görüntüleme)', manager: 'Müdür', status: 'Durum', margin: 'Kâr marjı', today: 'Bugün', lowShort: 'Az', resetDemo: 'Demo verilerini sıfırla',
+  unit_kg: 'kg', unit_t: 'ton', unit_pcs: 'adet', unit_l: 'lt'
+},
+ar: {
+  range_today: 'اليوم', range_yesterday: 'أمس', range_d7: '7 أيام', range_d30: '30 يومًا', range_month: 'هذا الشهر', range_ytd: 'منذ بداية السنة', range_m12: '12 شهرًا', range_custom: 'مخصص', from: 'من', to: 'إلى', vsPrev: 'مقارنة بالفترة السابقة', kpiSales: 'المبيعات', kpiNet: 'الوارد − المنصرف', kpiProd: 'الإنتاج', kpiPurch: 'المشتريات', kpiYieldShort: 'مردود الرقائق', avgPrice: 'متوسط سعر العبوة', salesPerDay: 'المبيعات اليومية', salesPerMonth: 'المبيعات الشهرية', invoiceNo: 'رقم الفاتورة', noteL: 'ملاحظة', comments: 'التعليقات', addComment: 'اكتب تعليقًا…', sendComment: 'إرسال', reportProblem: 'الإبلاغ عن مشكلة', reportProblemHint: 'صف ما حدث وفي أي شاشة. سيراه المسؤول.', problemSent: 'شكرًا، تم الإرسال إلى المسؤول', exportTitle: 'تصدير للمحاسب', exportHint: 'ينشئ ملف Excel واحدًا للشهر المختار: المبيعات والمشتريات والصندوق. أرسله إلى محاسبك.', exportBtn: 'إنشاء ملف Excel', exportReady: 'جاهز: نزّل ملف Excel', monthL: 'الشهر', versionL: 'إصدار التطبيق', recentReports: 'آخر التقارير',
+  updating: 'جارٍ التحديث…',
+  signIn: 'تسجيل الدخول',
+  roleHint_operator: 'يستخدم شاشة المصنع ويرى المخزون ويرسل التقرير اليومي.',
+  roleHint_manager: 'يُدخل المخزون والإنتاج والمبيعات والصندوق لشركة واحدة.',
+  roleHint_owner: 'يرى لوحات المتابعة والتقارير ويتلقى الإشعارات. لا يمكنه تغيير أي شيء.',
+  roleHint_admin: 'يمكنه رؤية كل شيء وتغييره، بما في ذلك المستخدمون.',
+  viewOnly: 'عرض فقط: اطلب من المسؤول',
+  lastAdmin: 'يجب وجود مسؤول نشط واحد على الأقل',
+  nameTaken: 'هذا الاسم مستخدم بالفعل',
+  inactive: 'غير نشط',
+  activeL: 'نشط (يمكنه تسجيل الدخول)',
+  emailL: 'البريد الإلكتروني (للتنبيهات)',
+  companyL: 'الشركة',
+  roleL: 'الدور',
+  pinRule: 'يجب أن يتكون الرمز من 4 إلى 6 أرقام',
+  pinKeep: 'اتركه فارغًا للإبقاء على الرمز الحالي',
+  editUser: 'تعديل المستخدم',
+  addUser: 'إضافة مستخدم',
+  pinLabel: 'الرمز السري (PIN)',
+  userName: 'الاسم',
+  admin: 'مسؤول',
+  offlineMsg: 'لا يوجد اتصال بالإنترنت. يحتاج التطبيق إلى الإنترنت لتحميل بياناتك.', retry: 'حاول مرة أخرى',
+  notEnoughStock: 'لا توجد كمية كافية في المخزون',
+  saving: 'جارٍ الحفظ…', locked: 'محاولات خاطئة كثيرة. حاول مرة أخرى بعد 15 دقيقة.', error: 'حدث خطأ. تحقق من الاتصال وحاول مرة أخرى.', loading: 'جارٍ التحميل…', countStock: 'جرد المخزون', countHint: 'أدخل الكمية التي عددتها فعليًا. يُسجَّل الفرق كتسوية.', counted: 'الكمية المعدودة', noUsers: 'لا يوجد مستخدمون لديهم رمز سري بعد. أضف الأسماء والرموز في تبويب Users في الجدول.', noPin: 'بلا رمز', diffRecorded: 'تم تسجيل الفرق: {n}',
+  appName: 'العمليات', home: 'الرئيسية', stock: 'المخزون', production: 'الإنتاج', factory: 'شاشة المصنع', trace: 'التتبع',
+  sales: 'المبيعات', purchases: 'المشتريات', money: 'الصندوق', reports: 'التقرير اليومي', settings: 'الإعدادات', more: 'المزيد',
+  co_ALL: 'كل الشركات', co_COMPOST: 'الكومبوست', co_CHIPS: 'رقائق الفطر',
+  kpiSales7: 'المبيعات · 7 أيام', kpiCash: 'الوارد − المنصرف · 7 أيام', kpiOutput: 'الإنتاج · 7 أيام', kpiYield: 'مردود الرقائق', kpiCostBag: 'تكلفة العبوة',
+  alerts: 'يحتاج إلى متابعة', noAlerts: 'لا يوجد ما يحتاج إلى متابعة الآن',
+  alertLow: '{item}: المتبقي {qty}، حد إعادة الطلب {rp}', alertExp: 'الدفعة {lot} من {item} تنتهي صلاحيتها خلال {d} أيام', alertReport: '{co}: لم يُرسَل تقرير اليوم',
+  salesTrend: 'المبيعات، آخر 14 يومًا', openOrders: 'أوامر الإنتاج المفتوحة', seeAll: 'عرض الكل',
+  search: 'بحث…', all: 'الكل', raw: 'المواد الخام', packaging: 'مواد التعبئة', product: 'المنتجات',
+  inStock: 'متوفر', low: 'منخفض', out: 'نفد', onHand: 'الرصيد', reorderAt: 'حد إعادة الطلب', avgCost: 'متوسط التكلفة', value: 'قيمة المخزون',
+  batches: 'الدفعات', lot: 'الدفعة', expires: 'تاريخ الانتهاء', source: 'المصدر', receive: 'استلام بضاعة', movements: 'آخر الحركات',
+  planned: 'مخطط', inProgress: 'قيد التنفيذ', done: 'منجز', newOrder: 'أمر إنتاج جديد', recipe: 'الوصفة', quantity: 'الكمية',
+  materials: 'المواد المطلوبة', needed: 'المطلوب', available: 'المتوفر', short: 'نقص {n}', enough: 'المخزون كافٍ لهذا الأمر',
+  create: 'إنشاء الأمر', start: 'ابدأ', finish: 'إنهاء', actualOutput: 'الإنتاج الفعلي', yield: 'المردود', costPerUnit: 'تكلفة الوحدة',
+  operator: 'المشغّل', startedAt: 'وقت البدء', order: 'الأمر', notEnough: 'المخزون غير كافٍ لهذا الأمر', plannedQty: 'المخطط',
+  factoryTitle: 'أعمال اليوم', tapStart: 'اضغط «ابدأ» عند بدء العمل و«إنهاء» عند الانتهاء.', exitFactory: 'الخروج من شاشة المصنع', nothingToday: 'لا توجد أوامر لليوم',
+  traceTitle: 'تتبع دفعة', traceHint: 'اختر دفعة لترى من أين جاءت وإلى أين ذهبت.', cameFrom: 'المصدر', madeIn: 'أمر الإنتاج', wentTo: 'ذهبت إلى',
+  supplier: 'المورّد', customer: 'العميل', noTrace: 'لا توجد روابط بعد', usedIn: 'استُخدمت في',
+  newSale: 'بيع جديد', newPurchase: 'شراء جديد', partner: 'العميل / المورّد', price: 'سعر الوحدة (₺)', total: 'الإجمالي', date: 'التاريخ', item: 'الصنف', qty: 'الكمية',
+  received: 'مقبوض', paid: 'مدفوع', addPayment: 'تسجيل دفعة', amount: 'المبلغ (₺)', in: 'الوارد', out: 'المنصرف', balance7: 'الصافي، 7 أيام', type: 'النوع',
+  dailyReport: 'التقرير اليومي', problems: 'مشاكل اليوم', decisions: 'قرارات مطلوبة من الشركاء', send: 'إرسال', sent: 'تم الإرسال', notSent: 'لم يُرسَل',
+  language: 'اللغة', users: 'المستخدمون', recipes: 'الوصفات', per: 'لكل', signOut: 'تسجيل الخروج', backup: 'تنزيل نسخة احتياطية',
+  backupHint: 'ينزّل كل البيانات في ملف Excel واحد. افعل ذلك كل أسبوع واحفظه على حاسوب محمول. يجب أن تكون مسجّلًا الدخول بحساب Google له صلاحية الوصول إلى الجدول.', backupDemo: 'في التطبيق الحقيقي ينزّل هذا كل البيانات في ملف Excel.',
+  whoAreYou: 'من أنت؟', enterPin: 'أدخل الرمز السري', wrongPin: 'الاسم أو الرمز السري غير صحيح', demoNote: 'نسخة تجريبية: الرمز السري مكتوب تحت كل اسم.',
+  save: 'حفظ', cancel: 'إلغاء', close: 'إغلاق', saved: 'تم الحفظ', required: 'يرجى ملء الحقول المطلوبة', sampleData: 'بيانات تجريبية للعرض',
+  owner: 'شريك (عرض فقط)', manager: 'مدير', status: 'الحالة', margin: 'هامش الربح', today: 'اليوم', lowShort: 'منخفض', resetDemo: 'إعادة ضبط البيانات التجريبية',
+  unit_kg: 'كغ', unit_t: 'طن', unit_pcs: 'قطعة', unit_l: 'لتر'
+},
+ru: {
+  range_today: 'Сегодня', range_yesterday: 'Вчера', range_d7: '7 дней', range_d30: '30 дней', range_month: 'Этот месяц', range_ytd: 'С начала года', range_m12: '12 месяцев', range_custom: 'Период', from: 'С', to: 'По', vsPrev: 'к предыдущему периоду', kpiSales: 'Продажи', kpiNet: 'Приход − расход', kpiProd: 'Выпуск', kpiPurch: 'Закупки', kpiYieldShort: 'Выход чипсов', avgPrice: 'Средняя цена пачки', salesPerDay: 'Продажи по дням', salesPerMonth: 'Продажи по месяцам', invoiceNo: '№ счёта-фактуры', noteL: 'Примечание', comments: 'Комментарии', addComment: 'Напишите комментарий…', sendComment: 'Отправить', reportProblem: 'Сообщить о проблеме', reportProblemHint: 'Опишите, что случилось и на каком экране. Администратор это увидит.', problemSent: 'Спасибо, отправлено администратору', exportTitle: 'Выгрузка для бухгалтера', exportHint: 'Создаёт один файл Excel за выбранный месяц: продажи, закупки и касса. Отправьте его бухгалтеру.', exportBtn: 'Создать файл Excel', exportReady: 'Готово: скачайте файл Excel', monthL: 'Месяц', versionL: 'Версия приложения', recentReports: 'Последние отчёты',
+  updating: 'Обновление…',
+  signIn: 'Войти',
+  roleHint_operator: 'Работает с экраном цеха, видит склад и отправляет ежедневный отчёт.',
+  roleHint_manager: 'Вносит склад, производство, продажи и кассу по одной компании.',
+  roleHint_owner: 'Видит сводки и отчёты, получает уведомления. Ничего не может менять.',
+  roleHint_admin: 'Видит и меняет всё, включая пользователей.',
+  viewOnly: 'Только просмотр: обратитесь к администратору',
+  lastAdmin: 'Нужен хотя бы один активный администратор',
+  nameTaken: 'Это имя уже используется',
+  inactive: 'Неактивен',
+  activeL: 'Активен (может входить)',
+  emailL: 'Эл. почта (для уведомлений)',
+  companyL: 'Компания',
+  roleL: 'Роль',
+  pinRule: 'PIN-код должен содержать от 4 до 6 цифр',
+  pinKeep: 'Оставьте пустым, чтобы сохранить текущий PIN-код',
+  editUser: 'Изменить пользователя',
+  addUser: 'Добавить пользователя',
+  pinLabel: 'PIN-код',
+  userName: 'Имя',
+  admin: 'Администратор',
+  offlineMsg: 'Нет подключения к интернету. Приложению нужен интернет, чтобы загрузить данные.', retry: 'Повторить',
+  notEnoughStock: 'Недостаточно на складе',
+  saving: 'Сохранение…', locked: 'Слишком много неверных PIN-кодов. Повторите через 15 минут.', error: 'Произошла ошибка. Проверьте соединение и попробуйте ещё раз.', loading: 'Загрузка…', countStock: 'Инвентаризация', countHint: 'Введите количество, которое вы фактически посчитали. Разница будет записана как корректировка.', counted: 'Фактическое количество', noUsers: 'Пока нет пользователей с PIN-кодом. Добавьте имена и PIN-коды на вкладке Users в таблице.', noPin: 'Нет PIN', diffRecorded: 'Разница записана: {n}',
+  appName: 'Операции', home: 'Главная', stock: 'Склад', production: 'Производство', factory: 'Экран цеха', trace: 'Прослеживаемость',
+  sales: 'Продажи', purchases: 'Закупки', money: 'Касса', reports: 'Ежедневный отчёт', settings: 'Настройки', more: 'Ещё',
+  co_ALL: 'Все компании', co_COMPOST: 'Компост', co_CHIPS: 'Грибные чипсы',
+  kpiSales7: 'Продажи · 7 дней', kpiCash: 'Приход − расход · 7 дней', kpiOutput: 'Выпуск · 7 дней', kpiYield: 'Выход чипсов', kpiCostBag: 'Себестоимость пачки',
+  alerts: 'Требует внимания', noAlerts: 'Сейчас всё в порядке',
+  alertLow: '{item}: осталось {qty}, минимальный остаток {rp}', alertExp: 'Партия {lot} ({item}): срок годности истекает через {d} дн.', alertReport: '{co}: отчёт за сегодня не отправлен',
+  salesTrend: 'Продажи за 14 дней', openOrders: 'Открытые производственные заказы', seeAll: 'Все',
+  search: 'Поиск…', all: 'Все', raw: 'Сырьё', packaging: 'Упаковка', product: 'Продукция',
+  inStock: 'В наличии', low: 'Мало', out: 'Нет в наличии', onHand: 'Остаток', reorderAt: 'Минимальный остаток', avgCost: 'Средняя себестоимость', value: 'Стоимость запаса',
+  batches: 'Партии', lot: 'Партия', expires: 'Годен до', source: 'Источник', receive: 'Приёмка товара', movements: 'Последние операции',
+  planned: 'Запланирован', inProgress: 'В работе', done: 'Выполнен', newOrder: 'Новый производственный заказ', recipe: 'Рецептура', quantity: 'Количество',
+  materials: 'Необходимые материалы', needed: 'Нужно', available: 'В наличии', short: 'Не хватает {n}', enough: 'Запаса для этого заказа достаточно',
+  create: 'Создать заказ', start: 'Начать', finish: 'Завершить', actualOutput: 'Фактический выпуск', yield: 'Выход', costPerUnit: 'Себестоимость единицы',
+  operator: 'Оператор', startedAt: 'Начат', order: 'Заказ', notEnough: 'Недостаточно запаса для этого заказа', plannedQty: 'План',
+  factoryTitle: 'Задания на сегодня', tapStart: 'Нажмите «Начать», когда приступаете, и «Завершить», когда закончите.', exitFactory: 'Выйти из экрана цеха', nothingToday: 'На сегодня заказов нет',
+  traceTitle: 'Отследить партию', traceHint: 'Выберите партию, чтобы увидеть, откуда она пришла и куда ушла.', cameFrom: 'Откуда', madeIn: 'Производственный заказ', wentTo: 'Куда ушла',
+  supplier: 'Поставщик', customer: 'Покупатель', noTrace: 'Связей пока нет', usedIn: 'Использована в',
+  newSale: 'Новая продажа', newPurchase: 'Новая закупка', partner: 'Покупатель / поставщик', price: 'Цена за единицу (₺)', total: 'Итого', date: 'Дата', item: 'Позиция', qty: 'Количество',
+  received: 'Получено', paid: 'Оплачено', addPayment: 'Записать платёж', amount: 'Сумма (₺)', in: 'Поступления', out: 'Выплаты', balance7: 'Сальдо за 7 дней', type: 'Тип',
+  dailyReport: 'Ежедневный отчёт', problems: 'Проблемы за день', decisions: 'Решения, нужные от владельцев', send: 'Отправить', sent: 'Отправлен', notSent: 'Не отправлен',
+  language: 'Язык', users: 'Пользователи', recipes: 'Рецептуры', per: 'на', signOut: 'Выйти', backup: 'Скачать резервную копию',
+  backupHint: 'Скачивает все данные одним файлом Excel. Делайте это каждую неделю и храните файл на ноутбуке. Нужно войти в аккаунт Google, у которого есть доступ к таблице.', backupDemo: 'В настоящем приложении здесь скачиваются все данные в файл Excel.',
+  whoAreYou: 'Кто вы?', enterPin: 'Введите PIN-код', wrongPin: 'Неверное имя или PIN-код', demoNote: 'Демо: PIN-код указан под каждым именем.',
+  save: 'Сохранить', cancel: 'Отмена', close: 'Закрыть', saved: 'Сохранено', required: 'Заполните обязательные поля', sampleData: 'Демонстрационные данные',
+  owner: 'Владелец (только просмотр)', manager: 'Руководитель', status: 'Статус', margin: 'Маржа', today: 'Сегодня', lowShort: 'Мало', resetDemo: 'Сбросить демо-данные',
+  unit_kg: 'кг', unit_t: 'т', unit_pcs: 'шт', unit_l: 'л'
+}};
+
+/* Data layer: talks to the Google Sheet through Apps Script. */
+let DB = null, RECIPES = [], USERS = [];
+function pad(n) { return String(n).padStart(2, '0'); }
+function dayStr(offset) { const d = new Date(); d.setDate(d.getDate() + (offset || 0)); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+function addDays(ymd, n) { const p = ymd.split('-').map(Number); const d = new Date(p[0], p[1] - 1, p[2] + n); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+function daysBetween(a, b) { const pa = a.split('-').map(Number), pb = b.split('-').map(Number); return Math.round((new Date(pb[0], pb[1] - 1, pb[2]) - new Date(pa[0], pa[1] - 1, pa[2])) / 864e5); }
+function r3(n) { return Math.round(n * 1000) / 1000; }
+function onHand(code) { const it = DB.items[code]; return it ? r3(it.batches.reduce((s, b) => s + b.qty, 0)) : 0; }
+function status(code) { const it = DB.items[code], q = onHand(code); return q <= 0 ? 'out' : (it.rp > 0 && q < it.rp ? 'low' : 'ok'); }
+function recipeNeeds(rid, qty) { const r = RECIPES.find(x => x.id === rid); return r.lines.map(([code, q]) => ({ code, need: r3(q * qty / r.per), have: onHand(code) })); }
+function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
+function call(action, payload) {
+  return new Promise((resolve, reject) => {
+    const done = r => {
+      if (r && r.ok) return resolve(r.data);
+      const err = new Error((r && r.error) || 'error');
+      if (err.message === 'AUTH') { logout(); }
+      reject(err);
+    };
+    if (window.google && google.script && google.script.run) {
+      google.script.run.withSuccessHandler(done).withFailureHandler(reject).api(action, store('ops_token'), payload || {});
+    } else if (window.API_URL) {
+      fetch(window.API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action, token: store('ops_token'), payload: payload || {} }) })
+        .then(r => r.json()).then(done, () => reject(new Error('offline')));
+    } else if (window.mockApi) {
+      try { done(window.mockApi(action, store('ops_token'), payload || {})); } catch (e) { reject(e); }
+    } else reject(new Error('offline'));
+  });
+}
+function setDB(d) { DB = d; RECIPES = d.recipes || []; try { store('ops_snap', JSON.stringify(d)); } catch (e) {} }
+async function refresh() { setDB(await call('snapshot')); }
+
+/* ---------- state & helpers ---------- */
+const S = { user: null, lang: 'tr', co: 'ALL', view: 'home', arg: null, stockFilter: 'all', q: '', prodFilter: 'open', range: 'd7', from: '', to: '' };
+const LOC = { en: 'en-GB', tr: 'tr-TR', ar: 'ar-u-nu-latn', ru: 'ru-RU' };
+const LANG_NAMES = { en: 'English', tr: 'Türkçe', ar: 'العربية', ru: 'Русский' };
+function t(k, v) { let s = (L[S.lang] && L[S.lang][k]) || L.en[k] || k; if (v) Object.keys(v).forEach(x => { s = s.split('{' + x + '}').join(v[x]); }); return s; }
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function nf(n, d) { return new Intl.NumberFormat(LOC[S.lang], { maximumFractionDigits: d == null ? 1 : d }).format(n || 0); }
+function money(n) { return new Intl.NumberFormat(LOC[S.lang], { style: 'currency', currency: 'TRY', currencyDisplay: 'narrowSymbol', maximumFractionDigits: 0 }).format(n || 0); }
+function money2(n) { return new Intl.NumberFormat(LOC[S.lang], { style: 'currency', currency: 'TRY', currencyDisplay: 'narrowSymbol', maximumFractionDigits: 2 }).format(n || 0); }
+function dfmt(ymd) { if (!ymd) return '—'; const p = ymd.split('-').map(Number); return new Intl.DateTimeFormat(LOC[S.lang], { day: 'numeric', month: 'short' }).format(new Date(p[0], p[1] - 1, p[2])); }
+function iname(code) { const it = DB.items[code]; return it ? (it.n[S.lang] || it.n.en) : code; }
+function unit(code) { const it = DB.items[code]; return it ? t('unit_' + it.unit) : ''; }
+function fq(code, q) { const it = DB.items[code]; return nf(q, it && it.unit === 't' ? 2 : 1) + ' ' + unit(code); }
+function rname(r) { return r ? iname(r.out) + ' · ' + iname(r.main) : ''; }
+function errText(e) { const m = (e && e.message) || ''; return ({ NOT_ENOUGH: t('notEnoughStock'), VALIDATION: t('required'), FORBIDDEN: t('viewOnly'), LOCKED: t('locked'), BADLOGIN: t('wrongPin'), FUTURE_DATE: t('required'), PIN_RULE: t('pinRule'), NAME_TAKEN: t('nameTaken'), LAST_ADMIN: t('lastAdmin'), offline: t('offlineMsg') })[m] || t('error'); }
+function isAdmin() { return S.user && S.user.role === 'admin'; }
+function canEdit() { return S.user && (S.user.role === 'admin' || S.user.role === 'manager'); }
+function canProduce() { return canEdit() || (S.user && S.user.role === 'operator'); }
+async function act(action, payload, btn, msg) {
+  if (btn) { btn.disabled = true; btn.dataset.label = btn.textContent; btn.textContent = t('saving'); }
+  try { const out = await call(action, payload); const r = out && out.result !== undefined ? out.result : out; if (out && out.snapshot) setDB(out.snapshot); else await refresh(); closeSheet(); toast(t('saved') + (msg ? msg(r) : '')); render(); return r || true; }
+  catch (e) { toast(errText(e), true); if (btn && document.body.contains(btn)) { btn.disabled = false; btn.textContent = btn.dataset.label; } }
+}
+function logout() { store('ops_token', null); store('ops_snap', null); S.user = null; DB = null; showLogin(); }
+const APP_V = '2.1';
+function coDot(co) { return co === 'COMPOST' || co === 'CHIPS' ? `<span class="cdot ${co}"></span>` : ''; }
+function coTag(co) { return `<span class="cotag ${co}">${esc(t('co_' + co))}</span>`; }
+function inCo(co) { return S.co === 'ALL' || S.co === co; }
+function myCos() { return S.user.co === 'ALL' ? ['COMPOST', 'CHIPS'] : [S.user.co]; }
+function last(nDays) { const from = dayStr(-(nDays - 1)); return d => d >= from; }
+function toast(msg, bad) { const el = document.getElementById('toast'); el.textContent = msg; el.className = 'show' + (bad ? ' bad' : ''); clearTimeout(toast.tm); toast.tm = setTimeout(() => el.className = '', 2600); }
+function go(view, arg) { S.view = view; S.arg = arg == null ? null : arg; closeSheet(); render(); window.scrollTo(0, 0); }
+
+const ICON = {
+  home: '<path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/>',
+  stock: '<path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/>',
+  production: '<path d="M3 21V10l6 3V10l6 3V6l6-3v18z"/>',
+  factory: '<path d="M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5"/><path d="M14 6a6 6 0 0 1 6 6v3"/><path d="M4 15v-3a6 6 0 0 1 6-6"/><rect x="2" y="15" width="20" height="4" rx="1"/>',
+  trace: '<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H15a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h6.5"/>',
+  sales: '<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/>',
+  purchases: '<path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17.5" cy="18" r="1.8"/>',
+  money: '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 14.5h2"/>',
+  reports: '<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>',
+  settings: '<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
+  more: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>',
+  msg: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+  bug: '<path d="M8 2l1.9 1.9M16 2l-1.9 1.9M9 7.1V6a3 3 0 0 1 6 0v1.1"/><path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6zM12 20v-9M6.5 13H3M21 13h-3.5M6 17l-3 2M18 17l3 2M6 9 3 7M18 9l3-2"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>', back: '<path d="M15 5l-7 7 7 7"/>', chev: '<path d="M9 5l7 7-7 7"/>'
+};
+function ic(n, cls) { return '<svg class="ic ' + (cls || '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICON[n] + '</svg>'; }
+
+function navFor(role) {
+  if (role === 'operator') return ['factory', 'stock', 'reports', 'settings'];
+  return ['home', 'stock', 'production', 'trace', 'sales', 'purchases', 'money', 'reports', 'settings'];
+}
+function mobileNav(role) {
+  if (role === 'operator') return ['factory', 'stock', 'reports', 'settings'];
+  return ['home', 'stock', 'production', 'trace', 'more'];
+}
+
+/* ---------- login ---------- */
+function showLogin() { renderLogin(); }
+function renderLogin(err) {
+  document.getElementById('app').innerHTML = `
+  <div class="login">
+    <form class="login-card" id="lf" autocomplete="on">
+      <div class="brand big"><span class="logo">${ic('production')}</span><span>${esc(t('appName'))}</span></div>
+      <div class="lang-row">${Object.keys(LANG_NAMES).map(l => `<button type="button" class="seg ${l === S.lang ? 'on' : ''}" data-lang="${l}">${LANG_NAMES[l]}</button>`).join('')}</div>
+      <h2>${esc(t('signIn'))}</h2>
+      <label for="ln">${esc(t('userName'))}</label><input id="ln" name="username" autocomplete="username" autocapitalize="words" value="${esc(store('ops_name') || '')}">
+      <label for="lp">${esc(t('pinLabel'))}</label><input id="lp" name="password" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="current-password">
+      <div class="err">${esc(err || '')}</div>
+      <button class="btn wide" id="lb" type="submit">${esc(t('signIn'))}</button>
+    </form>
+  </div>`;
+  document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { setLang(b.dataset.lang); renderLogin(); });
+  document.getElementById('lf').onsubmit = async ev => {
+    ev.preventDefault();
+    const name = document.getElementById('ln').value.trim(), pin = document.getElementById('lp').value.trim();
+    if (!name || !pin) return renderLogin(t('required'));
+    const b = document.getElementById('lb'); b.disabled = true; b.textContent = t('loading');
+    try {
+      const d = await call('login', { name, pin });
+      store('ops_token', d.token); store('ops_name', name);
+      if (!store('ops_lang')) setLang(d.user.lang);
+      await boot();
+    } catch (e) { renderLogin(errText(e)); }
+  };
+  if (!store('ops_name')) document.getElementById('ln').focus();
+}
+function offlineScreen() {
+  document.getElementById('app').innerHTML = `<div class="login"><div class="login-card center"><div class="brand big"><span class="logo">${ic('production')}</span><span>${esc(t('appName'))}</span></div><p>${esc(t('offlineMsg'))}</p><button class="btn wide" id="retry">${esc(t('retry'))}</button></div></div>`;
+  document.getElementById('retry').onclick = () => (store('ops_token') ? boot() : showLogin());
+}
+async function boot() {
+  let shown = false;
+  try { const c = JSON.parse(store('ops_snap') || 'null'); if (c && c.user) { DB = c; RECIPES = c.recipes || []; S.user = c.user; S.co = c.user.co; S.view = c.user.role === 'operator' ? 'factory' : 'home'; S.syncing = true; render(); shown = true; } } catch (e) {}
+  if (!shown) document.getElementById('app').innerHTML = `<div class="login"><p class="muted">${esc(t('loading'))}</p></div>`;
+  try { await refresh(); } catch (e) { S.syncing = false; if (e && e.message === 'AUTH') return; if (!shown) return offlineScreen(); toast(t('offlineMsg'), true); render(); return; }
+  S.syncing = false;
+  if (!shown) { S.user = DB.user; S.co = DB.user.co; S.view = DB.user.role === 'operator' ? 'factory' : 'home'; }
+  S.user = DB.user;
+  if (!document.querySelector('#sheet.open')) render();
+}
+/* Refresh quietly when the app comes back to the screen. */
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState !== 'visible' || !S.user || !store('ops_token')) return;
+  S.syncing = true; render();
+  refresh().then(() => { S.syncing = false; S.user = DB.user; if (!document.querySelector('#sheet.open')) render(); }, () => { S.syncing = false; render(); });
+});
+
+function setLang(l) { S.lang = l; store('ops_lang', l); document.documentElement.lang = l; document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr'; document.title = t('appName'); }
+
+/* ---------- shell ---------- */
+function render() {
+  if (!S.user || !DB) return showLogin();
+  const views = { home: vHome, stock: vStock, item: vItem, production: vProduction, factory: vFactory, trace: vTrace, sales: vSales, purchases: vPurchases, money: vMoney, reports: vReports, settings: vSettings, more: vMore };
+  const navKey = S.view === 'item' ? 'stock' : S.view;
+  const body = views[S.view]();
+  document.getElementById('app').innerHTML = `
+  <div class="shell ${S.view === 'factory' ? 'factory-mode' : ''}">
+    <aside class="side">
+      <div class="brand"><span class="logo">${ic('production')}</span><span>${esc(t('appName'))}</span></div>
+      <nav>${navFor(S.user.role).map(k => `<button class="nav ${navKey === k ? 'on' : ''}" data-go="${k}">${ic(k)}<span>${esc(t(k))}</span></button>`).join('')}</nav>
+      <div class="me"><span class="av">${esc(S.user.name.split(' ').map(w => w[0]).join('').slice(0, 2))}</span><span><b>${esc(S.user.name)}</b><small>${esc(t(S.user.role))}</small></span></div>
+    </aside>
+    <div class="main">
+      <header class="top">
+        <h1>${esc(t(navKey))}${S.syncing ? ` <span class="sync">${esc(t('updating'))}</span>` : ''}</h1>
+        ${S.user.co === 'ALL' && S.view !== 'settings' && S.view !== 'more' ? `<div class="segs">${['ALL', 'COMPOST', 'CHIPS'].map(c => `<button class="seg ${S.co === c ? 'on' : ''}" data-co="${c}">${coDot(c)}${esc(t('co_' + c))}</button>`).join('')}</div>` : `<span class="pill cotag ${S.user.co}">${esc(t('co_' + S.user.co))}</span>`}
+      </header>
+      <div class="content">${body}</div>
+    </div>
+    <nav class="bottom">${mobileNav(S.user.role).map(k => `<button class="${navKey === k || (k === 'more' && ['sales', 'purchases', 'money', 'reports', 'settings'].includes(navKey) && S.user.role !== 'operator') ? 'on' : ''}" data-go="${k}">${ic(k)}<span>${esc(t(k))}</span></button>`).join('')}</nav>
+  </div>`;
+  document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => go(b.dataset.go, b.dataset.arg));
+  document.querySelectorAll('[data-co]').forEach(b => b.onclick = () => { S.co = b.dataset.co; render(); });
+  (after[S.view] || (() => {}))();
+}
+const after = {};
+
+/* ---------- home ---------- */
+function alertsList() {
+  const out = [];
+  Object.values(DB.items).forEach(it => {
+    if (!inCo(it.co) || !myCos().includes(it.co)) return;
+    const q = onHand(it.code);
+    if (it.rp > 0 && q < it.rp) out.push({ kind: 'low', text: t('alertLow', { item: iname(it.code), qty: fq(it.code, q), rp: nf(it.rp) }), go: ['item', it.code] });
+    it.batches.forEach(b => { if (b.exp) { const d = daysBetween(dayStr(0), b.exp); if (d <= 3) out.push({ kind: 'exp', text: t('alertExp', { lot: b.lot, item: iname(it.code), d: Math.max(d, 0) }), go: ['trace', b.lot] }); } });
+  });
+  myCos().filter(inCo).forEach(c => { if (!DB.reports.some(r => r.co === c && r.date === dayStr(0))) out.push({ kind: 'rep', text: t('alertReport', { co: t('co_' + c) }), go: ['reports'] }); });
+  return out;
+}
+/* Date ranges like Amazon Seller Central: preset or custom, always compared with the previous period. */
+const RANGES = ['today', 'yesterday', 'd7', 'd30', 'month', 'ytd', 'm12', 'custom'];
+function rangeDates(key) {
+  const t0 = dayStr(0), y = t0.slice(0, 4), m = t0.slice(0, 7), dom = Number(t0.slice(8));
+  const len = (a, b) => daysBetween(a, b) + 1;
+  let from, to;
+  switch (key) {
+    case 'today': from = to = t0; break;
+    case 'yesterday': from = to = addDays(t0, -1); break;
+    case 'd7': from = addDays(t0, -6); to = t0; break;
+    case 'd30': from = addDays(t0, -29); to = t0; break;
+    case 'month': from = m + '-01'; to = t0; break;
+    case 'ytd': from = y + '-01-01'; to = t0; break;
+    case 'm12': from = addDays(t0, -364); to = t0; break;
+    default: from = S.from || addDays(t0, -29); to = S.to || t0; if (from > to) [from, to] = [to, from];
+  }
+  let pfrom, pto;
+  if (key === 'month') { const pm = addDays(m + '-01', -1).slice(0, 7); pfrom = pm + '-01'; pto = addDays(pfrom, dom - 1); if (pto.slice(0, 7) !== pm) pto = addDays(m + '-01', -1); }
+  else if (key === 'ytd') { pfrom = (Number(y) - 1) + '-01-01'; pto = (Number(y) - 1) + t0.slice(4); }
+  else { const n = len(from, to); pto = addDays(from, -1); pfrom = addDays(from, -n); }
+  return { from, to, pfrom, pto };
+}
+function sumDaily(from, to) {
+  const z = { s: 0, sq: 0, ci: 0, co: 0, p: 0, ou: 0, okg: 0, ikg: 0, cost: 0 }, by = { COMPOST: { ...z }, CHIPS: { ...z } };
+  Object.keys(DB.daily || {}).forEach(d => {
+    if (d < from || d > to) return;
+    Object.keys(DB.daily[d]).forEach(co => { if (!inCo(co) || !by[co]) return; const x = DB.daily[d][co]; Object.keys(z).forEach(k => { by[co][k] += x[k] || 0; }); });
+  });
+  const all = { ...z }; Object.keys(z).forEach(k => { all[k] = by.COMPOST[k] + by.CHIPS[k]; });
+  return { all, ...by };
+}
+function delta(cur, prev, goodUp) {
+  if (!prev || !isFinite(cur) || cur == null) return '';
+  const p = (cur - prev) / Math.abs(prev) * 100; if (!isFinite(p)) return '';
+  const up = p >= 0, good = goodUp ? up : !up;
+  return `<span class="delta ${Math.abs(p) < 0.5 ? '' : good ? 'good' : 'bad'}">${up ? '▲' : '▼'} ${nf(Math.abs(p), 0)}%</span>`;
+}
+function vHome() {
+  const r = rangeDates(S.range), cur = sumDaily(r.from, r.to), prev = sumDaily(r.pfrom, r.pto);
+  const kpi = (k, v, d, cls) => `<div class="kpi ${cls || ''}"><div class="k">${esc(t(k))}</div><div class="v">${v}</div>${d ? `<div class="s">${d} <span class="muted">${esc(t('vsPrev'))}</span></div>` : ''}</div>`;
+  const cy = cur.CHIPS, py = prev.CHIPS;
+  const yieldC = cy.ikg ? cy.okg / cy.ikg * 100 : null, yieldP = py.ikg ? py.okg / py.ikg * 100 : null;
+  const costC = cy.ou ? cy.cost / cy.ou : null, costP = py.ou ? py.cost / py.ou : null;
+  const priceC = cy.sq ? cy.s / cy.sq : null;
+  const prod = [];
+  if (inCo('CHIPS')) prod.push(nf(cur.CHIPS.ou, 0) + ' ' + t('unit_pcs'));
+  if (inCo('COMPOST')) prod.push(nf(cur.COMPOST.ou, 1) + ' ' + t('unit_t'));
+  const al = alertsList();
+  const open = DB.orders.filter(o => o.status !== 'done' && inCo(o.co));
+  return `
+  <div class="ranges">${RANGES.map(k => `<button class="rchip ${S.range === k ? 'on' : ''}" data-range="${k}">${esc(t('range_' + k))}</button>`).join('')}</div>
+  ${S.range === 'custom' ? `<div class="custom"><label>${esc(t('from'))}<input type="date" id="rf" value="${r.from}" max="${dayStr(0)}"></label><label>${esc(t('to'))}<input type="date" id="rt" value="${r.to}" max="${dayStr(0)}"></label></div>` : ''}
+  <p class="muted small range-line">${dfmt(r.from)}${r.from !== r.to ? ' – ' + dfmt(r.to) : ''}</p>
+  <div class="kpis">
+    ${kpi('kpiSales', money(cur.all.s), delta(cur.all.s, prev.all.s, true))}
+    ${kpi('kpiNet', money(cur.all.ci - cur.all.co), delta(cur.all.ci - cur.all.co, prev.all.ci - prev.all.co, true), cur.all.ci - cur.all.co < 0 ? 'neg' : '')}
+    ${kpi('kpiProd', prod.join('<br>'), inCo('CHIPS') && !inCo('COMPOST') ? delta(cur.CHIPS.ou, prev.CHIPS.ou, true) : inCo('COMPOST') && !inCo('CHIPS') ? delta(cur.COMPOST.ou, prev.COMPOST.ou, true) : '', prod.length > 1 ? 'multi' : '')}
+    ${kpi('kpiPurch', money(cur.all.p), delta(cur.all.p, prev.all.p, false))}
+    ${inCo('CHIPS') ? kpi('kpiYieldShort', yieldC == null ? '—' : nf(yieldC) + '%', delta(yieldC, yieldP, true), 'chips') : ''}
+    ${inCo('CHIPS') ? kpi('kpiCostBag', costC == null ? '—' : money2(costC), delta(costC, costP, false), 'chips') : ''}
+    ${inCo('CHIPS') ? kpi('avgPrice', priceC == null ? '—' : money2(priceC), priceC && costC ? `<span class="delta good">${esc(t('margin'))} ${nf((priceC - costC) / priceC * 100, 0)}%</span>` : '', 'chips') : ''}
+  </div>
+  <section class="card">
+    <div class="card-h"><h2 id="chartTitle">${esc(t('salesPerDay'))}</h2>${S.co === 'ALL' ? `<span class="legend">${coDot('COMPOST')}${esc(t('co_COMPOST'))} ${coDot('CHIPS')}${esc(t('co_CHIPS'))}</span>` : ''}</div>
+    <div class="fig" id="salesFig"></div>
+  </section>
+  <div class="grid2">
+    <section class="card">
+      <div class="card-h"><h2>${esc(t('alerts'))}</h2><span class="count ${al.length ? 'red' : ''}">${al.length}</span></div>
+      ${al.length ? `<ul class="alerts">${al.map(a => `<li class="${a.kind}" data-go="${a.go[0]}" ${a.go[1] ? `data-arg="${esc(a.go[1])}"` : ''}><span class="dot"></span><span>${esc(a.text)}</span>${ic('chev', 'flip end')}</li>`).join('')}</ul>` : `<p class="empty">${esc(t('noAlerts'))}</p>`}
+    </section>
+    <section class="card">
+      <div class="card-h"><h2>${esc(t('openOrders'))}</h2><button class="link" data-go="production">${esc(t('seeAll'))}</button></div>
+      ${open.length ? open.map(orderRow).join('') : `<p class="empty">—</p>`}
+    </section>
+  </div>`;
+}
+after.home = () => {
+  document.querySelectorAll('[data-range]').forEach(b => b.onclick = () => { S.range = b.dataset.range; store('ops_range', S.range); render(); });
+  const rf = document.getElementById('rf'), rt = document.getElementById('rt');
+  if (rf) rf.onchange = rt.onchange = () => { S.from = rf.value; S.to = rt.value; render(); };
+  bindOrderButtons();
+  const el = document.getElementById('salesFig'); if (!el) return;
+  const r = rangeDates(S.range), n = daysBetween(r.from, r.to) + 1, monthly = n > 62;
+  document.getElementById('chartTitle').textContent = t(monthly ? 'salesPerMonth' : 'salesPerDay');
+  const buckets = [];
+  if (monthly) { let d = r.from.slice(0, 7) + '-01'; while (d <= r.to) { buckets.push({ key: d.slice(0, 7), label: new Intl.DateTimeFormat(LOC[S.lang], { month: 'short' }).format(new Date(+d.slice(0, 4), +d.slice(5, 7) - 1, 1)) }); d = addDays(d.slice(0, 7) + '-28', 4).slice(0, 7) + '-01'; } }
+  else { for (let i = 0; i < n; i++) { const d = addDays(r.from, i); buckets.push({ key: d, label: dfmt(d) }); } }
+  const val = (key, co) => Object.keys(DB.daily || {}).filter(d => monthly ? d.slice(0, 7) === key : d === key).reduce((a, d) => a + ((DB.daily[d][co] || {}).s || 0), 0);
+  const rows = buckets.map(b => ({ ...b, c: inCo('COMPOST') ? val(b.key, 'COMPOST') : 0, h: inCo('CHIPS') ? val(b.key, 'CHIPS') : 0 }));
+  const draw = () => {
+    const W = el.clientWidth, H = el.clientHeight; if (W < 60 || H < 60) return;
+    const max = Math.max(1, ...rows.map(x => x.c + x.h)), pad = 22, bw = (W - 8) / rows.length, every = Math.ceil(rows.length / (W < 420 ? 5 : 8));
+    el.innerHTML = `<svg width="${W}" height="${H}">${rows.map((x, i) => {
+      const xi = (S.lang === 'ar' ? rows.length - 1 - i : i) * bw + 4, hc = (H - pad - 18) * x.c / max, hh = (H - pad - 18) * x.h / max, base = H - pad;
+      return `<g><title>${x.label}: ${money(x.c + x.h)}</title>` +
+        (hc > 0 ? `<rect x="${xi + bw * 0.15}" y="${base - hc}" width="${bw * 0.7}" height="${hc}" rx="2" class="bar compost"/>` : '') +
+        (hh > 0 ? `<rect x="${xi + bw * 0.15}" y="${base - hc - hh}" width="${bw * 0.7}" height="${hh}" rx="2" class="bar chips"/>` : '') +
+        (x.c + x.h === 0 ? `<rect x="${xi + bw * 0.15}" y="${base - 2}" width="${bw * 0.7}" height="2" class="bar zero"/>` : '') + `</g>` +
+        ((i % every === 0 && rows.length - 1 - i >= every * 0.6) || i === rows.length - 1 ? `<text x="${xi + bw / 2}" y="${H - 6}" text-anchor="middle">${x.label}</text>` : '');
+    }).join('')}<text x="${S.lang === 'ar' ? W - 4 : 4}" y="12" text-anchor="${S.lang === 'ar' ? 'end' : 'start'}" class="maxl">${money(max)}</text></svg>`;
+  };
+  draw(); new ResizeObserver(draw).observe(el);
+};
+
+/* ---------- stock ---------- */
+function statusChip(code) { const s = status(code); return `<span class="chip ${s}">${esc(t(s === 'ok' ? 'inStock' : s))}</span>`; }
+function vStock() {
+  const types = ['all', 'raw', 'packaging', 'product'];
+  const list = Object.values(DB.items).filter(it => inCo(it.co) && myCos().includes(it.co) && (S.stockFilter === 'all' || it.type === S.stockFilter) &&
+    (!S.q || iname(it.code).toLowerCase().includes(S.q.toLowerCase()) || it.code.toLowerCase().includes(S.q.toLowerCase())));
+  list.sort((a, b) => ({ out: 0, low: 1, ok: 2 }[status(a.code)] - { out: 0, low: 1, ok: 2 }[status(b.code)]));
+  const canBuy = canEdit();
+  return `
+  <div class="toolbar">
+    <input class="search" id="q" placeholder="${esc(t('search'))}" value="${esc(S.q)}">
+    <div class="segs small">${types.map(x => `<button class="seg ${S.stockFilter === x ? 'on' : ''}" data-sf="${x}">${esc(t(x))}</button>`).join('')}</div>
+    ${canBuy ? `<button class="btn" id="recv">${ic('plus')}<span>${esc(t('receive'))}</span></button>` : ''}
+  </div>
+  <section class="card flush">
+    ${list.map(it => {
+      const q = onHand(it.code);
+      return `<button class="row" data-go="item" data-arg="${it.code}">
+        <span class="row-main"><b>${esc(iname(it.code))}</b><small>${coDot(it.co)}${esc(t(it.type))} · ${esc(t('co_' + it.co))}</small></span>
+        <span class="row-end"><b class="num">${fq(it.code, q)}</b>${statusChip(it.code)}</span>
+        ${ic('chev', 'flip end')}
+      </button>`;
+    }).join('') || `<p class="empty">—</p>`}
+  </section>`;
+}
+after.stock = () => {
+  const q = document.getElementById('q');
+  q.oninput = () => { S.q = q.value; const pos = q.selectionStart; render(); const n = document.getElementById('q'); n.focus(); n.setSelectionRange(pos, pos); };
+  document.querySelectorAll('[data-sf]').forEach(b => b.onclick = () => { S.stockFilter = b.dataset.sf; render(); });
+  const r = document.getElementById('recv'); if (r) r.onclick = () => purchaseSheet();
+};
+
+function vItem() {
+  const it = DB.items[S.arg], q = onHand(it.code);
+  const moves = [];
+  DB.purchases.filter(p => p.code === it.code).forEach(p => moves.push({ date: p.date, txt: t('receive') + ' · ' + p.partner, q: p.qty }));
+  DB.sales.filter(s => s.code === it.code).forEach(s => moves.push({ date: s.date, txt: t('sales') + ' · ' + s.partner, q: -s.qty }));
+  DB.orders.filter(o => o.status === 'done').forEach(o => {
+    const used = (o.inputs || []).filter(x => x.code === it.code).reduce((a, x) => a + x.qty, 0);
+    if (used) moves.push({ date: o.doneDate, txt: t('production') + ' · ' + o.id, q: -used });
+    if ((RECIPES.find(r => r.id === o.rid) || {}).out === it.code) moves.push({ date: o.doneDate, txt: t('production') + ' · ' + o.id, q: o.output });
+  });
+  moves.sort((a, b) => a.date < b.date ? 1 : -1);
+  return `
+  <button class="link back" data-go="stock">${ic('back', 'flip')} ${esc(t('stock'))}</button>
+  <div class="title-row"><h2 class="h2">${esc(iname(it.code))}</h2>${statusChip(it.code)}</div>
+  <p class="muted">${esc(it.code)} · ${esc(t(it.type))} · ${esc(t('co_' + it.co))}</p>
+  <div class="kpis">
+    <div class="kpi"><div class="k">${esc(t('onHand'))}</div><div class="v">${fq(it.code, q)}</div></div>
+    <div class="kpi"><div class="k">${esc(t('reorderAt'))}</div><div class="v">${it.rp ? fq(it.code, it.rp) : '—'}</div></div>
+    <div class="kpi"><div class="k">${esc(t('avgCost'))}</div><div class="v">${money2(it.cost)}</div><div class="s">${esc(t('per'))} ${esc(unit(it.code))}</div></div>
+    <div class="kpi"><div class="k">${esc(t('value'))}</div><div class="v">${money(q * it.cost)}</div></div>
+  </div>
+  <div class="actions">${canEdit() ? `<button class="btn ghost" id="countIt">${esc(t('countStock'))}</button>` : ''}${canEdit() ? (it.type === 'product' ? `<button class="btn" id="sellIt">${ic('plus')}<span>${esc(t('newSale'))}</span></button>` : `<button class="btn" id="buyIt">${ic('plus')}<span>${esc(t('receive'))}</span></button>`) : ''}</div>
+  <section class="card flush">
+    <div class="card-h pad"><h2>${esc(t('batches'))}</h2></div>
+    <table><thead><tr><th>${esc(t('lot'))}</th><th class="num">${esc(t('qty'))}</th><th>${esc(t('expires'))}</th></tr></thead><tbody>
+    ${it.batches.map(b => { const d = b.exp ? daysBetween(dayStr(0), b.exp) : null; return `<tr data-go="trace" data-arg="${b.lot}" class="click"><td><b>${esc(b.lot)}</b></td><td class="num">${fq(it.code, b.qty)}</td><td>${b.exp ? dfmt(b.exp) + (d <= 3 ? ` <span class="chip low">${d}d</span>` : '') : '—'}</td></tr>`; }).join('') || `<tr><td colspan="3" class="empty">—</td></tr>`}
+    </tbody></table>
+  </section>
+  <section class="card flush">
+    <div class="card-h pad"><h2>${esc(t('movements'))}</h2></div>
+    <table><tbody>${moves.slice(0, 12).map(m => `<tr><td class="nowrap">${dfmt(m.date)}</td><td>${esc(m.txt)}</td><td class="num ${m.q < 0 ? 'minus' : 'plus'}">${m.q > 0 ? '+' : '−'}${fq(it.code, Math.abs(m.q))}</td></tr>`).join('')}</tbody></table>
+  </section>`;
+}
+after.item = () => {
+  const b = document.getElementById('buyIt'); if (b) b.onclick = () => purchaseSheet(S.arg);
+  const s = document.getElementById('sellIt'); if (s) s.onclick = () => saleSheet(S.arg);
+  const c = document.getElementById('countIt'); if (c) c.onclick = () => countSheet(S.arg);
+};
+
+/* ---------- production ---------- */
+function orderRow(o) {
+  const r = RECIPES.find(x => x.id === o.rid);
+  if (!r) return '';
+  const st = { planned: 'planned', inProgress: 'prog', done: 'done' }[o.status];
+  return `<div class="order">
+    <div class="order-main">
+      <div><b>${esc(o.id)}</b> <span class="chip ${st}">${esc(t(o.status))}</span></div>
+      <div>${esc(rname(r))}</div>
+      <small class="muted">${esc(t('plannedQty'))}: ${fq(r.out, o.qty)} · ${dfmt(o.date)}${o.operator ? ' · ' + esc(o.operator) : ''}</small>
+      ${o.note ? `<small class="muted">📝 ${esc(o.note)}</small>` : ''}
+      ${o.status === 'done' ? `<div class="stats-line"><span>${esc(t('actualOutput'))}: <b>${fq(r.out, o.output)}</b></span>${o.yieldPct != null ? `<span>${esc(t('yield'))}: <b>${nf(o.yieldPct)}%</b></span>` : ''}<span>${esc(t('costPerUnit'))}: <b>${money2(o.unitCost)}</b></span><button class="link" data-go="trace" data-arg="${o.outLot}">${esc(t('lot'))} ${esc(o.outLot)}</button></div>` : ''}
+    </div>
+    <div class="order-act">
+      ${canProduce() && o.status === 'planned' ? `<button class="btn ghost" data-start="${o.id}">${esc(t('start'))}</button>` : ''}
+      ${canProduce() && o.status === 'inProgress' ? `<button class="btn" data-finish="${o.id}">${esc(t('finish'))}</button>` : ''}
+    </div>
+  </div>`;
+}
+function bindOrderButtons() {
+  document.querySelectorAll('[data-start]').forEach(b => b.onclick = () => act('startOrder', { id: b.dataset.start }, b));
+  document.querySelectorAll('[data-finish]').forEach(b => b.onclick = () => finishSheet(b.dataset.finish));
+}
+function vProduction() {
+  const f = S.prodFilter;
+  const list = DB.orders.filter(o => inCo(o.co) && myCos().includes(o.co) && (f === 'open' ? o.status !== 'done' : o.status === 'done')).slice().reverse().slice(0, 30);
+  return `
+  <div class="toolbar">
+    <div class="segs small"><button class="seg ${f === 'open' ? 'on' : ''}" data-pf="open">${esc(t('planned'))} / ${esc(t('inProgress'))}</button><button class="seg ${f === 'done' ? 'on' : ''}" data-pf="done">${esc(t('done'))}</button></div>
+    <button class="btn ghost" data-go="factory">${ic('factory')}<span>${esc(t('factory'))}</span></button>
+    ${canEdit() ? `<button class="btn" id="newMo">${ic('plus')}<span>${esc(t('newOrder'))}</span></button>` : ''}
+  </div>
+  <section class="card flush">${list.map(orderRow).join('') || `<p class="empty">—</p>`}</section>`;
+}
+after.production = () => {
+  document.querySelectorAll('[data-pf]').forEach(b => b.onclick = () => { S.prodFilter = b.dataset.pf; render(); });
+  const nm = document.getElementById('newMo'); if (nm) nm.onclick = orderSheet;
+  bindOrderButtons();
+};
+
+function vFactory() {
+  const today = DB.orders.filter(o => myCos().includes(o.co) && inCo(o.co) && o.status !== 'done' && RECIPES.some(r => r.id === o.rid));
+  return `
+  <div class="factory-head"><div><h2 class="h2">${esc(t('factoryTitle'))}</h2><p class="muted">${esc(t('tapStart'))}</p></div>
+  ${S.user.role !== 'operator' ? `<button class="btn ghost" data-go="production">${esc(t('exitFactory'))}</button>` : ''}</div>
+  <div class="fgrid">${today.map(o => { const r = RECIPES.find(x => x.id === o.rid); return `
+    <div class="fcard ${o.status}">
+      <div class="fid">${esc(o.id)} <span class="chip ${o.status === 'planned' ? 'planned' : 'prog'}">${esc(t(o.status))}</span></div>
+      <div class="fname">${esc(rname(r))}</div>
+      <div class="fqty">${fq(r.out, o.qty)}</div>
+      <ul class="flines">${recipeNeeds(o.rid, o.qty).map(n => `<li><span>${esc(iname(n.code))}</span><b>${fq(n.code, n.need)}</b></li>`).join('')}</ul>
+      ${!canProduce() ? '' : o.status === 'planned' ? `<button class="fbtn start" data-start="${o.id}">${esc(t('start'))}</button>` : `<button class="fbtn finish" data-finish="${o.id}">${esc(t('finish'))}</button>`}
+    </div>`; }).join('') || `<p class="empty">${esc(t('nothingToday'))}</p>`}</div>`;
+}
+after.factory = bindOrderButtons;
+
+/* ---------- traceability ---------- */
+function vTrace() {
+  const lots = Object.values(DB.lots).filter(l => DB.items[l.code] && inCo(DB.items[l.code].co)).sort((a, b) => a.date < b.date ? 1 : -1);
+  const sel = S.arg && DB.lots[S.arg] ? DB.lots[S.arg] : null;
+  const opts = lots.slice(0, 60).map(l => `<option value="${l.lot}" ${sel && sel.lot === l.lot ? 'selected' : ''}>${esc(l.lot)} · ${esc(iname(l.code))} · ${dfmt(l.date)}</option>`).join('');
+  let detail = `<p class="empty">${esc(t('traceHint'))}</p>`;
+  if (sel) {
+    const it = DB.items[sel.code];
+    let from = '';
+    if (sel.source.type === 'purchase') from = `<li><span class="tl-dot"></span><div><b>${esc(t('supplier'))}: ${esc(sel.source.partner)}</b><small>${dfmt(sel.date)} · ${fq(sel.code, sel.qty0)} · ${money2(sel.unitCost)} / ${esc(unit(sel.code))}</small></div></li>`;
+    else {
+      const o = DB.orders.find(x => x.id === sel.source.order) || { id: sel.source.order, doneDate: sel.date, inputs: [] };
+      from = `<li><span class="tl-dot"></span><div><b>${esc(t('madeIn'))}: ${esc(o.id)}</b><small>${dfmt(o.doneDate)} · ${esc(o.operator || '')}${o.yieldPct != null && o.yieldPct !== undefined ? ' · ' + t('yield') + ' ' + nf(o.yieldPct) + '%' : ''} · ${esc(t('costPerUnit'))} ${money2(o.unitCost)}</small>
+        <div class="tl-sub">${o.inputs.map(x => `<button class="lotchip" data-go="trace" data-arg="${x.lot}">${esc(x.lot)} · ${esc(iname(x.code))} · ${fq(x.code, x.qty)}${DB.lots[x.lot] && DB.lots[x.lot].source.type === 'purchase' ? ' · ' + esc(DB.lots[x.lot].source.partner) : ''}</button>`).join('')}</div></div></li>`;
+    }
+    const used = sel.usedIn.map(id => { const o = DB.orders.find(x => x.id === id) || { doneDate: '' }; return `<li><span class="tl-dot"></span><div><b>${esc(t('usedIn'))}: ${esc(id)}</b><small>${dfmt(o.doneDate)}</small>${o.outLot && DB.lots[o.outLot] ? `<div class="tl-sub"><button class="lotchip" data-go="trace" data-arg="${o.outLot}">${esc(o.outLot)} · ${esc(iname(DB.lots[o.outLot].code))}</button></div>` : ''}</div></li>`; }).join('');
+    const sold = sel.soldTo.map(s => `<li><span class="tl-dot"></span><div><b>${esc(t('customer'))}: ${esc(s.partner)}</b><small>${dfmt(s.date)} · ${fq(sel.code, s.qty)}</small></div></li>`).join('');
+    const remaining = it ? (it.batches.find(b => b.lot === sel.lot) || { qty: 0 }).qty : 0;
+    detail = `
+      <div class="title-row"><h2 class="h2">${esc(sel.lot)}</h2><span class="chip done">${esc(iname(sel.code))}</span></div>
+      <p class="muted">${esc(t('onHand'))}: ${fq(sel.code, remaining)} / ${fq(sel.code, sel.qty0)} · ${esc(t('expires'))}: ${dfmt(sel.exp)}</p>
+      <h3>${esc(t('cameFrom'))}</h3><ul class="timeline">${from}</ul>
+      <h3>${esc(t('wentTo'))}</h3><ul class="timeline">${used + sold || `<li class="empty">${esc(t('noTrace'))}</li>`}</ul>
+      <h3>${esc(t('comments'))}</h3>${commentBox('lot', sel.lot, it ? it.co : '')}`;
+  }
+  return `<div class="toolbar"><select id="lotSel" class="search"><option value="">${esc(t('traceTitle'))}…</option>${opts}</select></div><section class="card">${detail}</section>`;
+}
+after.trace = () => { document.getElementById('lotSel').onchange = e => go('trace', e.target.value || null); bindComments(); };
+
+/* ---------- sales / purchases / cash ---------- */
+function txTable(rows, kind) {
+  return `<section class="card flush"><table class="stack"><thead><tr><th>${esc(t('date'))}</th><th>${esc(t('item'))}</th><th>${esc(t('partner'))}</th><th class="num">${esc(t('qty'))}</th><th class="num">${esc(t('total'))}</th></tr></thead><tbody>
+  ${rows.slice().reverse().slice(0, 40).map(r => `<tr><td class="nowrap">${dfmt(r.date)}</td><td>${esc(iname(r.code))}</td><td>${esc(r.partner)}${r.invoice ? `<br><small class="muted">${esc(t('invoiceNo'))} ${esc(r.invoice)}</small>` : ''}${r.note ? `<br><small class="muted">📝 ${esc(r.note)}</small>` : ''}</td><td class="num">${fq(r.code, r.qty)}</td><td class="num"><b>${money(r.qty * r.price)}</b></td></tr>`).join('') || `<tr><td colspan="5" class="empty">—</td></tr>`}
+  </tbody></table></section>`;
+}
+function vSales() {
+  const rows = DB.sales.filter(s => inCo(s.co) && myCos().includes(s.co));
+  const in7 = last(7), sum7 = rows.filter(r => in7(r.date)).reduce((a, r) => a + r.qty * r.price, 0);
+  return `<div class="toolbar"><div class="kpi inline"><div class="k">${esc(t('kpiSales7'))}</div><div class="v">${money(sum7)}</div></div>${canEdit() ? `<button class="btn" id="newSale">${ic('plus')}<span>${esc(t('newSale'))}</span></button>` : ''}</div>${txTable(rows)}`;
+}
+after.sales = () => { const b = document.getElementById('newSale'); if (b) b.onclick = () => saleSheet(); };
+function vPurchases() {
+  const rows = DB.purchases.filter(s => inCo(s.co) && myCos().includes(s.co));
+  return `<div class="toolbar"><span></span>${canEdit() ? `<button class="btn" id="newPur">${ic('plus')}<span>${esc(t('newPurchase'))}</span></button>` : ''}</div>${txTable(rows)}`;
+}
+after.purchases = () => { const b = document.getElementById('newPur'); if (b) b.onclick = () => purchaseSheet(); };
+function vMoney() {
+  const in7 = last(7);
+  const rows = DB.cash.filter(c => inCo(c.co) && myCos().includes(c.co));
+  const i = rows.filter(r => in7(r.date) && r.type === 'in').reduce((a, r) => a + r.amount, 0);
+  const o = rows.filter(r => in7(r.date) && r.type === 'out').reduce((a, r) => a + r.amount, 0);
+  return `<div class="kpis"><div class="kpi"><div class="k">${esc(t('in'))} · 7</div><div class="v pos">${money(i)}</div></div><div class="kpi"><div class="k">${esc(t('out'))} · 7</div><div class="v">${money(o)}</div></div><div class="kpi ${i - o < 0 ? 'neg' : ''}"><div class="k">${esc(t('balance7'))}</div><div class="v">${money(i - o)}</div></div></div>
+  <div class="toolbar"><span></span>${canEdit() ? `<button class="btn" id="newPay">${ic('plus')}<span>${esc(t('addPayment'))}</span></button>` : ''}</div>
+  <section class="card flush"><table class="stack"><thead><tr><th>${esc(t('date'))}</th><th>${esc(t('type'))}</th><th>${esc(t('partner'))}</th><th class="num">${esc(t('amount'))}</th></tr></thead><tbody>
+  ${rows.slice().reverse().slice(0, 40).map(r => `<tr><td class="nowrap">${dfmt(r.date)}</td><td><span class="chip ${r.type === 'in' ? 'ok' : 'planned'}">${esc(t(r.type === 'in' ? 'received' : 'paid'))}</span> <small class="muted">${esc(t('co_' + r.co))}</small></td><td>${esc(r.partner || '')}${r.note ? `<br><small class="muted">📝 ${esc(r.note)}</small>` : ''}</td><td class="num ${r.type === 'in' ? 'plus' : 'minus'}"><b>${r.type === 'in' ? '+' : '−'}${money(r.amount)}</b></td></tr>`).join('')}
+  </tbody></table></section>`;
+}
+after.money = () => { const b = document.getElementById('newPay'); if (b) b.onclick = paySheet; };
+
+/* ---------- comments (everyone who can see it may comment; nothing is ever deleted) ---------- */
+function commentBox(type, ref, co) {
+  const list = (DB.comments || []).filter(c => c.type === type && c.ref === ref);
+  return `<div class="thread">${list.map(c => `<div class="cm"><b>${esc(c.by)}</b> <small class="muted">${esc(t(c.role) || c.role)} · ${dfmt(String(c.at).slice(0, 10))}</small><div>${esc(c.text)}</div></div>`).join('')}
+    <div class="cm-new"><input placeholder="${esc(t('addComment'))}" data-cmi="${esc(type)}|${esc(ref)}|${esc(co || '')}"><button class="btn ghost" data-cms="${esc(type)}|${esc(ref)}|${esc(co || '')}">${ic('msg')}</button></div></div>`;
+}
+function bindComments() {
+  document.querySelectorAll('[data-cms]').forEach(b => b.onclick = () => {
+    const key = b.dataset.cms, input = document.querySelector(`[data-cmi="${CSS.escape(key)}"]`), [type, ref, co] = key.split('|');
+    if (!input.value.trim()) return;
+    act('comment', { ref_type: type, ref_id: ref, company: co || undefined, text: input.value.trim() }, b);
+  });
+}
+
+/* ---------- reports ---------- */
+function vReports() {
+  const cos = myCos().filter(inCo);
+  const today = dayStr(0);
+  return `
+  <div class="kpis">${cos.map(c => { const r = DB.reports.find(x => x.co === c && x.date === today); return `<div class="kpi"><div class="k">${esc(t('co_' + c))} · ${esc(t('today'))}</div><div class="v small"><span class="chip ${r ? 'ok' : 'out'}">${esc(t(r ? 'sent' : 'notSent'))}</span></div></div>`; }).join('')}</div>
+  ${canProduce() ? `<section class="card">
+    <div class="card-h"><h2>${esc(t('dailyReport'))}</h2></div>
+    ${cos.length > 1 ? `<label>${esc(t('co_ALL'))}</label><select id="rco">${cos.map(c => `<option value="${c}">${esc(t('co_' + c))}</option>`).join('')}</select>` : ''}
+    <label for="rp">${esc(t('problems'))}</label><textarea id="rp"></textarea>
+    <label for="rd">${esc(t('decisions'))}</label><textarea id="rd"></textarea>
+    <button class="btn wide" id="rsend">${esc(t('send'))}</button>
+  </section>` : ''}
+  <h3>${esc(t('recentReports'))}</h3>
+  ${DB.reports.filter(r => cos.includes(r.co)).slice().reverse().slice(0, 15).map(r => `<section class="card report">
+    <div class="card-h"><span>${coTag(r.co)} <b>${dfmt(r.date)}</b></span><small class="muted">${esc(r.by)}</small></div>
+    ${r.problems ? `<p><b>${esc(t('problems'))}:</b> ${esc(r.problems)}</p>` : ''}${r.decisions ? `<p><b>${esc(t('decisions'))}:</b> ${esc(r.decisions)}</p>` : ''}${!r.problems && !r.decisions ? `<p class="muted">✓</p>` : ''}
+    ${r.id ? commentBox('report', r.id, r.co) : ''}
+  </section>`).join('') || `<p class="empty">—</p>`}`;
+}
+after.reports = () => {
+  bindComments();
+  const rs = document.getElementById('rsend'); if (!rs) return;
+  rs.onclick = () => {
+    const co = (document.getElementById('rco') || {}).value || myCos().filter(inCo)[0];
+    act('report', { company: co, problems: document.getElementById('rp').value.trim(), decisions: document.getElementById('rd').value.trim() }, document.getElementById('rsend'));
+  };
+};
+
+/* ---------- settings & more ---------- */
+function vSettings() {
+  const admin = isAdmin(), viewer = S.user.role === 'owner';
+  return `
+  <section class="card"><div class="card-h"><h2>${esc(t('language'))}</h2></div>
+    <div class="segs">${Object.keys(LANG_NAMES).map(l => `<button class="seg ${l === S.lang ? 'on' : ''}" data-lang="${l}">${LANG_NAMES[l]}</button>`).join('')}</div></section>
+  ${(admin || viewer) && DB.sheetUrl ? `<section class="card"><div class="card-h"><h2>${esc(t('backup'))}</h2></div><p class="muted">${esc(t('backupHint'))}</p><a class="btn" href="${esc(DB.sheetUrl)}" target="_blank" rel="noopener">${esc(t('backup'))}</a></section>` : ''}
+  ${admin ? `
+  <section class="card flush"><div class="card-h pad"><h2>${esc(t('users'))}</h2><button class="btn" id="addU">${ic('plus')}<span>${esc(t('addUser'))}</span></button></div>
+    ${DB.users.map((u, i) => `<button class="row" data-ui="${i}"><span class="av">${esc(u.name.split(' ').map(w => w[0]).join('').slice(0, 2))}</span><span class="row-main"><b>${esc(u.name)}</b><small>${esc(t(u.role))}${u.role === 'manager' || u.role === 'operator' ? ' · ' + esc(t('co_' + u.co)) : ''} · ${LANG_NAMES[u.lang] || ''}</small></span><span class="row-end">${!u.active ? `<span class="chip out">${esc(t('inactive'))}</span>` : (!u.hasPin ? `<span class="chip low">${esc(t('noPin'))}</span>` : '')}</span>${ic('chev', 'flip end')}</button>`).join('')}
+  </section>` : ''}
+  ${admin || viewer ? `<section class="card"><div class="card-h"><h2>${esc(t('recipes'))}</h2></div>${RECIPES.map(r => `<div class="recipe"><b>${esc(rname(r))}</b><small class="muted"> · ${esc(t('per'))} ${fq(r.out, r.per)}</small><ul>${r.lines.map(([c, q]) => `<li><span>${esc(iname(c))}</span><span class="num">${fq(c, q)}</span></li>`).join('')}</ul></div>`).join('')}</section>` : ''}
+  ${admin || viewer ? `<section class="card"><div class="card-h"><h2>${esc(t('exportTitle'))}</h2></div><p class="muted">${esc(t('exportHint'))}</p>
+    <div class="two"><div><label for="exm">${esc(t('monthL'))}</label><select id="exm">${Array.from({ length: 12 }, (_, i) => { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - i); const k = d.getFullYear() + '-' + pad(d.getMonth() + 1); return `<option value="${k}">${new Intl.DateTimeFormat(LOC[S.lang], { month: 'long', year: 'numeric' }).format(d)}</option>`; }).join('')}</select></div><div><label>&nbsp;</label><button class="btn wide0" id="exb">${esc(t('exportBtn'))}</button></div></div>
+    <div id="exr"></div></section>` : ''}
+  <section class="card"><div class="card-h"><h2>${esc(t('reportProblem'))}</h2></div><p class="muted">${esc(t('reportProblemHint'))}</p><button class="btn ghost" id="fbk">${ic('bug')}<span>${esc(t('reportProblem'))}</span></button></section>
+  <div class="actions"><span class="pill">${esc(S.user.name)} · ${esc(t(S.user.role))}</span><button class="btn ghost" id="out">${esc(t('signOut'))}</button></div>
+  <p class="muted small center">${esc(t('versionL'))} ${APP_V}${DB.version && DB.version !== APP_V ? ' · server ' + esc(DB.version) : ''}</p>`;
+}
+after.settings = () => {
+  document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { setLang(b.dataset.lang); render(); });
+  document.getElementById('out').onclick = logout;
+  const a = document.getElementById('addU'); if (a) a.onclick = () => userSheet(null);
+  const fb = document.getElementById('fbk'); if (fb) fb.onclick = feedbackSheet;
+  const ex = document.getElementById('exb'); if (ex) ex.onclick = async () => {
+    ex.disabled = true; ex.textContent = t('loading');
+    try { const r = await call('exportMonth', { month: val('exm') }); document.getElementById('exr').innerHTML = `<a class="btn wide" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(t('exportReady'))}</a>`; }
+    catch (e) { toast(errText(e), true); }
+    ex.disabled = false; ex.textContent = t('exportBtn');
+  };
+  document.querySelectorAll('[data-ui]').forEach(b => b.onclick = () => userSheet(DB.users[+b.dataset.ui]));
+};
+function feedbackSheet() {
+  openSheet(t('reportProblem'), `<p class="muted">${esc(t('reportProblemHint'))}</p><textarea id="fbt"></textarea><button class="btn wide" id="fbs">${esc(t('send'))}</button>`, () => {
+    document.getElementById('fbs').onclick = async () => {
+      const text = val('fbt'); if (!text) return toast(t('required'), true);
+      const b = document.getElementById('fbs'); b.disabled = true;
+      try { await call('feedback', { text, screen: S.view, version: APP_V }); closeSheet(); toast(t('problemSent')); } catch (e) { b.disabled = false; toast(errText(e), true); }
+    };
+  });
+}
+function userSheet(u) {
+  const roles = ['admin', 'owner', 'manager', 'operator'];
+  openSheet(u ? t('editUser') : t('addUser'), `
+    <label for="un">${esc(t('userName'))}</label><input id="un" value="${esc(u ? u.name : '')}" maxlength="40">
+    <label for="up">${esc(t('pinLabel'))}</label><input id="up" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="new-password" placeholder="${u ? esc(t('pinKeep')) : ''}">
+    <p class="muted small">${esc(t('pinRule'))}</p>
+    <label for="ur">${esc(t('roleL'))}</label><select id="ur">${roles.map(r => `<option value="${r}" ${u && u.role === r ? 'selected' : ''}>${esc(t(r))}</option>`).join('')}</select>
+    <p class="muted small" id="urh"></p>
+    <div id="ucw"><label for="uc">${esc(t('companyL'))}</label><select id="uc">${['COMPOST', 'CHIPS'].map(c => `<option value="${c}" ${u && u.co === c ? 'selected' : ''}>${esc(t('co_' + c))}</option>`).join('')}</select></div>
+    <label for="ul">${esc(t('language'))}</label><select id="ul">${Object.keys(LANG_NAMES).map(l => `<option value="${l}" ${(u ? u.lang : 'tr') === l ? 'selected' : ''}>${LANG_NAMES[l]}</option>`).join('')}</select>
+    <label for="ue">${esc(t('emailL'))}</label><input id="ue" type="email" value="${esc(u ? u.email : '')}">
+    <label class="check"><input type="checkbox" id="ua" ${!u || u.active ? 'checked' : ''}> ${esc(t('activeL'))}</label>
+    <button class="btn wide" id="us">${esc(t('save'))}</button>`, () => {
+    const upd = () => { const r = val('ur'); document.getElementById('ucw').style.display = r === 'manager' || r === 'operator' ? '' : 'none'; document.getElementById('urh').textContent = t('roleHint_' + r); };
+    document.getElementById('ur').onchange = upd; upd();
+    document.getElementById('us').onclick = async () => {
+      const p = { original: u ? u.name : '', name: val('un'), pin: val('up'), role: val('ur'), company: val('uc'), language: val('ul'), email: val('ue'), active: document.getElementById('ua').checked };
+      if (!p.name || (!u && !p.pin)) return toast(t('required'), true);
+      if (p.pin && !/^\d{4,6}$/.test(p.pin)) return toast(t('pinRule'), true);
+      const self = u && u.name === S.user.name;
+      const r = await act('saveUser', p, document.getElementById('us'));
+      if (r && self && (p.name !== u.name || !p.active || p.role !== u.role)) logout();
+    };
+  });
+}
+function vMore() {
+  return `<section class="card flush">${['sales', 'purchases', 'money', 'reports', 'factory', 'settings'].map(k => `<button class="row" data-go="${k}"><span class="row-ic">${ic(k)}</span><span class="row-main"><b>${esc(t(k))}</b></span>${ic('chev', 'flip end')}</button>`).join('')}</section>`;
+}
+
+/* ---------- sheets (forms) ---------- */
+function openSheet(title, body, onMount) {
+  const el = document.getElementById('sheet');
+  el.innerHTML = `<div class="backdrop"></div><div class="panel" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="panel-h"><h2>${esc(title)}</h2><button class="x" aria-label="${esc(t('close'))}">✕</button></div><div class="panel-b">${body}</div></div>`;
+  el.className = 'open';
+  el.querySelector('.backdrop').onclick = closeSheet; el.querySelector('.x').onclick = closeSheet;
+  onMount && onMount(el);
+  const f = el.querySelector('input,select'); if (f && window.innerWidth > 700) f.focus();
+}
+function closeSheet() { const el = document.getElementById('sheet'); if (el) { el.className = ''; el.innerHTML = ''; } }
+function itemOptions(types, sel) {
+  return Object.values(DB.items).filter(it => myCos().includes(it.co) && inCo(it.co) && types.includes(it.type)).map(it => `<option value="${it.code}" ${it.code === sel ? 'selected' : ''}>${esc(iname(it.code))} (${esc(unit(it.code))})</option>`).join('');
+}
+function val(id) { return document.getElementById(id).value.trim(); }
+
+function purchaseSheet(code) {
+  openSheet(t('receive'), `
+    <label for="pi">${esc(t('item'))}</label><select id="pi">${itemOptions(['raw', 'packaging'], code)}</select>
+    <div class="two"><div><label for="pq">${esc(t('qty'))}</label><input id="pq" type="number" inputmode="decimal" min="0"></div><div><label for="pp">${esc(t('price'))}</label><input id="pp" type="number" inputmode="decimal" min="0"></div></div>
+    <label for="pr">${esc(t('supplier'))}</label><input id="pr" list="partners">
+    <div class="two"><div><label for="pinv">${esc(t('invoiceNo'))}</label><input id="pinv"></div><div><label for="pnote">${esc(t('noteL'))}</label><input id="pnote"></div></div>
+    <div class="total" id="ptot"></div>
+    <button class="btn wide" id="psave">${esc(t('save'))}</button>${partnersList()}`, () => {
+    const upd = () => { const q = +val('pq'), p = +val('pp'); document.getElementById('ptot').textContent = q && p ? t('total') + ': ' + money(q * p) : ''; };
+    ['pq', 'pp'].forEach(i => document.getElementById(i).oninput = upd);
+    document.getElementById('pp').value = DB.items[val('pi')] && DB.items[val('pi')].cost ? Math.round(DB.items[val('pi')].cost * 100) / 100 : '';
+    document.getElementById('pi').onchange = () => { document.getElementById('pp').value = Math.round(DB.items[val('pi')].cost * 100) / 100; upd(); };
+    document.getElementById('psave').onclick = () => {
+      const q = +val('pq'), p = +val('pp');
+      if (!val('pi') || !(q > 0) || !(p >= 0) || !val('pr')) return toast(t('required'), true);
+      act('purchase', { item_code: val('pi'), qty: q, price: p, partner: val('pr'), invoice_no: val('pinv'), note: val('pnote') }, document.getElementById('psave'), r => ' · ' + t('lot') + ' ' + r.lot);
+    };
+  });
+}
+function partnersList() {
+  const names = new Set(); DB.sales.concat(DB.purchases).forEach(x => names.add(x.partner));
+  return `<datalist id="partners">${[...names].map(n => `<option value="${esc(n)}">`).join('')}</datalist>`;
+}
+function saleSheet(code) {
+  openSheet(t('newSale'), `
+    <label for="si">${esc(t('item'))}</label><select id="si">${itemOptions(['product'], code)}</select>
+    <p class="muted small" id="shave"></p>
+    <div class="two"><div><label for="sq">${esc(t('qty'))}</label><input id="sq" type="number" inputmode="decimal" min="0"></div><div><label for="sp">${esc(t('price'))}</label><input id="sp" type="number" inputmode="decimal" min="0"></div></div>
+    <label for="sr">${esc(t('customer'))}</label><input id="sr" list="partners">
+    <div class="two"><div><label for="sinv">${esc(t('invoiceNo'))}</label><input id="sinv"></div><div><label for="snote">${esc(t('noteL'))}</label><input id="snote"></div></div>
+    <div class="total" id="stot"></div>
+    <button class="btn wide" id="ssave">${esc(t('save'))}</button>${partnersList()}`, () => {
+    const upd = () => {
+      const c = val('si'); document.getElementById('shave').textContent = c ? t('onHand') + ': ' + fq(c, onHand(c)) + ' · ' + t('avgCost') + ': ' + money2(DB.items[c].cost) : '';
+      const q = +val('sq'), p = +val('sp'); const m = p && c ? (p - DB.items[c].cost) / p * 100 : 0;
+      document.getElementById('stot').textContent = q && p ? t('total') + ': ' + money(q * p) + ' · ' + t('margin') + ' ' + nf(m, 0) + '%' : '';
+    };
+    ['si', 'sq', 'sp'].forEach(i => document.getElementById(i).oninput = upd); upd();
+    document.getElementById('ssave').onclick = () => {
+      const q = +val('sq'), p = +val('sp');
+      if (!val('si') || !(q > 0) || !(p >= 0) || !val('sr')) return toast(t('required'), true);
+      if (q > onHand(val('si'))) return toast(t('notEnoughStock'), true);
+      act('sale', { item_code: val('si'), qty: q, price: p, partner: val('sr'), invoice_no: val('sinv'), note: val('snote') }, document.getElementById('ssave'));
+    };
+  });
+}
+function paySheet() {
+  openSheet(t('addPayment'), `
+    ${myCos().filter(inCo).length > 1 ? `<label for="mc">${esc(t('co_ALL'))}</label><select id="mc">${myCos().map(c => `<option value="${c}">${esc(t('co_' + c))}</option>`).join('')}</select>` : ''}
+    <label for="mt">${esc(t('type'))}</label><select id="mt"><option value="in">${esc(t('received'))}</option><option value="out">${esc(t('paid'))}</option></select>
+    <label for="ma">${esc(t('amount'))}</label><input id="ma" type="number" inputmode="decimal" min="0">
+    <label for="mr">${esc(t('partner'))}</label><input id="mr" list="partners">
+    <label for="mn">${esc(t('noteL'))}</label><input id="mn">
+    <button class="btn wide" id="msave">${esc(t('save'))}</button>${partnersList()}`, () => {
+    document.getElementById('msave').onclick = () => {
+      const a = +val('ma'); if (!(a > 0)) return toast(t('required'), true);
+      const mc = document.getElementById('mc');
+      act('cash', { company: mc ? mc.value : myCos().filter(inCo)[0], type: val('mt'), amount: a, partner: val('mr'), note: val('mn') }, document.getElementById('msave'));
+    };
+  });
+}
+function orderSheet() {
+  const recipes = RECIPES.filter(r => myCos().includes(r.co) && inCo(r.co));
+  openSheet(t('newOrder'), `
+    <label for="or">${esc(t('recipe'))}</label><select id="or">${recipes.map(r => `<option value="${r.id}">${esc(rname(r))}</option>`).join('')}</select>
+    <label for="oq">${esc(t('quantity'))} <span id="ou" class="muted"></span></label><input id="oq" type="number" inputmode="decimal" min="0">
+    <div id="omat"></div>
+    <button class="btn wide" id="osave">${esc(t('create'))}</button>`, () => {
+    const upd = () => {
+      const r = RECIPES.find(x => x.id === val('or')); document.getElementById('ou').textContent = '(' + unit(r.out) + ')';
+      const q = +val('oq'); if (!(q > 0)) { document.getElementById('omat').innerHTML = ''; return; }
+      const needs = recipeNeeds(r.id, q), shortAny = needs.some(n => n.have < n.need);
+      document.getElementById('omat').innerHTML = `<h3>${esc(t('materials'))}</h3><table class="mat"><thead><tr><th>${esc(t('item'))}</th><th class="num">${esc(t('needed'))}</th><th class="num">${esc(t('available'))}</th></tr></thead><tbody>
+        ${needs.map(n => `<tr class="${n.have < n.need ? 'bad' : ''}"><td>${esc(iname(n.code))}</td><td class="num">${fq(n.code, n.need)}</td><td class="num">${fq(n.code, n.have)}${n.have < n.need ? `<br><small>${esc(t('short', { n: fq(n.code, n.need - n.have) }))}</small>` : ''}</td></tr>`).join('')}
+        </tbody></table><div class="note ${shortAny ? 'bad' : 'good'}">${esc(t(shortAny ? 'notEnough' : 'enough'))}</div>`;
+    };
+    ['or', 'oq'].forEach(i => document.getElementById(i).oninput = upd); upd();
+    document.getElementById('osave').onclick = () => {
+      const q = +val('oq'); if (!(q > 0)) return toast(t('required'), true);
+      S.prodFilter = 'open'; act('createOrder', { recipe_id: val('or'), qty: q }, document.getElementById('osave'), r => ' · ' + r.id);
+    };
+  });
+}
+function finishSheet(id) {
+  const o = DB.orders.find(x => x.id === id), r = RECIPES.find(x => x.id === o.rid);
+  openSheet(t('finish') + ' · ' + o.id, `
+    <p><b>${esc(rname(r))}</b><br><span class="muted">${esc(t('plannedQty'))}: ${fq(r.out, o.qty)}</span></p>
+    <label for="fo">${esc(t('actualOutput'))} (${esc(unit(r.out))})</label><input id="fo" type="number" inputmode="decimal" min="0" value="${o.qty}" class="big">
+    <div class="total" id="fy"></div>
+    <label for="fn">${esc(t('noteL'))}</label><input id="fn">
+    <button class="btn wide" id="fsave">${esc(t('finish'))}</button>`, () => {
+    const upd = () => {
+      const out = +val('fo'); if (!(out > 0)) { document.getElementById('fy').textContent = ''; return; }
+      const needs = recipeNeeds(o.rid, o.qty); const cost = needs.reduce((a, n) => a + n.need * DB.items[n.code].cost, 0);
+      const main = needs.find(n => n.code === r.main); const mainKg = main ? main.need * ((DB.items[r.main] || {}).kgPerUnit || 1) : 0;
+      document.getElementById('fy').textContent = (r.kgPerOut && mainKg ? t('yield') + ': ' + nf(out * r.kgPerOut / mainKg * 100) + '% · ' : '') + t('costPerUnit') + ': ' + money2(cost / out);
+    };
+    document.getElementById('fo').oninput = upd; upd();
+    document.getElementById('fsave').onclick = () => {
+      const out = +val('fo'); if (!(out > 0)) return toast(t('required'), true);
+      act('finishOrder', { id, output: out, note: val('fn') }, document.getElementById('fsave'), r => ' · ' + t('lot') + ' ' + r.lot);
+    };
+  });
+}
+
+function countSheet(code) {
+  openSheet(t('countStock') + ' · ' + iname(code), `
+    <p class="muted">${esc(t('countHint'))}</p>
+    <p>${esc(t('onHand'))}: <b>${fq(code, onHand(code))}</b></p>
+    <label for="cq">${esc(t('counted'))} (${esc(unit(code))})</label><input id="cq" type="number" inputmode="decimal" min="0" class="big">
+    <button class="btn wide" id="csave">${esc(t('save'))}</button>`, () => {
+    document.getElementById('csave').onclick = () => {
+      if (val('cq') === '' || +val('cq') < 0) return toast(t('required'), true);
+      act('countItem', { item_code: code, counted: +val('cq') }, document.getElementById('csave'), r => ' · ' + t('diffRecorded', { n: (r.diff > 0 ? '+' : '') + fq(code, r.diff) }));
+    };
+  });
+}
+
+/* ---------- automatic error log (max one report per minute) ---------- */
+let lastErr = 0;
+function logClientError(msg, detail) {
+  if (!store('ops_token') || Date.now() - lastErr < 60000) return; lastErr = Date.now();
+  call('clientError', { screen: S.view, error: String(msg).slice(0, 200), detail: String(detail || '').slice(0, 400) }).catch(() => {});
+}
+window.addEventListener('error', e => logClientError(e.message, e.error && e.error.stack));
+window.addEventListener('unhandledrejection', e => logClientError(e.reason && e.reason.message || e.reason, e.reason && e.reason.stack));
+
+/* ---------- boot ---------- */
+setLang(store('ops_lang') || 'tr');
+S.range = store('ops_range') || 'd7';
+if (store('ops_token')) boot(); else showLogin();
+
+</script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});</script>
+</body>
+</html>
